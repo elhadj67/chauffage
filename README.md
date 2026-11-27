@@ -52,7 +52,7 @@ doc/MAQUETTE.md        maquette sur cartes d'évaluation (abandonnée le 29/10/2
 doc/PLAN_ESSAIS.md     mise sous tension, précision, pré-CEM, production
 hw/                    COFFRET_SPEC.md (produit : coffret intégré), UI8_SPEC.md (frontal),
                        BROCHAGE_RA8D1.md, nomenclatures (CSV), calc/, cao/ (coffret V4 à V7),
-                       kicad/ (projets KiCad 9 des cartes, bibliothèque RA8D1)
+                       kicad/ (projets KiCad des cartes, bibliothèque RA8D1)
 ```
 
 ## Compiler et lancer (PC)

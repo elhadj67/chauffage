@@ -1,6 +1,6 @@
-# Cartes électroniques — projets KiCad 9
+# Cartes électroniques — projets KiCad
 
-Décision du 28/11/2026 : schémas et routage sous **KiCad 9**, directement sur les cartes définitives (sans kit d'évaluation, décision du 29/10/2026). La première carte est la carte CPU.
+Décision du 28/11/2026 : schémas et routage sous **KiCad** (installé : **10.0.8**, `D:-Tools\kicadin\kicad-cli.exe`), directement sur les cartes définitives (sans kit d'évaluation, décision du 29/10/2026). La première carte est la carte CPU.
 
 ## Contenu
 
@@ -16,7 +16,9 @@ Régénérer la bibliothèque (le texte de la datasheet n'est pas versionné) :
 cd hw/kicad/lib
 python gen_ra8d1_lib.py ../../calc/ra8d1_ds_r140.txt
 ```
-Le symbole a été recoupé avec `hw/BROCHAGE_RA8D1.md` : les 132 affectations correspondent au port et à la bille.
+Vérifications faites :
+- le symbole a été recoupé avec `hw/BROCHAGE_RA8D1.md` : les 132 affectations correspondent au port et à la bille ;
+- KiCad 10.0.8 charge le symbole (13 unités) et l'empreinte (224 pastilles) sans erreur (`kicad-cli sym export svg`, `kicad-cli fp upgrade`).
 
 **À vérifier avant routage** sur le dessin du boîtier PLBG0224GA-A : diamètre de bille et taille des pastilles (0,38 mm NSMD retenue), corps de 13 × 13 mm.
 
@@ -38,6 +40,5 @@ Aides à la mise en route (pas de carte de référence) : points de test sur cha
 
 ## Suite
 
-1. Installer KiCad 9 (https://www.kicad.org/download/windows/) ; vérifier que `kicad-cli` est dans le PATH.
-2. Ouvrir `cpu/ecu_cpu.kicad_pro`, contrôler le symbole et l'empreinte du RA8D1.
-3. Saisir les feuilles dans l'ordre ci-dessus ; ERC avec `kicad-cli sch erc`.
+1. Ouvrir `cpu/ecu_cpu.kicad_pro`, contrôler le symbole et l'empreinte du RA8D1.
+2. Saisir les feuilles dans l'ordre ci-dessus ; ERC avec `kicad-cli sch erc`.

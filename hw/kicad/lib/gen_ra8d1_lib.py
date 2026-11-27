@@ -133,8 +133,6 @@ def write_symbol(balls, path):
     sym = "RA8D1_BGA224"
     out = ['(kicad_symbol_lib (version 20241209) (generator "ecu_gen_ra8d1") (generator_version "9.0")\n',
            '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % sym,
-           prop("Reference", "U", 2.54),
-           prop("Value", "R7FA8D1AHECBD", 0),
            prop("Footprint", "ECU_CPU:BGA-224_13x13mm_P0.8mm", -2.54, True),
            prop("Datasheet", "https://www.renesas.com/ra8d1", -5.08, True),
            prop("Description", "Renesas RA8D1, Cortex-M85 480 MHz, 2 Mo Flash, 1 Mo SRAM, BGA-224 13x13 mm sans MIPI", -7.62, True),
@@ -149,6 +147,10 @@ def write_symbol(balls, path):
         ps = sorted(groups[g], key=lambda p: port_key(p[0]))
         half = (len(ps) + 1) // 2
         units.append((ps[:half], ps[half:]))
+    # références et valeur au-dessus du corps de l'unité la plus haute
+    n = max(max(len(l), len(r)) for l, r in units)
+    ytop = round((n + 1) * 2.54 / 2 / 2.54) * 2.54
+    out[2:2] = [prop("Reference", "U", ytop + 5.08), prop("Value", "R7FA8D1AHECBD", ytop + 2.54)]
     for i, (l, r) in enumerate(units, start=1):
         out.append(unit_block(sym, i, l, r))
     out.append("  )\n)\n")
