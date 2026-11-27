@@ -1,6 +1,6 @@
 # Cartes électroniques — projets KiCad
 
-Décision du 28/11/2026 : schémas et routage sous **KiCad** (installé : **10.0.8**, `D:-Tools\kicadin\kicad-cli.exe`), directement sur les cartes définitives (sans kit d'évaluation, décision du 29/10/2026). La première carte est la carte CPU.
+Décision du 28/11/2026 : schémas et routage sous **KiCad** (installé : **10.0.8**, `D:/2-Tools/kicad/bin/kicad-cli.exe`), directement sur les cartes définitives (sans kit d'évaluation, décision du 29/10/2026). La première carte est la carte CPU.
 
 ## Contenu
 
