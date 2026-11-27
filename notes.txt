@@ -1,0 +1,57 @@
+J'ai créé l'ECU dans D:\5-SW\ECU_Chauffage. Il comprend un firmware C portable, un dossier d'architecture et un simulateur de la chaufferie du Transvaal. Le build est propre (sans avertissement), les 137 tests unitaires passent et la simulation sur 3 jours en boucle fermée donne de bons résultats.
+
+Ce que fait l'ECU, d'après le schéma EXE, l'analyse Excel et les fonctions des Baelz et de la BOX WIT :
+
+Chauffage (Bât A et B) :
+loi d'eau à 5 points, avec PI sur la vanne 3 voies en 0-10 V ;
+programme confort / réduit / hors gel, avec démarrage anticipé selon le froid extérieur ;
+arrêt automatique du chauffage l'été ;
+si la sonde de départ tombe en panne, la vanne passe à une ouverture fixe.
+Chaudière Varmax : l'ECU l'autorise à démarrer et lui envoie sa consigne en 0-10 V, ou la pilote en marche/arrêt. Il évite les démarrages trop rapprochés et ajoute une limite de température logicielle.
+Eau chaude sanitaire (ECS) :
+charge du ballon de 1500 L, autorisée seulement si l'eau de la chaudière est assez chaude (point soulevé dans votre Excel) ;
+priorité ECS sur le chauffage ;
+choc anti-légionelle chaque semaine ;
+alarme si le retour du bouclage descend sous 50 °C.
+Pompes doubles : basculement sur la tête de secours en cas de défaut, alternance des têtes, fonctionnement prolongé après l'arrêt et rotation anti-blocage.
+Sécurités, comptage et supervision :
+coupure sur manque d'eau ou arrêt d'urgence, surveillance de la pression ;
+41 alarmes horodatées ;
+compteurs gaz, ECS et appoint, avec détection de fuite et calcul des degrés-jours (DJU) ;
+supervision Modbus RTU par le système de gestion du bâtiment.
+Simulation sur 3 jours d'hiver avec pannes injectées :
+
+Indicateur	Résultat
+Température ambiante pendant l'occupation	19,8 °C (Bât A), 19,4 °C (Bât B)
+Écart moyen sur la température de départ	environ 1,1 K
+Retour du bouclage ECS	50,5 °C minimum hors panne
+Les quatre pannes injectées sont bien gérées :
+
+Panne d'une tête de la pompe A : bascule sur l'autre tête.
+Sonde de départ B coupée : la vanne B passe à 30 %.
+Manque d'eau : la chaudière est coupée.
+Choc anti-légionelle : validé.
+Pendant les 10 minutes de manque d'eau, le retour du bouclage descend brièvement à 43,5 °C. C'est la conséquence normale de la chaudière coupée en pleine pointe de midi.
+
+Limites à connaître :
+
+Code non testé sur du vrai matériel. Pour passer sur un microcontrôleur, il reste à écrire la couche d'accès au matériel (8 fonctions, décrites au §4 de doc/ARCHITECTURE.md).
+Modèle thermique non calé sur des mesures réelles. Les réglages du PI devront être ajustés à la mise en service.
+La sécurité câblée reste obligatoire. Les sécurités logicielles s'y ajoutent sans la remplacer : thermostat de sécurité de la chaudière, pressostat en série sur le brûleur, arrêt d'urgence sur l'électrovanne gaz.
+Plus d'entrées/sorties qu'une BOX WIT de base. Il en faut 13 analogiques, 15 et 12 tout-ou-rien, et 3 sorties 0-10 V. Il faudrait donc une extension, ou la carte dédiée proposée au §4 (base STM32G4).
+À vérifier sur les notices des équipements (repris de votre Excel, au §8 du dossier) :
+
+emplacement de la sonde extérieure, absente du schéma ;
+échelle de l'entrée 0-10 V de la Varmax ;
+présence d'une entrée « choc thermique » sur le Rubis EVO ;
+contact de défaut séparé pour chaque tête des pompes Magna3 D.
+Pour l'essayer : mingw32-make test puis mingw32-make run. Le fichier build/sim_out.csv s'ouvre directement dans Excel pour tracer les courbes.
+
+Je peux aussi faire une page web interactive avec les courbes de simulation et le résumé de l'architecture, à partager avec l'équipe du projet.
+
+Fichiers :
+
+ARCHITECTURE.md
+README.md
+ecu.c
+main_sim.c

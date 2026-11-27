@@ -1,0 +1,40 @@
+shell + 13 corps + 13 ecrous
+
+=== Chemin corps -> coque (volume commun, mm3) : doit etre > 0 (percage traverse) ===
+  PG201          x= -162.0 z=  40.0  Y[-159.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG202          x= -124.0 z=  40.0  Y[-159.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG203          x=  -86.0 z=  40.0  Y[-159.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG204          x=  -48.0 z=  40.0  Y[-159.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG205          x= -162.0 z=  90.0  Y[-159.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG206          x= -124.0 z=  90.0  Y[-159.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG207          x=  -86.0 z=  90.0  Y[-159.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG208          x=  -48.0 z=  90.0  Y[-159.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG251          x=   45.0 z=  40.0  Y[-161.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG252          x=   95.0 z=  40.0  Y[-161.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG253          x=  145.0 z=  40.0  Y[-161.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG254          x=   70.0 z=  90.0  Y[-161.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+  PG255          x=  120.0 z=  90.0  Y[-161.0,-137.0]  inter_coque=     0.0  <-- NE TRAVERSE PAS LA COQUE
+
+=== Coaxialite corps/ecrou (meme axe x,z ?) ===
+  ecart max corps/ecrou = 0.0000 mm
+
+=== Entraxes voisins (bord-a-bord des ecrous) et acces serrage ===
+  EC201          r=13.9  voisin EC202          entraxe=  38.0  jeu_bords=  10.2  ok
+  EC202          r=13.9  voisin EC201          entraxe=  38.0  jeu_bords=  10.2  ok
+  EC203          r=13.9  voisin EC202          entraxe=  38.0  jeu_bords=  10.2  ok
+  EC204          r=13.9  voisin EC203          entraxe=  38.0  jeu_bords=  10.2  ok
+  EC205          r=13.9  voisin EC206          entraxe=  38.0  jeu_bords=  10.2  ok
+  EC206          r=13.9  voisin EC205          entraxe=  38.0  jeu_bords=  10.2  ok
+  EC207          r=13.9  voisin EC206          entraxe=  38.0  jeu_bords=  10.2  ok
+  EC208          r=13.9  voisin EC207          entraxe=  38.0  jeu_bords=  10.2  ok
+  EC251          r=17.3  voisin EC252          entraxe=  50.0  jeu_bords=  15.4  ok
+  EC252          r=17.3  voisin EC251          entraxe=  50.0  jeu_bords=  15.4  ok
+  EC253          r=17.3  voisin EC252          entraxe=  50.0  jeu_bords=  15.4  ok
+  EC254          r=17.3  voisin EC255          entraxe=  50.0  jeu_bords=  15.4  ok
+  EC255          r=17.3  voisin EC254          entraxe=  50.0  jeu_bords=  15.4  ok
+
+=== SYNTHESE ===
+  corps ne traversant pas la coque : ['PG201', 'PG202', 'PG203', 'PG204', 'PG205', 'PG206', 'PG207', 'PG208', 'PG251', 'PG252', 'PG253', 'PG254', 'PG255']
+  desaxage corps/ecrou max         : 0.0000 mm (0 = parfaitement coaxial)
+  collisions ecrous                : aucune
+  entraxes serres (<8mm bord-bord) : 0 paires

@@ -1,0 +1,31 @@
+Repere;Qte;Valeur;Specification;Exemple de reference;Prix_unitaire_estime_EUR;A confirmer
+U1;1;ADS124S08;CAN 24 bits 12 entrees TQFP-32;TI ADS124S08IPBSR;9.50;registres, compliance IDAC
+U2;1;TMUX1208;Multiplexeur 8:1 5 V faible fuite;TI TMUX1208;1.20;
+U3-U6;4;Quad SPST;Interrupteurs analogiques 5 V faible fuite;TI TMUX1511 / ADI ADG1611;1.50;reference
+U7;1;TCA6424A;Expandeur I2C 24 bits;TI TCA6424ARGJR;1.30;
+U8;1;MCU CAN FD;128 Ko Flash, CAN FD, SPI, I2C;Renesas RA4E2;3.00;boitier a choisir
+U9;1;TCAN1044A;Transceiver CAN FD;TI TCAN1044AVDR;0.80;
+U10;1;LMR36006;Buck 24 V -> 5,6 V;TI LMR36006;1.20;
+U11;1;LDO 5,0 V;Faible bruit, Vin <= 6 V;famille TI TPS7A20;0.40;reference
+U12;1;LDO 3,3 V;;TI TLV75533P;0.20;
+R_REF;1;5,11 kOhm;0,05 % <= 5 ppm/K couche mince;Vishay PTN;2.00;reference
+R_FORCE;8;2,2 kOhm;1 W MELF 0207 ou 2512 impulsionnelle;;0.20;
+R_SENSE;8;10 kOhm;0,1 % 25 ppm 0,25 W 1206;;0.10;
+R_PU;8;10 kOhm;0,1 % 25 ppm 0,25 W 1206;;0.10;
+R_DIV;8;3,32 kOhm;0,1 % 25 ppm 0805;;0.10;
+R_SH;8;100 Ohm;0,1 % 25 ppm 1 W 2512 tenue >= 1 J;;0.60;tenue impulsionnelle (essai B3)
+Q_SH;8;MOSFET N;Vds >= 60 V, Rds(on) <= 60 mOhm a 3,3 V;;0.25;reference
+R_F/C_F;8;1 kOhm / 10 nF C0G;0603;;0.05;
+F1;8;CTP 50 mA;60 V, maintien 50 mA;Bourns MF-R005 ou CMS;0.30;reference
+F_AUX;4;CTP 100 mA;Bornes +24 V capteurs;;0.25;
+F_BUS;1;CTP 500 mA;Entree 24 V bus;;0.30;
+D1;8;SMBJ33CA;TVS bidirectionnelle;;0.20;
+D2,D3;16;BAT54S;Double Schottky d'ecretage;;0.05;
+D_AV;1;SMAJ5.0A;Maintien du rail AVDD;;0.15;
+D_BUS;1;SMBJ33A;TVS entree bus;;0.20;
+X1,X2;2;Bornier 8 poles;Debrochable pas 5,08 mm;;1.20;
+X3;1;Bornier 8 poles;+24 V capteurs, 0 V, blindage;;1.20;
+SW1;1;Roue codeuse;Adresse 1-16;;0.80;
+BOX;1;Boitier rail DIN 45 mm;Avec connecteur de bus;Phoenix Contact ME-IO;8.00;gamme
+PCB;1;Circuit imprime 4 couches;~45 x 100 mm;;3.00;
+-;1;Passifs, LED, divers;;;3.00;

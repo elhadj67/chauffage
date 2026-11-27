@@ -1,0 +1,42 @@
+Ensemble;Repere;Fonction;Exemple de reference;Qte;Prix_unitaire_estime_EUR;A confirmer
+CPU;-;Carte CPU 6 couches 200 x 140 mm (voir hw/BOM_cpu.csv, sans boitier), MCU RA8D1 au lieu du RA8M1;Renesas R7FA8D1AHECBD (BGA-224, sans MIPI, 2 Mo);1;85.00;prix MCU ; radiographie BGA chez l'assembleur
+CPU;U20;SDRAM 256 Mbit 16 bits (memoire graphique);ISSI IS42S16160J;1;3.00;
+CPU;LCD1;Ecran TFT IPS 7 pouces 800x480 RGB, >=500 cd/m2, tactile capacitif colle optiquement;module industriel + GT911;1;38.00;fournisseur, longevite
+CPU;J3;Nappe FPC ecran + connecteur;;1;1.50;
+CPU;SW1;Codeur rotatif a poussoir;Bourns PEC11R;1;2.00;
+CPU;SW2-5;Touches;Tact switch etanche;4;0.30;
+CPU;LED1-4;Voyants de face avant;;4;0.10;
+CPU;J1;USB-C service + protection ESD;TPD4E05U06;1;1.20;
+CPU;J2;Connecteur extension CAN FD 4 points + terminaison commutable;;1;1.50;
+CPU;F1;CTP 500 mA sortie 24 V extension;;1;0.30;
+CPU;W1;Faisceau de charniere 16 points (24 V, CAN FD, 2 x RS-485, chien de garde, ouverture) + cable Ethernet;;1;4.00;reference connecteur
+CPU;FAC;Carte de facade 2 couches en L (touches, codeur, 4 voyants);-;1;4.00;
+CPU;J4;Connecteur carte-a-carte 2 x 10 contacts, hauteur 5 mm (paire);Samtec / Hirose;1;2.50;reference
+CPU;LP1-4;Guides de lumiere D5 pour voyants;Bivar / Dialight;4;0.30;
+ENTREES;-;2 frontaux UI-8 (voir hw/BOM_UI8.csv, sans MCU, CAN, boitier ni borniers);ADS124S08 x2;2;28.00;
+ENTREES;U1-4;Entrees TOR isolees doubles 24 V;TI ISO1212;8;1.80;
+ENTREES;U5;Co-processeur CAN FD (adresses @1 @2 @3 @6);Renesas RA4E2 (CAN FD, 128 Ko ; reference de boitier a choisir au schema);1;3.00;boitier
+ENTREES;U6;Transceiver CAN FD;TI TCAN1044AVDR;1;0.80;
+ENTREES;-;Alimentations (buck 5,6 V, LDO 5 V, LDO 3,3 V);LMR36006, TPS7A20, TLV755P;1;2.50;
+ENTREES;-;Protections DI (TVS), passifs;;1;3.00;
+ENTREES;U7;CNA 4 voies 12 bits (sorties 0-10 V, deplacees de la carte de puissance le 31/10/2026);TI DAC8560 x4 / AD5676;1;6.00;reference
+ENTREES;U8;Ampli 0-10 V alimente en 24 V (quadruple);TI OPA4197;1;3.50;
+ENTREES;-;Protections AO (resistance serie, TVS), passifs;;1;1.50;
+ENTREES;PCB;Circuit imprime 4 couches 185 x 215 mm;;1;9.00;
+PUISSANCE;PS1;AC/DC 230 V -> 24 V 60 W pour circuit imprime, classe II;MEAN WELL IRM-60-24;1;18.00;encombrement, CEM
+PUISSANCE;F1;Fusible T 2 A + porte-fusible;;1;1.00;
+PUISSANCE;RV1;Varistance 275 V AC;;1;0.30;
+PUISSANCE;FL1;Filtre CEM (X2, self de mode commun);;1;2.00;
+PUISSANCE;K1-12;Relais 6 A 250 V AC isolation renforcee;Omron G2RL-1 / Finder 40.31;12;1.60;isolement, courant d'appel
+PUISSANCE;U1-2;Commande des relais (registre a decalage MOSFET);TI TPIC6B595;2;0.90;
+PUISSANCE;S1-12;Commutateurs 3 positions Auto/0/1;;12;0.80;
+PUISSANCE;U5;Co-processeur CAN FD (adresses @4 @5);Renesas RA4E2 (CAN FD, 128 Ko ; reference de boitier a choisir au schema);1;3.00;boitier
+PUISSANCE;U6;Transceiver CAN FD;TI TCAN1044AVDR;1;0.80;
+PUISSANCE;-;RC/varistances relais, passifs;;1;2.50;
+PUISSANCE;PCB;Circuit imprime 2 couches 70 um 145 x 215 mm;;1;7.00;
+MECA;BOX;Coffret mural PC/ABS RAL 7035 IP65 380x280x160 porte transparente (CAO V4) ;sur mesure (moule) ou Fibox CAB PC 304018 T en prototype;1;30.00;prix unitaire hors moule
+MECA;-;Presse-etoupes 8 x M20 (TBTS dont bus) + 5 x M25 (230 V);;13;0.60;
+MECA;-;Cloison isolante 230 V / TBTS, capot intermediaire, visserie;;1;6.00;
+MECA;X-TBTS;Borniers debrochables a ressort 3,5 mm (~79 poles);Phoenix Contact FMC 1,5;79;0.12;
+MECA;X-230;Borniers debrochables 5,08 mm (~27 poles) + barrette PE;Phoenix Contact FKC 2,5;27;0.20;
+MECA;-;Etiquettes, notice, emballage;;1;3.00;

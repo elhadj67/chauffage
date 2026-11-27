@@ -1,0 +1,6 @@
+TOTAL 1 interferences  |  attendues 1  |  A EXAMINER 0
+
+================ A EXAMINER (potentiels vrais conflits) ================
+
+================ ATTENDUES (contact joint/charniere/visserie/meme-piece) ================
+    1 paires      2966.1 mm3 cumul  |  cadre_porte <> joint

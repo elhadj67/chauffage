@@ -1,0 +1,16 @@
+{
+ "n_parts": 128,
+ "n_candidates": 178,
+ "n_interferences": 1,
+ "elapsed_s": 5.1,
+ "pairs": [
+  {
+   "a": "D001_PORTE_CADRE_PC_ABS",
+   "b": "J001_JOINT_CORDON_4x5",
+   "inter_mm3": 2966.14,
+   "vol_a_mm3": 178337.5,
+   "vol_b_mm3": 25485.3,
+   "pct_of_smaller": 11.6
+  }
+ ]
+}

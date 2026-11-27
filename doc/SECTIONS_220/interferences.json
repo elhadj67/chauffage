@@ -1,0 +1,784 @@
+{
+ "n_parts": 151,
+ "n_candidates": 212,
+ "n_interferences": 97,
+ "elapsed_s": 3.3,
+ "pairs": [
+  {
+   "a": "TL02_BORNIER_TBT_BAS",
+   "b": "TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT",
+   "inter_mm3": 3920.4,
+   "vol_a_mm3": 4536.0,
+   "vol_b_mm3": 57792.0,
+   "pct_of_smaller": 86.4
+  },
+  {
+   "a": "TL03_BORNIER_TBT_BAS",
+   "b": "TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT",
+   "inter_mm3": 3920.4,
+   "vol_a_mm3": 4536.0,
+   "vol_b_mm3": 57792.0,
+   "pct_of_smaller": 86.4
+  },
+  {
+   "a": "TL04_BORNIER_TBT_BAS",
+   "b": "TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT",
+   "inter_mm3": 3920.4,
+   "vol_a_mm3": 4536.0,
+   "vol_b_mm3": 57792.0,
+   "pct_of_smaller": 86.4
+  },
+  {
+   "a": "TL05_BORNIER_TBT_BAS",
+   "b": "TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT",
+   "inter_mm3": 3920.4,
+   "vol_a_mm3": 4536.0,
+   "vol_b_mm3": 57792.0,
+   "pct_of_smaller": 86.4
+  },
+  {
+   "a": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "b": "D003_NERVURE_APPUI_JOINT_PORTE",
+   "inter_mm3": 3848.5,
+   "vol_a_mm3": 530812.9,
+   "vol_b_mm3": 3848.5,
+   "pct_of_smaller": 100.0
+  },
+  {
+   "a": "TL01_BORNIER_TBT_BAS",
+   "b": "TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT",
+   "inter_mm3": 3702.6,
+   "vol_a_mm3": 4536.0,
+   "vol_b_mm3": 57792.0,
+   "pct_of_smaller": 81.6
+  },
+  {
+   "a": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "b": "HD1A_CHARNIERE_PORTE_CORPS",
+   "inter_mm3": 2277.0,
+   "vol_a_mm3": 530812.9,
+   "vol_b_mm3": 7020.0,
+   "pct_of_smaller": 32.4
+  },
+  {
+   "a": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "b": "HD2A_CHARNIERE_PORTE_CORPS",
+   "inter_mm3": 2277.0,
+   "vol_a_mm3": 530812.9,
+   "vol_b_mm3": 7020.0,
+   "pct_of_smaller": 32.4
+  },
+  {
+   "a": "E004_MODULE_ECRAN_165_104_5p25",
+   "b": "E005_DALLE_ACTIVE_154X86",
+   "inter_mm3": 1655.5,
+   "vol_a_mm3": 90090.0,
+   "vol_b_mm3": 7946.4,
+   "pct_of_smaller": 20.8
+  },
+  {
+   "a": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "b": "VD1_FERMETURE_QUART_DE_TOUR",
+   "inter_mm3": 1215.0,
+   "vol_a_mm3": 530812.9,
+   "vol_b_mm3": 2430.0,
+   "pct_of_smaller": 50.0
+  },
+  {
+   "a": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "b": "VD2_FERMETURE_QUART_DE_TOUR",
+   "inter_mm3": 1215.0,
+   "vol_a_mm3": 530812.9,
+   "vol_b_mm3": 2430.0,
+   "pct_of_smaller": 50.0
+  },
+  {
+   "a": "HD1A_CHARNIERE_PORTE_CORPS",
+   "b": "HD1B_AXE_CHARNIERE_PORTE",
+   "inter_mm3": 651.44,
+   "vol_a_mm3": 7020.0,
+   "vol_b_mm3": 687.6,
+   "pct_of_smaller": 94.7
+  },
+  {
+   "a": "HD2A_CHARNIERE_PORTE_CORPS",
+   "b": "HD2B_AXE_CHARNIERE_PORTE",
+   "inter_mm3": 651.44,
+   "vol_a_mm3": 7020.0,
+   "vol_b_mm3": 687.6,
+   "pct_of_smaller": 94.7
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "M101_PATTE_FIXATION_MURALE",
+   "inter_mm3": 545.55,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5498.7,
+   "pct_of_smaller": 9.9
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "M102_PATTE_FIXATION_MURALE",
+   "inter_mm3": 545.55,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5498.7,
+   "pct_of_smaller": 9.9
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "M103_PATTE_FIXATION_MURALE",
+   "inter_mm3": 545.55,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5498.7,
+   "pct_of_smaller": 9.9
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "M104_PATTE_FIXATION_MURALE",
+   "inter_mm3": 545.55,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5498.7,
+   "pct_of_smaller": 9.9
+  },
+  {
+   "a": "HI1A_CHARNIERE_PANNEAU_A",
+   "b": "HI1B_AXE_PANNEAU_PLASTIQUE",
+   "inter_mm3": 542.87,
+   "vol_a_mm3": 2430.0,
+   "vol_b_mm3": 579.1,
+   "pct_of_smaller": 93.7
+  },
+  {
+   "a": "HI2A_CHARNIERE_PANNEAU_A",
+   "b": "HI2B_AXE_PANNEAU_PLASTIQUE",
+   "inter_mm3": 542.87,
+   "vol_a_mm3": 2430.0,
+   "vol_b_mm3": 579.1,
+   "pct_of_smaller": 93.7
+  },
+  {
+   "a": "COM1_ETHERNET_RJ45",
+   "b": "E006_PCB_CPU_200X120",
+   "inter_mm3": 384.0,
+   "vol_a_mm3": 2880.0,
+   "vol_b_mm3": 38400.0,
+   "pct_of_smaller": 13.3
+  },
+  {
+   "a": "COM2_USB_C_SERVICE",
+   "b": "E006_PCB_CPU_200X120",
+   "inter_mm3": 384.0,
+   "vol_a_mm3": 2880.0,
+   "vol_b_mm3": 38400.0,
+   "pct_of_smaller": 13.3
+  },
+  {
+   "a": "COM3_RS485_ISOLEE",
+   "b": "E006_PCB_CPU_200X120",
+   "inter_mm3": 384.0,
+   "vol_a_mm3": 2880.0,
+   "vol_b_mm3": 38400.0,
+   "pct_of_smaller": 13.3
+  },
+  {
+   "a": "COM4_CAN_FD_EXTENSION",
+   "b": "E006_PCB_CPU_200X120",
+   "inter_mm3": 326.4,
+   "vol_a_mm3": 2880.0,
+   "vol_b_mm3": 38400.0,
+   "pct_of_smaller": 11.3
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PLD1_PLAQUETTE_JONCTION_DROITE_1",
+   "inter_mm3": 306.0,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 17.2
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PLD2_PLAQUETTE_JONCTION_DROITE_2",
+   "inter_mm3": 306.0,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 17.2
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PLD3_PLAQUETTE_JONCTION_DROITE_3",
+   "inter_mm3": 306.0,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 17.2
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PLG1_PLAQUETTE_JONCTION_GAUCHE_1",
+   "inter_mm3": 306.0,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 17.2
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PLG2_PLAQUETTE_JONCTION_GAUCHE_2",
+   "inter_mm3": 306.0,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 17.2
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PLG3_PLAQUETTE_JONCTION_GAUCHE_3",
+   "inter_mm3": 306.0,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 17.2
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2501_PRESSE_ETOUPE_M25",
+   "inter_mm3": 223.84,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 7492.7,
+   "pct_of_smaller": 3.0
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2502_PRESSE_ETOUPE_M25",
+   "inter_mm3": 223.84,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 7492.7,
+   "pct_of_smaller": 3.0
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2503_PRESSE_ETOUPE_M25",
+   "inter_mm3": 223.84,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 7492.7,
+   "pct_of_smaller": 3.0
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2504_PRESSE_ETOUPE_M25",
+   "inter_mm3": 223.84,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 7492.7,
+   "pct_of_smaller": 3.0
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2505_PRESSE_ETOUPE_M25",
+   "inter_mm3": 223.84,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 7492.7,
+   "pct_of_smaller": 3.0
+  },
+  {
+   "a": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "b": "HD1B_AXE_CHARNIERE_PORTE",
+   "inter_mm3": 166.84,
+   "vol_a_mm3": 530812.9,
+   "vol_b_mm3": 687.6,
+   "pct_of_smaller": 24.3
+  },
+  {
+   "a": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "b": "HD2B_AXE_CHARNIERE_PORTE",
+   "inter_mm3": 166.84,
+   "vol_a_mm3": 530812.9,
+   "vol_b_mm3": 687.6,
+   "pct_of_smaller": 24.3
+  },
+  {
+   "a": "HD1A_CHARNIERE_PORTE_CORPS",
+   "b": "M001_FOND_COQUE_PERCEMENTS_13",
+   "inter_mm3": 162.0,
+   "vol_a_mm3": 7020.0,
+   "vol_b_mm3": 812653.7,
+   "pct_of_smaller": 2.3
+  },
+  {
+   "a": "HD2A_CHARNIERE_PORTE_CORPS",
+   "b": "M001_FOND_COQUE_PERCEMENTS_13",
+   "inter_mm3": 162.0,
+   "vol_a_mm3": 7020.0,
+   "vol_b_mm3": 812653.7,
+   "pct_of_smaller": 2.3
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2001_PRESSE_ETOUPE_M20",
+   "inter_mm3": 144.51,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5277.9,
+   "pct_of_smaller": 2.7
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2002_PRESSE_ETOUPE_M20",
+   "inter_mm3": 144.51,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5277.9,
+   "pct_of_smaller": 2.7
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2003_PRESSE_ETOUPE_M20",
+   "inter_mm3": 144.51,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5277.9,
+   "pct_of_smaller": 2.7
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2004_PRESSE_ETOUPE_M20",
+   "inter_mm3": 144.51,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5277.9,
+   "pct_of_smaller": 2.7
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2005_PRESSE_ETOUPE_M20",
+   "inter_mm3": 144.51,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5277.9,
+   "pct_of_smaller": 2.7
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2006_PRESSE_ETOUPE_M20",
+   "inter_mm3": 144.51,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5277.9,
+   "pct_of_smaller": 2.7
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2007_PRESSE_ETOUPE_M20",
+   "inter_mm3": 144.51,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5277.9,
+   "pct_of_smaller": 2.7
+  },
+  {
+   "a": "M001_FOND_COQUE_PERCEMENTS_13",
+   "b": "PGM2008_PRESSE_ETOUPE_M20",
+   "inter_mm3": 144.51,
+   "vol_a_mm3": 812653.7,
+   "vol_b_mm3": 5277.9,
+   "pct_of_smaller": 2.7
+  },
+  {
+   "a": "BCP1_BAGUE_ESSAI_CHARNIERE_PORTE",
+   "b": "HD1A_CHARNIERE_PORTE_CORPS",
+   "inter_mm3": 132.83,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 7020.0,
+   "pct_of_smaller": 100.0
+  },
+  {
+   "a": "BCP2_BAGUE_ESSAI_CHARNIERE_PORTE",
+   "b": "HD2A_CHARNIERE_PORTE_CORPS",
+   "inter_mm3": 132.83,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 7020.0,
+   "pct_of_smaller": 100.0
+  },
+  {
+   "a": "D003_NERVURE_APPUI_JOINT_PORTE",
+   "b": "HD1A_CHARNIERE_PORTE_CORPS",
+   "inter_mm3": 108.0,
+   "vol_a_mm3": 3848.5,
+   "vol_b_mm3": 7020.0,
+   "pct_of_smaller": 2.8
+  },
+  {
+   "a": "D003_NERVURE_APPUI_JOINT_PORTE",
+   "b": "HD2A_CHARNIERE_PORTE_CORPS",
+   "inter_mm3": 108.0,
+   "vol_a_mm3": 3848.5,
+   "vol_b_mm3": 7020.0,
+   "pct_of_smaller": 2.8
+  },
+  {
+   "a": "HD1A_CHARNIERE_PORTE_CORPS",
+   "b": "J001_JOINT_PERIPHERIQUE_CONTINU",
+   "inter_mm3": 108.0,
+   "vol_a_mm3": 7020.0,
+   "vol_b_mm3": 3860.5,
+   "pct_of_smaller": 2.8
+  },
+  {
+   "a": "HD2A_CHARNIERE_PORTE_CORPS",
+   "b": "J001_JOINT_PERIPHERIQUE_CONTINU",
+   "inter_mm3": 108.0,
+   "vol_a_mm3": 7020.0,
+   "vol_b_mm3": 3860.5,
+   "pct_of_smaller": 2.8
+  },
+  {
+   "a": "RV01_BRIDE_VITRE_HAUT_10TROUS",
+   "b": "RV03_BRIDE_VITRE_GAUCHE_10TROUS",
+   "inter_mm3": 99.0,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 14228.7,
+   "pct_of_smaller": 0.7
+  },
+  {
+   "a": "RV01_BRIDE_VITRE_HAUT_10TROUS",
+   "b": "RV04_BRIDE_VITRE_DROITE_10TROUS",
+   "inter_mm3": 99.0,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 14228.7,
+   "pct_of_smaller": 0.7
+  },
+  {
+   "a": "RV02_BRIDE_VITRE_BAS_10TROUS",
+   "b": "RV03_BRIDE_VITRE_GAUCHE_10TROUS",
+   "inter_mm3": 99.0,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 14228.7,
+   "pct_of_smaller": 0.7
+  },
+  {
+   "a": "RV02_BRIDE_VITRE_BAS_10TROUS",
+   "b": "RV04_BRIDE_VITRE_DROITE_10TROUS",
+   "inter_mm3": 99.0,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 14228.7,
+   "pct_of_smaller": 0.7
+  },
+  {
+   "a": "BCP1_BAGUE_ESSAI_CHARNIERE_PANNEAU",
+   "b": "HI1A_CHARNIERE_PANNEAU_A",
+   "inter_mm3": 88.16,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 2430.0,
+   "pct_of_smaller": 66.4
+  },
+  {
+   "a": "BCP2_BAGUE_ESSAI_CHARNIERE_PANNEAU",
+   "b": "HI2A_CHARNIERE_PANNEAU_A",
+   "inter_mm3": 88.16,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 2430.0,
+   "pct_of_smaller": 66.4
+  },
+  {
+   "a": "E003_ALIM_230V_24V_87X52X30",
+   "b": "U002_COPROCESSEUR_PUISSANCE_CANFD",
+   "inter_mm3": 84.0,
+   "vol_a_mm3": 135720.0,
+   "vol_b_mm3": 288.0,
+   "pct_of_smaller": 29.2
+  },
+  {
+   "a": "D003_NERVURE_APPUI_JOINT_PORTE",
+   "b": "VD1_FERMETURE_QUART_DE_TOUR",
+   "inter_mm3": 81.0,
+   "vol_a_mm3": 3848.5,
+   "vol_b_mm3": 2430.0,
+   "pct_of_smaller": 3.3
+  },
+  {
+   "a": "D003_NERVURE_APPUI_JOINT_PORTE",
+   "b": "VD2_FERMETURE_QUART_DE_TOUR",
+   "inter_mm3": 81.0,
+   "vol_a_mm3": 3848.5,
+   "vol_b_mm3": 2430.0,
+   "pct_of_smaller": 3.3
+  },
+  {
+   "a": "HI1A_CHARNIERE_PANNEAU_A",
+   "b": "P001_PANNEAU_INTERIEUR_PC_ABS",
+   "inter_mm3": 75.0,
+   "vol_a_mm3": 2430.0,
+   "vol_b_mm3": 279915.6,
+   "pct_of_smaller": 3.1
+  },
+  {
+   "a": "HI2A_CHARNIERE_PANNEAU_A",
+   "b": "P001_PANNEAU_INTERIEUR_PC_ABS",
+   "inter_mm3": 75.0,
+   "vol_a_mm3": 2430.0,
+   "vol_b_mm3": 279915.6,
+   "pct_of_smaller": 3.1
+  },
+  {
+   "a": "BCP1_BAGUE_ESSAI_CHARNIERE_PORTE",
+   "b": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "inter_mm3": 55.85,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 530812.9,
+   "pct_of_smaller": 42.0
+  },
+  {
+   "a": "BCP2_BAGUE_ESSAI_CHARNIERE_PORTE",
+   "b": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "inter_mm3": 55.85,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 530812.9,
+   "pct_of_smaller": 42.0
+  },
+  {
+   "a": "BCP1_BAGUE_ESSAI_CHARNIERE_PORTE",
+   "b": "HD1B_AXE_CHARNIERE_PORTE",
+   "inter_mm3": 48.12,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 687.6,
+   "pct_of_smaller": 36.2
+  },
+  {
+   "a": "BCP2_BAGUE_ESSAI_CHARNIERE_PORTE",
+   "b": "HD2B_AXE_CHARNIERE_PORTE",
+   "inter_mm3": 48.12,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 687.6,
+   "pct_of_smaller": 36.2
+  },
+  {
+   "a": "BCP1_BAGUE_ESSAI_CHARNIERE_PANNEAU",
+   "b": "HI1B_AXE_PANNEAU_PLASTIQUE",
+   "inter_mm3": 37.66,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 579.1,
+   "pct_of_smaller": 28.4
+  },
+  {
+   "a": "BCP2_BAGUE_ESSAI_CHARNIERE_PANNEAU",
+   "b": "HI2B_AXE_PANNEAU_PLASTIQUE",
+   "inter_mm3": 37.66,
+   "vol_a_mm3": 132.8,
+   "vol_b_mm3": 579.1,
+   "pct_of_smaller": 28.4
+  },
+  {
+   "a": "BR01_BRIDE_MAINTIEN_ECRAN",
+   "b": "E004_MODULE_ECRAN_165_104_5p25",
+   "inter_mm3": 19.74,
+   "vol_a_mm3": 528.0,
+   "vol_b_mm3": 90090.0,
+   "pct_of_smaller": 3.7
+  },
+  {
+   "a": "BR02_BRIDE_MAINTIEN_ECRAN",
+   "b": "E004_MODULE_ECRAN_165_104_5p25",
+   "inter_mm3": 19.74,
+   "vol_a_mm3": 528.0,
+   "vol_b_mm3": 90090.0,
+   "pct_of_smaller": 3.7
+  },
+  {
+   "a": "BR03_BRIDE_MAINTIEN_ECRAN",
+   "b": "E004_MODULE_ECRAN_165_104_5p25",
+   "inter_mm3": 19.74,
+   "vol_a_mm3": 528.0,
+   "vol_b_mm3": 90090.0,
+   "pct_of_smaller": 3.7
+  },
+  {
+   "a": "BR04_BRIDE_MAINTIEN_ECRAN",
+   "b": "E004_MODULE_ECRAN_165_104_5p25",
+   "inter_mm3": 19.74,
+   "vol_a_mm3": 528.0,
+   "vol_b_mm3": 90090.0,
+   "pct_of_smaller": 3.7
+  },
+  {
+   "a": "RV01_BRIDE_VITRE_HAUT_10TROUS",
+   "b": "SV04_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV01_BRIDE_VITRE_HAUT_10TROUS",
+   "b": "SV05_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV01_BRIDE_VITRE_HAUT_10TROUS",
+   "b": "SV06_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV02_BRIDE_VITRE_BAS_10TROUS",
+   "b": "SV01_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV02_BRIDE_VITRE_BAS_10TROUS",
+   "b": "SV02_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV02_BRIDE_VITRE_BAS_10TROUS",
+   "b": "SV03_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 21163.0,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV03_BRIDE_VITRE_GAUCHE_10TROUS",
+   "b": "SV07_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 14228.7,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV03_BRIDE_VITRE_GAUCHE_10TROUS",
+   "b": "SV08_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 14228.7,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV04_BRIDE_VITRE_DROITE_10TROUS",
+   "b": "SV09_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 14228.7,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "RV04_BRIDE_VITRE_DROITE_10TROUS",
+   "b": "SV10_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 14.35,
+   "vol_a_mm3": 14228.7,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 14.6
+  },
+  {
+   "a": "E001_PCB_TBT_185X215",
+   "b": "PLG2_PLAQUETTE_JONCTION_GAUCHE_2",
+   "inter_mm3": 11.9,
+   "vol_a_mm3": 63640.0,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 0.7
+  },
+  {
+   "a": "E001_PCB_TBT_185X215",
+   "b": "PLG3_PLAQUETTE_JONCTION_GAUCHE_3",
+   "inter_mm3": 11.9,
+   "vol_a_mm3": 63640.0,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 0.7
+  },
+  {
+   "a": "E001_PCB_TBT_185X215",
+   "b": "PLG1_PLAQUETTE_JONCTION_GAUCHE_1",
+   "inter_mm3": 10.15,
+   "vol_a_mm3": 63640.0,
+   "vol_b_mm3": 1781.5,
+   "pct_of_smaller": 0.6
+  },
+  {
+   "a": "IV01_INSERT_LAITON_M3_MODELE",
+   "b": "SV01_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV02_INSERT_LAITON_M3_MODELE",
+   "b": "SV02_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV03_INSERT_LAITON_M3_MODELE",
+   "b": "SV03_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV04_INSERT_LAITON_M3_MODELE",
+   "b": "SV04_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV05_INSERT_LAITON_M3_MODELE",
+   "b": "SV05_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV06_INSERT_LAITON_M3_MODELE",
+   "b": "SV06_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV07_INSERT_LAITON_M3_MODELE",
+   "b": "SV07_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV08_INSERT_LAITON_M3_MODELE",
+   "b": "SV08_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV09_INSERT_LAITON_M3_MODELE",
+   "b": "SV09_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "IV10_INSERT_LAITON_M3_MODELE",
+   "b": "SV10_VIS_M3_L10_TETE_PAN",
+   "inter_mm3": 9.86,
+   "vol_a_mm3": 38.3,
+   "vol_b_mm3": 98.6,
+   "pct_of_smaller": 25.8
+  },
+  {
+   "a": "D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3",
+   "b": "J002_JOINT_PLAT_VITRE_EDPM_PROVISOIRE",
+   "inter_mm3": 9.58,
+   "vol_a_mm3": 530812.9,
+   "vol_b_mm3": 8204.0,
+   "pct_of_smaller": 0.1
+  }
+ ]
+}

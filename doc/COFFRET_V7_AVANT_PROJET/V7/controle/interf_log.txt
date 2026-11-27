@@ -1,0 +1,5 @@
+loaded 128 parts in 1.4s
+178 candidate AABB-overlapping pairs
+  100/178 pairs, 2s, 1 hits
+DONE 1 interferences > 0.5 mm3 ; total 5.1s
+        2966.1 mm3    11.6% | D001_PORTE_CADRE_PC_ABS  <>  J001_JOINT_CORDON_4x5

@@ -1,0 +1,14 @@
+# Environnement Python et sorties de compilation
+.venv/
+build/
+__pycache__/
+*.pyc
+
+# Copies de sauvegarde et versions intermediaires
+*.bak
+*.avant_*
+
+# Documents d entree tiers / client (schemas, notices fabricants) : hors depot public
+fwd/
+fwd.zip
+hw/calc/ra8d1_ds_r140.txt

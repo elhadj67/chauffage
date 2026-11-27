@@ -1,0 +1,61 @@
+# Coffret ECU Chaufferie — révision V7 (avant-projet)
+
+**V7 = V4 + apports du V6 externe, sans ses conflits.** C'est désormais le **modèle de référence** : le V4 est conservé pour l'historique, le V6 n'est plus suivi.
+
+| Fichier | Contenu |
+|---|---|
+| `../build_v7.py` | Script CadQuery (généré par `../V6/make_v7.py` à partir de `../build_v4.py`) |
+| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 128 pièces |
+| `PIECES_STEP/` | Un STEP par pièce |
+| `NOMENCLATURE_V7.csv` | Nomenclature |
+| `CONTROLE_V7.txt` | Contrôle intégré : interférences, débattements, jeux, masses |
+| `controle/` | Contrôles indépendants (scripts de l'autre session + montage des presse-étoupes) |
+| `sections_220/` | 8 quadrants imprimables (coque et porte) en STEP et STL, avec trous de pions |
+| `VUE_*.svg` | Vues filaires |
+
+## Ce que le V7 reprend du V6
+- **Vitre retenue de l'intérieur**, au lieu d'être collée :
+  - 4 réglettes vissées sur 10 bossages moulés dans la porte, avec inserts laiton M3 et vis M3 ;
+  - joint plat EPDM de 5 × 1 mm entre la façade et la vitre ;
+  - aucun trou dans la vitre, aucune vis traversant la façade, donc l'étanchéité est conservée.
+- **8 plaquettes de jonction** pour le prototype imprimé, **à cheval sur les lignes de coupe** X = 0 et Y = 0 (fond, côtés, haut, bas), à l'écart des cartes, des bossages et de la cloison.
+- **Co-processeurs** U001 (carte TBTS) et U002 (carte 230 V). U002 est placé hors de l'alimentation : c'était un conflit du V6.
+- **Bornier TBTS de 79 bornes sur deux étages** (TL079A/B). Les borniers TL01 à TL05 du V6, en double, sont supprimés.
+- **Connecteurs de service** :
+  - **COM1 (RJ45)** au dos de la carte CPU ;
+  - **COM2 (USB-C)** : embase étanche vissée sur le panneau, reliée à la CPU par un câble court ;
+  - **RS-485 et CAN d'extension (ex-COM3 / COM4)** sur le bornier TBTS fixe, puis vers la CPU par le faisceau de charnière. Dans le V6, ils traversaient la carte CPU.
+
+## Ce que le V7 garde du V4, et qui corrige le V6
+- **Charnières de porte à l'extérieur** de la paroi (axe à x = −194 mm) et joint à x = ±186 mm : les charnières et les fermetures ne coupent plus le joint (IP65).
+- **Carte CPU de 200 × 140 mm** (RA8D1 en BGA-224) et **carte de façade en L**, reliées par un connecteur carte-à-carte de 5 mm, au lieu de la carte de 200 × 120 mm et de la carte d'interface sur nappe du V6.
+- Écran tenu par 2 brides ; gorge et cordon de joint ; parois de 3 mm ; bossages d'inserts.
+
+## Résultats des contrôles
+
+| Contrôle | V6 | V7 |
+|---|---|---|
+| Interférences > 0,5 mm³ (`interference.py`) | 97, dont **33 à examiner** | **1**, la compression voulue du joint ; **0 à examiner** |
+| Contrôle intégré, porte fermée | — | Aucune collision |
+| Ouverture de la porte / du panneau | Non vérifiée | Libre jusqu'à 120° / 90° (butée à prévoir à 90°) |
+| Presse-étoupes : coaxialité, jeu entre écrous | Conforme | Conforme : écart d'axe 0 mm, jeu entre bords ≥ 10 mm (M20) et 15 mm (M25) |
+| Presse-étoupes : montage dans la paroi | — | 13 / 13 : traversent la paroi, passage libre, jeu radial < 0,5 mm |
+| Découpe pour plateau de 220 mm | 8 sections | 8 sections OK : coque en 4 × 198 × 170 × 136 mm, porte en 4 × 198 × 140 × 24,5 mm |
+
+**Note sur `gland_check.py`.** Il signale « ne traverse pas la coque » pour les 13 presse-étoupes du V7. C'est une fausse alerte : le script cherche un recouvrement entre le corps et la coque, comme dans le V6. Le V7 modélise un perçage à la cote (Ø20,5 et Ø25,5) avec un filetage sans recouvrement. Le montage réel est vérifié par `../V6/gland_fit_check.py` (`controle/presse_etoupes_montage.txt`).
+
+## Jeux principaux
+- Bouton du codeur → vitre : 9 mm.
+- Bouton du codeur → plan des têtes de vis de la vitre : 4,4 mm. Les têtes sont en bordure, loin du codeur.
+- Carte CPU → alimentation 230 V : 50 mm.
+- Câblage sous les cartes : 39 mm.
+- Cartes → cloison : 8,5 mm de chaque côté.
+- Compression du joint : 30 %.
+
+## Encore à faire (bureau d'études / mouleur)
+- Dépouilles, plan de joint, analyse de fabricabilité, simulation d'injection.
+- Référence du cordon de joint et des inserts M3.
+- Butée du panneau à 90°.
+- Vrais modèles STEP des composants : écran, AC/DC, relais, borniers, presse-étoupes réels (dont l'accès à la clé de serrage).
+- Distances d'isolement selon EN 60730-1.
+- Pour le **prototype imprimé** : percer les trous M3 des plaquettes de jonction dans les quadrants ; ne pas mettre le 230 V sous tension dans un boîtier imprimé.

@@ -1,0 +1,18 @@
+﻿M001_COQUE_FOND_PC_ABS
+  X+Y+    198.0 x  170.0 x  136.0 mm   OK
+  X-Y+    198.0 x  170.0 x  136.0 mm   OK
+  X-Y-    198.0 x  170.0 x  136.0 mm   OK
+  X+Y-    198.0 x  170.0 x  136.0 mm   OK
+D001_PORTE_CADRE_PC_ABS
+  X+Y+    198.0 x  140.0 x   24.5 mm   OK
+  X-Y+    198.0 x  140.0 x   24.5 mm   OK
+  X-Y-    198.0 x  140.0 x   24.5 mm   OK
+  X+Y-    198.0 x  140.0 x   24.5 mm   OK
+P001_PANNEAU_INTERIEUR_PC_ABS
+  X+Y+    178.0 x  126.0 x   17.4 mm   OK
+  X-Y+    184.0 x  126.0 x   19.9 mm   OK
+  X-Y-    184.0 x  126.0 x   13.3 mm   OK
+  X+Y-    178.0 x  126.0 x   10.8 mm   OK
+
+12 sections exportées -> hw\cao\V7\sections_220
+Plateau = 220.0 mm ; toutes 'OK' tiennent à plat.

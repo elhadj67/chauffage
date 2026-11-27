@@ -1,0 +1,137 @@
+﻿Repere;Designation;Famille;Groupe;X_mm;Y_mm;Z_mm;Volume_cm3;Notes
+M001;COQUE_FOND_PC_ABS;Enveloppe;base;396.0;340.0;136.0;878.7;"PC/ABS UL94 V-0 ; parois et fond 3 mm ; gorge joint 4x4 ; dépouilles à ajouter (1° mini)"
+J001;JOINT_CORDON_4x5;Etancheite;base;376.0;276.0;5.0;25.5;"Cordon continu, angles R>=6 ; dépasse de 1 mm, compressé 1,5 mm par la nervure (30 %)"
+I001;CLOISON_ISOLANTE;Isolation;base;3.0;273.0;70.0;57.3;"PC V-0 GWFI 850 °C ; x 15,5..18,5 ; Z 3..73 ; distances 230 V/TBTS à justifier"
+E001;PCB_TBT_185x215;Electronique;base;185.0;215.0;1.6;63.6;"Carte d'entrées ; bord bas Y=-98 (39 mm de câblage)"
+E002;PCB_230V_145x215;Electronique;base;145.0;215.0;1.6;49.9;Carte de puissance
+E003;ALIM_IRM60_87x52x30;Electronique;base;87.0;52.0;30.0;135.7;MEAN WELL IRM-60-24
+R01;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R02;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R03;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R04;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R05;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R06;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R07;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R08;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R09;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R10;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R11;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+R12;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
+S01;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S02;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S03;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S04;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S05;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S06;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S07;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S08;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S09;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S10;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S11;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+S12;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
+TH01;BORNIER_230V_27x5.08;Electronique;base;137.2;13.0;25.0;44.6;27 pôles 5,08 mm, fiche comprise
+TL079A;BORNIER_TBTS_79P_ETAGE1;Electronique;base;140.0;10.0;19.0;26.6;1er étage, fiche comprise
+TL079B;BORNIER_TBTS_79P_ETAGE2;Electronique;base;140.0;10.0;27.0;37.8;2e étage, fiche comprise
+U001;COPROCESSEUR_TBTS_CANFD;Electronique;base;12.0;12.0;2.0;0.3;RA4E2 ou STM32G0B1 : modules logiques @1 UI-8, @2 UI-8, @3 DI-16
+U002;COPROCESSEUR_PUISSANCE_CANFD;Electronique;base;12.0;12.0;2.0;0.3;"RA4E2 ou STM32G0B1 : @4 DO-8R, @5 DO-4R, @6 AO-4 ; hors de l'alimentation"
+PLD1;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
+PLD2;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
+PLD3;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;34.0;18.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
+PLD4;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;34.0;18.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
+PLG1;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;3.0;34.0;18.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
+PLG2;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;3.0;34.0;18.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
+PLG3;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;34.0;3.0;18.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
+PLG4;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;34.0;3.0;18.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
+PG201;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
+EC201;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
+PG202;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
+EC202;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
+PG203;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
+EC203;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
+PG204;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
+EC204;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
+PG205;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
+EC205;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
+PG206;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
+EC206;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
+PG207;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
+EC207;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
+PG208;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
+EC208;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
+PG251;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
+EC251;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
+PG252;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
+EC252;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
+PG253;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
+EC253;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
+PG254;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
+EC254;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
+PG255;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
+EC255;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
+P001;PANNEAU_INTERIEUR_PC_ABS;Enveloppe;panel;362.0;252.0;19.9;227.3;"PC/ABS V-0 3 mm ; fenêtre 158x90 ; charnière gauche ; bossages intégrés"
+PLP1;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3
+PLP2;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3
+PLP3;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;34.0;18.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3
+PLP4;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;34.0;18.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3
+AXB;AXE_CHARNIERE_PANNEAU_D3;Articulation;pin;3.0;45.0;3.0;0.3;Axe inox Ø3 (passe dans le charnon et les blocs)
+AXH;AXE_CHARNIERE_PANNEAU_D3;Articulation;pin;3.0;45.0;3.0;0.3;Axe inox Ø3 (passe dans le charnon et les blocs)
+E004;MODULE_ECRAN_7P_165x104x5.25;Electronique;panel;165.0;104.0;5.2;90.1;Newhaven NHD-7.0-800480AF-ASXP-CTP (encombrement)
+E005;ZONE_ACTIVE_154x86;Electronique;panel;154.0;86.0;0.1;1.3;Dans la fenêtre 158x90 du panneau
+BRG;BRIDE_ECRAN;Fixation;panel;14.0;80.0;3.0;3.4;"Inox 1,5 mm ou PC ; vis M2,5 dans bossage"
+BRD;BRIDE_ECRAN;Fixation;panel;14.0;80.0;3.0;3.4;"Inox 1,5 mm ou PC ; vis M2,5 dans bossage"
+E006;PCB_CPU_6C_200x140;Electronique;panel;200.0;140.0;1.6;44.8;"RA8D1 BGA-224 + SDRAM + Flash octale + FRAM + Ethernet + RS-485 + CAN FD ; connecteur d'écran"
+E007;RA8D1_R7FA8D1AHECBD_BGA224;Electronique;panel;13.0;13.0;1.4;0.2;"BGA 13x13 pas 0,8 ; sans MIPI ; écran sur broches LCD groupe _B, SDRAM groupe _A"
+E008;SDRAM_TSOP54;Electronique;panel;22.0;11.0;1.2;0.3;IS42S16160J 256 Mbit x16
+COM1;RJ45_ETHERNET;Electronique;panel;16.0;13.0;13.0;2.7;"Face arrière ; câble Ethernet avec boucle de charnière"
+COM2;USB_C_SERVICE_EMBASE_PANNEAU;Electronique;panel;18.0;10.0;16.5;1.2;"Embase USB-C étanche à visser (capuchon), câble court vers la CPU ; RS-485 et CAN d'extension sur le bornier TBTS"
+E010;CONNECTEUR_FAISCEAU_16P;Electronique;panel;25.0;8.0;9.0;1.8;Faisceau de charnière : 24 V, CAN FD, 2 x RS-485 isolées, chien de garde, ouverture
+E011;PCB_FACADE_2C_L;Electronique;panel;255.0;180.0;1.6;38.4;"Touches, codeur, voyants ; recouvre la CPU sur y -45..-30 (connecteur carte-à-carte)"
+E012;CONNECTEUR_CARTE_A_CARTE_5mm;Electronique;panel;30.0;6.0;5.0;0.9;"2 x 10 contacts, hauteur 5 mm (ex. Samtec, Hirose ; référence à choisir)"
+E0131;ENTRETOISE_CPU_FACADE_5mm;Fixation;panel;6.0;6.0;5.0;0.1;Tient le bas de la CPU sous la carte de façade
+E0132;ENTRETOISE_CPU_FACADE_5mm;Fixation;panel;6.0;6.0;5.0;0.1;Tient le bas de la CPU sous la carte de façade
+B01;TOUCHE_CAPUCHON_13x13;Interface;panel;13.0;13.0;15.0;2.5;Tact switch sur la carte de façade + capuchon (dépasse de 5 mm)
+B02;TOUCHE_CAPUCHON_13x13;Interface;panel;13.0;13.0;15.0;2.5;Tact switch sur la carte de façade + capuchon (dépasse de 5 mm)
+B03;TOUCHE_CAPUCHON_13x13;Interface;panel;13.0;13.0;15.0;2.5;Tact switch sur la carte de façade + capuchon (dépasse de 5 mm)
+B04;TOUCHE_CAPUCHON_13x13;Interface;panel;13.0;13.0;15.0;2.5;Tact switch sur la carte de façade + capuchon (dépasse de 5 mm)
+EN01;CODEUR_CORPS;Interface;panel;12.0;12.0;7.0;1.0;Codeur à poussoir sur la carte de façade, canon M9 traversant le panneau
+EN02;CODEUR_CANON_M9;Interface;panel;9.0;9.0;4.8;0.3;
+EN03;BOUTON_CODEUR_D26_H20;Interface;panel;26.0;26.0;20.0;10.6;Jeu à la vitre fermée : 9 mm
+L01;GUIDE_LUMIERE_D5;Interface;panel;5.0;5.0;11.8;0.2;Marche vert
+L02;GUIDE_LUMIERE_D5;Interface;panel;5.0;5.0;11.8;0.2;Alarme rouge
+L03;GUIDE_LUMIERE_D5;Interface;panel;5.0;5.0;11.8;0.2;Bus jaune
+L04;GUIDE_LUMIERE_D5;Interface;panel;5.0;5.0;11.8;0.2;Défaut rouge clignotant
+D001;PORTE_CADRE_PC_ABS;Enveloppe;door;396.0;280.0;24.5;180.2;"Cadre 3 mm ; fenêtre 340x240 ; nervure de compression ; charnons, pattes et 12 bossages Ø10 pour inserts M3"
+D002;VITRE_PC_348x248x3;Enveloppe;door;348.0;248.0;3.0;258.9;"PC compact anti-UV ; plaquée contre la façade par 4 réglettes vissées, sur joint plat"
+J002;JOINT_PLAT_VITRE_EPDM;Etancheite;door;348.0;248.0;1.0;5.9;Bande EPDM cellulaire 5 mm x 1 mm (avant compression) entre façade et vitre
+RV01;REGLETTE_VITRE_HAUT;Fixation;door;352.0;16.0;3.0;16.8;"Plat aluminium 16 x 3 mm coupé et percé (non imprimé) ; plaque la vitre ; trous M3 Ø3,3"
+RV02;REGLETTE_VITRE_BAS;Fixation;door;352.0;16.0;3.0;16.8;"Plat aluminium 16 x 3 mm coupé et percé (non imprimé) ; plaque la vitre ; trous M3 Ø3,3"
+RV03;REGLETTE_VITRE_GAUCHE;Fixation;door;16.0;220.0;3.0;10.5;"Plat aluminium 16 x 3 mm coupé et percé (non imprimé) ; plaque la vitre ; trous M3 Ø3,3"
+RV04;REGLETTE_VITRE_DROITE;Fixation;door;16.0;220.0;3.0;10.5;"Plat aluminium 16 x 3 mm coupé et percé (non imprimé) ; plaque la vitre ; trous M3 Ø3,3"
+IV01;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV01;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV02;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV02;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV03;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV03;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV04;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV04;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV05;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV05;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV06;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV06;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV07;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV07;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV08;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV08;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV09;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV09;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV10;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV10;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV11;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV11;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+IV12;INSERT_LAITON_M3;Quincaillerie;door;4.0;4.0;4.0;0.0;"Insert à chaud M3 court (L <= 4 mm, Ø ext. 4,5 à 5) ; perçage Ø4,0 à valider par l'éprouvette"
+SV12;VIS_M3_TETE_CYL;Quincaillerie;door;5.4;5.4;8.5;0.1;Vis inox M3 x 8 (modèle simplifié)
+AXPB;AXE_CHARNIERE_PORTE_D3;Articulation;pin;3.0;45.0;3.0;0.3;Axe inox Ø3
+AXPH;AXE_CHARNIERE_PORTE_D3;Articulation;pin;3.0;45.0;3.0;0.3;Axe inox Ø3
+VQB;VIS_QUART_DE_TOUR;Fermeture;door;7.0;7.0;22.0;0.3;Vis imperdable M3 / quart de tour
+VQH;VIS_QUART_DE_TOUR;Fermeture;door;7.0;7.0;22.0;0.3;Vis imperdable M3 / quart de tour

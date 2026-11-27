@@ -1,0 +1,24 @@
+CONTRÔLE AUTOMATIQUE — COFFRET V4
+========================================
+Pièces : 92
+
+Interférences porte fermée :
+  aucune collision
+  ATTENDU   J001 x D001 :   2966.1 mm3 (compression du joint par la nervure)
+
+Débattement de la porte (15° à 120°) :
+  libre
+
+Débattement du panneau intérieur, porte ouverte (15° à 90°) ; contact au-delà de 92° -> butée à 90° :
+  libre
+
+Jeux principaux :
+  Bouton codeur -> vitre (mm)                        10.0
+  Carte CPU (arrière) -> alimentation 230 V (mm)     50.4
+  Bas des cartes -> paroi basse (mm)                 39.0
+  Carte TBTS -> cloison (mm)                          8.5
+  Carte 230 V -> cloison (mm)                         8.5
+  Compression du joint (%)                           30.0
+
+Masses estimées (PC/ABS 1,18 g/cm3) :
+  coque 1037 g, porte 209 g, panneau 268 g

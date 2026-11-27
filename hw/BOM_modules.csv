@@ -1,0 +1,21 @@
+Module;Fonction;Fabricant;Reference;Qte;Prix_unitaire_estime_EUR;Remarque
+COMMUN;Microcontroleur avec CAN FD;Renesas / ST;RA4E2;1;2.50;Decide le 31/10/2026
+COMMUN;Emetteur-recepteur CAN FD;Texas Instruments;TCAN1044AVDR;1;0.80;
+COMMUN;Buck 24 V -> 3,3 V;Texas Instruments;LMR36006;1;1.20;
+COMMUN;Roue codeuse d'adresse + LED d'etat;-;Divers;1;2.00;
+COMMUN;Boitier rail DIN avec connecteur de bus 24 V + CAN FD;Phoenix Contact;ME-IO 22,5 / 45 + T-BUS;1;8.00;
+UI-8;CAN 24 bits 12 entrees, 2 sources de courant;Texas Instruments;ADS124S08IPBSR;1;9.50;
+UI-8;Resistance de reference 5,11 kOhm 0,05 % 5 ppm/K;Vishay (a confirmer);PTN couche mince;1;2.00;Etalonnage en production ; detail hw/BOM_UI8.csv
+UI-8;Commutateurs analogiques de mode (RTD / U / I / TOR);Texas Instruments;TMUX1309;4;0.80;
+UI-8;Protection par voie (CTP, TVS, diodes);-;Divers;8;0.60;Tient 24 V AC/DC branche par erreur
+UI-8;Fusible rearmable 24 V capteurs 4-20 mA;-;PTC 50 mA;8;0.15;
+DI-16;Entree TOR 24 V isolee IEC 61131-2 (2 voies);Texas Instruments;ISO1212DBQR;8;1.60;
+DO-8R;Relais 6 A 250 V AC isolation renforcee;Finder / Omron;34.51 ou G5Q;8;2.20;
+DO-8R;Pilote de relais;Texas Instruments;TPL7407LPWR;1;0.40;
+DO-8R;Commutateur de forcage 0/Auto/1 avec lecture de position;-;Inverseur 3 positions;8;0.90;
+AO-8;CNA 16 bits 8 voies;Analog Devices;AD5676BRUZ;1;9.00;
+AO-8;Ampli operationnel quadruple (gain 2, sortie 10 V / 10 mA);Texas Instruments;OPA4197;2;3.00;
+AO-8;Protection de sortie (R serie + TVS);-;Divers;8;0.30;
+AO-8 option;Sortie 4-20 mA;Texas Instruments;XTR111;8;2.50;Par voie
+TR-8;Triac 24 V AC + optocoupleur a passage par zero;NXP / onsemi;BT134 + MOC3063;8;0.90;Climatisation : tetes thermiques
+FCU-4;Relais vitesses ventilateur (3 par FCU);-;Relais 3 A;12;1.20;Climatisation : ventilo-convecteurs

@@ -1,0 +1,13 @@
+M001_COQUE_FOND_PC_ABS
+  X+Y+    198.0 x  170.0 x  136.0 mm   OK
+  X-Y+    198.0 x  170.0 x  136.0 mm   OK
+  X-Y-    198.0 x  170.0 x  136.0 mm   OK
+  X+Y-    198.0 x  170.0 x  136.0 mm   OK
+D001_PORTE_CADRE_PC_ABS
+  X+Y+    198.0 x  140.0 x   24.5 mm   OK
+  X-Y+    198.0 x  140.0 x   24.5 mm   OK
+  X-Y-    198.0 x  140.0 x   24.5 mm   OK
+  X+Y-    198.0 x  140.0 x   24.5 mm   OK
+
+8 sections exportees -> hw/cao/V7/sections_220
+Plateau = 220.0 mm ; toutes 'OK' tiennent a plat.

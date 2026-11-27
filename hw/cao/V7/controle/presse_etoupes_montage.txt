@@ -1,0 +1,15 @@
+﻿PG201  M20  x= -162.0 z= 40.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG202  M20  x= -124.0 z= 40.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG203  M20  x=  -86.0 z= 40.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG204  M20  x=  -48.0 z= 40.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG205  M20  x= -162.0 z= 90.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG206  M20  x= -124.0 z= 90.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG207  M20  x=  -86.0 z= 90.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG208  M20  x=  -48.0 z= 90.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG251  M25  x=   45.0 z= 40.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG252  M25  x=   95.0 z= 40.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG253  M25  x=  145.0 z= 40.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG254  M25  x=   70.0 z= 90.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+PG255  M25  x=  120.0 z= 90.0  traverse=oui  passage libre=oui  jeu < 0,5 mm=oui  OK
+
+SYNTHÈSE : 13 presse-étoupes correctement montés

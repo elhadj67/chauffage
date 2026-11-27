@@ -1,0 +1,50 @@
+TOTAL 97 interferences  |  attendues 64  |  A EXAMINER 33
+
+================ A EXAMINER (potentiels vrais conflits) ================
+     3920.4 mm3   86.4%smaller | TL02_BORNIER_TBT_BAS [bornier_legacy]  <>  TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT [bornier79]
+     3920.4 mm3   86.4%smaller | TL03_BORNIER_TBT_BAS [bornier_legacy]  <>  TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT [bornier79]
+     3920.4 mm3   86.4%smaller | TL04_BORNIER_TBT_BAS [bornier_legacy]  <>  TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT [bornier79]
+     3920.4 mm3   86.4%smaller | TL05_BORNIER_TBT_BAS [bornier_legacy]  <>  TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT [bornier79]
+     3702.6 mm3   81.6%smaller | TL01_BORNIER_TBT_BAS [bornier_legacy]  <>  TL079_BORNIER_TBTS_79_POSITIONS_DEUX_ETAGES_GABARIT [bornier79]
+     2277.0 mm3   32.4%smaller | D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3 [cadre_porte]  <>  HD1A_CHARNIERE_PORTE_CORPS [charniere]
+     2277.0 mm3   32.4%smaller | D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3 [cadre_porte]  <>  HD2A_CHARNIERE_PORTE_CORPS [charniere]
+      384.0 mm3   13.3%smaller | COM1_ETHERNET_RJ45 [connecteur]  <>  E006_PCB_CPU_200X120 [pcb/elec]
+      384.0 mm3   13.3%smaller | COM2_USB_C_SERVICE [connecteur]  <>  E006_PCB_CPU_200X120 [pcb/elec]
+      384.0 mm3   13.3%smaller | COM3_RS485_ISOLEE [connecteur]  <>  E006_PCB_CPU_200X120 [pcb/elec]
+      326.4 mm3   11.3%smaller | COM4_CAN_FD_EXTENSION [connecteur]  <>  E006_PCB_CPU_200X120 [pcb/elec]
+      166.8 mm3   24.3%smaller | D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3 [cadre_porte]  <>  HD1B_AXE_CHARNIERE_PORTE [charniere]
+      166.8 mm3   24.3%smaller | D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3 [cadre_porte]  <>  HD2B_AXE_CHARNIERE_PORTE [charniere]
+      162.0 mm3    2.3%smaller | HD1A_CHARNIERE_PORTE_CORPS [charniere]  <>  M001_FOND_COQUE_PERCEMENTS_13 [shell]
+      162.0 mm3    2.3%smaller | HD2A_CHARNIERE_PORTE_CORPS [charniere]  <>  M001_FOND_COQUE_PERCEMENTS_13 [shell]
+      108.0 mm3    2.8%smaller | D003_NERVURE_APPUI_JOINT_PORTE [nervure_joint]  <>  HD1A_CHARNIERE_PORTE_CORPS [charniere]
+      108.0 mm3    2.8%smaller | D003_NERVURE_APPUI_JOINT_PORTE [nervure_joint]  <>  HD2A_CHARNIERE_PORTE_CORPS [charniere]
+      108.0 mm3    2.8%smaller | HD1A_CHARNIERE_PORTE_CORPS [charniere]  <>  J001_JOINT_PERIPHERIQUE_CONTINU [joint]
+      108.0 mm3    2.8%smaller | HD2A_CHARNIERE_PORTE_CORPS [charniere]  <>  J001_JOINT_PERIPHERIQUE_CONTINU [joint]
+       84.0 mm3   29.2%smaller | E003_ALIM_230V_24V_87X52X30 [pcb/elec]  <>  U002_COPROCESSEUR_PUISSANCE_CANFD [coproc]
+       81.0 mm3    3.3%smaller | D003_NERVURE_APPUI_JOINT_PORTE [nervure_joint]  <>  VD1_FERMETURE_QUART_DE_TOUR [fermeture]
+       81.0 mm3    3.3%smaller | D003_NERVURE_APPUI_JOINT_PORTE [nervure_joint]  <>  VD2_FERMETURE_QUART_DE_TOUR [fermeture]
+       75.0 mm3    3.1%smaller | HI1A_CHARNIERE_PANNEAU_A [charniere]  <>  P001_PANNEAU_INTERIEUR_PC_ABS [panneau]
+       75.0 mm3    3.1%smaller | HI2A_CHARNIERE_PANNEAU_A [charniere]  <>  P001_PANNEAU_INTERIEUR_PC_ABS [panneau]
+       55.9 mm3   42.0%smaller | BCP1_BAGUE_ESSAI_CHARNIERE_PORTE [bague]  <>  D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3 [cadre_porte]
+       55.9 mm3   42.0%smaller | BCP2_BAGUE_ESSAI_CHARNIERE_PORTE [bague]  <>  D001_CADRE_PORTE_PC_AVEC_AVANT_TROUS_M3 [cadre_porte]
+       19.7 mm3    3.7%smaller | BR01_BRIDE_MAINTIEN_ECRAN [bride_ecran]  <>  E004_MODULE_ECRAN_165_104_5p25 [pcb/elec]
+       19.7 mm3    3.7%smaller | BR02_BRIDE_MAINTIEN_ECRAN [bride_ecran]  <>  E004_MODULE_ECRAN_165_104_5p25 [pcb/elec]
+       19.7 mm3    3.7%smaller | BR03_BRIDE_MAINTIEN_ECRAN [bride_ecran]  <>  E004_MODULE_ECRAN_165_104_5p25 [pcb/elec]
+       19.7 mm3    3.7%smaller | BR04_BRIDE_MAINTIEN_ECRAN [bride_ecran]  <>  E004_MODULE_ECRAN_165_104_5p25 [pcb/elec]
+       11.9 mm3    0.7%smaller | E001_PCB_TBT_185X215 [pcb/elec]  <>  PLG2_PLAQUETTE_JONCTION_GAUCHE_2 [plaquette]
+       11.9 mm3    0.7%smaller | E001_PCB_TBT_185X215 [pcb/elec]  <>  PLG3_PLAQUETTE_JONCTION_GAUCHE_3 [plaquette]
+       10.2 mm3    0.6%smaller | E001_PCB_TBT_185X215 [pcb/elec]  <>  PLG1_PLAQUETTE_JONCTION_GAUCHE_1 [plaquette]
+
+================ ATTENDUES (contact joint/charniere/visserie/meme-piece) ================
+    1 paires      3848.5 mm3 cumul  |  cadre_porte <> nervure_joint
+    2 paires      2430.0 mm3 cumul  |  cadre_porte <> fermeture
+    4 paires      2388.6 mm3 cumul  |  charniere <> charniere
+   13 paires      2275.3 mm3 cumul  |  presse-etoupe <> shell
+    4 paires      2182.2 mm3 cumul  |  lug <> shell
+    6 paires      1836.0 mm3 cumul  |  plaquette <> shell
+    1 paires      1655.5 mm3 cumul  |  pcb/elec <> pcb/elec
+    8 paires       613.5 mm3 cumul  |  bague <> charniere
+    4 paires       396.0 mm3 cumul  |  bride_vitre <> bride_vitre
+   10 paires       143.5 mm3 cumul  |  bride_vitre <> vis
+   10 paires        98.6 mm3 cumul  |  insert <> vis
+    1 paires         9.6 mm3 cumul  |  cadre_porte <> joint

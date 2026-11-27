@@ -1,0 +1,654 @@
+<title>Coffret ECU Chaufferie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Mise en page : une planche technique. Maquette 3D pleine largeur, puis trois cartouches (cotes, profondeur, implantation). */
+:root {
+  --bg: #eef0ee;          /* gris clair proche du RAL 7035 du coffret */
+  --surface: #f8f9f8;
+  --scene: #e2e6e3;
+  --fg: #1c2321;
+  --muted: #5b6662;
+  --line: #cdd3cf;
+  --accent: #9a5b00;      /* couleur des cotes */
+  --tbts: #2d5da8;        /* zone très basse tension */
+  --hv: #b42318;          /* zone 230 V */
+  --chip-bg: #e3e8e5;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121615; --surface: #1a201e; --scene: #171c1b; --fg: #e6ebe8; --muted: #9aa6a1;
+    --line: #2c3532; --accent: #f0b429; --tbts: #7aa7f0; --hv: #f2836f; --chip-bg: #232b28;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121615; --surface: #1a201e; --scene: #171c1b; --fg: #e6ebe8; --muted: #9aa6a1;
+  --line: #2c3532; --accent: #f0b429; --tbts: #7aa7f0; --hv: #f2836f; --chip-bg: #232b28;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 8px; }
+.eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lead { margin: 0; max-width: 68ch; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { font-family: var(--font-data); font-size: 12.5px; padding: 4px 9px; border-radius: 4px; background: var(--chip-bg); color: var(--fg); font-variant-numeric: tabular-nums; }
+.chip strong { color: var(--accent); font-weight: 500; }
+
+.viewer { display: grid; gap: 10px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.group-label { font-family: var(--font-data); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+button.tb {
+  font: 500 13.5px/1 var(--font-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 5px; padding: 8px 11px; cursor: pointer;
+}
+button.tb:hover { border-color: var(--muted); }
+button.tb[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 74vh; min-height: 340px;
+  background: var(--scene); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none;
+}
+@media (max-width: 640px) { #stage { aspect-ratio: 4 / 5; } }
+#stage canvas { display: block; width: 100%; height: 100%; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.dim {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  font-family: var(--font-data); font-size: 12.5px; font-weight: 500; color: var(--accent);
+  background: var(--scene); padding: 1px 5px; border-radius: 3px; font-variant-numeric: tabular-nums;
+}
+.dim.small { font-size: 11px; }
+.dim.tbts { color: var(--tbts); }
+.dim.hv { color: var(--hv); }
+.hint { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+
+.sheets { display: grid; grid-template-columns: 1fr 1.25fr 1.15fr; gap: 16px; align-items: start; }
+@media (max-width: 980px) { .sheets { grid-template-columns: 1fr; } }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 16px 14px; min-width: 0; display: grid; gap: 10px; }
+.sheet h2 { font-family: var(--font-display); font-weight: 600; font-size: 19px; margin: 0; }
+.sheet p { margin: 0; color: var(--muted); font-size: 13.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+td, th { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+th { font-weight: 500; color: var(--muted); padding-right: 10px; }
+td.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; padding-left: 10px; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+
+.stack { display: flex; height: 30px; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+.stack span { display: block; height: 100%; }
+.scale { display: flex; justify-content: space-between; font-family: var(--font-data); font-size: 11px; color: var(--muted); margin-top: -4px; }
+.stack-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.stack-list li { display: grid; grid-template-columns: 12px 104px 1fr; gap: 8px; align-items: baseline; }
+.sw { width: 12px; height: 12px; border-radius: 2px; align-self: center; }
+.mm { font-family: var(--font-data); font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+
+.parts { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.parts button {
+  width: 100%; display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: baseline; text-align: left;
+  font: 400 13.5px/1.35 var(--font-body); color: var(--fg); background: transparent; border: 0; border-radius: 4px;
+  padding: 6px 6px; cursor: pointer;
+}
+.parts button:hover, .parts button:focus-visible { background: var(--chip-bg); }
+.parts .mm { text-align: right; }
+.zone { font-family: var(--font-data); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 5px; border-radius: 3px; border: 1px solid currentColor; margin-left: 6px; }
+.zone.t { color: var(--tbts); } .zone.h { color: var(--hv); }
+footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; }
+footer code { font-family: var(--font-data); font-size: 12px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">ECU Chaufferie · coffret mural intégré · maquette 3D</div>
+    <h1>Coffret ECU Chaufferie</h1>
+    <p class="lead">CPU Renesas RA8D1, écran tactile 7″ 800 × 480, 16 entrées universelles, 16 TOR, 12 relais et 4 sorties 0-10 V dans un coffret polycarbonate. Faites tourner la maquette, ouvrez la porte et le panneau intérieur pour voir les cartes. Cotes de la CAO V4.</p>
+    <div class="chips">
+      <span class="chip"><strong>380 × 280 × 160</strong> mm hors tout</span>
+      <span class="chip">IP65 visé · classe II</span>
+      <span class="chip">RAL 7035</span>
+      <span class="chip">8 × M20 + 5 × M25</span>
+      <span class="chip">AC/DC 60 W</span>
+    </div>
+  </header>
+
+  <section class="viewer" aria-label="Maquette 3D">
+    <div class="toolbar">
+      <div class="group" role="group" aria-label="Point de vue">
+        <span class="group-label">Vue</span>
+        <button class="tb" id="v-trois" data-view="trois" aria-pressed="true">3/4</button>
+        <button class="tb" id="v-face" data-view="face" aria-pressed="false">Face</button>
+        <button class="tb" id="v-profil" data-view="profil" aria-pressed="false">Profil</button>
+        <button class="tb" id="v-dessous" data-view="dessous" aria-pressed="false">Dessous</button>
+      </div>
+      <div class="group" role="group" aria-label="Affichage">
+        <span class="group-label">Afficher</span>
+        <button class="tb" id="t-porte" aria-pressed="true">Porte ouverte</button>
+        <button class="tb" id="t-capot" aria-pressed="false">Panneau ouvert</button>
+        <button class="tb" id="t-cotes" aria-pressed="true">Cotes</button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="labels"></div>
+      <div class="hint">Glisser pour tourner · molette ou pincement pour zoomer</div>
+    </div>
+  </section>
+
+  <section class="sheets">
+    <div class="sheet">
+      <h2>Cotes principales</h2>
+      <table>
+        <tr><th>Hors tout (L × H × P)</th><td class="num">380 × 280 × 160 mm</td></tr>
+        <tr><th>Hauteur avec presse-étoupes</th><td class="num">301 mm</td></tr>
+        <tr><th>Hauteur avec pattes</th><td class="num">340 mm</td></tr>
+        <tr><th>Entraxe de fixation</th><td class="num">338 × 306 mm</td></tr>
+        <tr><th>Zone TBTS (gauche)</th><td class="num">202 mm</td></tr>
+        <tr><th>Zone 230 V (droite)</th><td class="num">168 mm</td></tr>
+        <tr><th>Carte d'entrées</th><td class="num">185 × 215 mm</td></tr>
+        <tr><th>Carte de puissance</th><td class="num">145 × 215 mm</td></tr>
+        <tr><th>Carte CPU RA8D1 (BGA-224, 6 couches)</th><td class="num">200 × 140 mm</td></tr>
+        <tr><th>Carte de façade (2 couches, en L)</th><td class="num">255 × 55 + 80 × 125 mm</td></tr>
+        <tr><th>Écran 7″ (module / zone active)</th><td class="num">165 × 104 / 154 × 86 mm</td></tr>
+        <tr><th>Fenêtre du panneau</th><td class="num">158 × 90 mm</td></tr>
+      </table>
+      <p>Cotes de la CAO V4 (avant-projet), contrôlées sans collision : porte libre jusqu'à 120°, panneau jusqu'à 90°.</p>
+    </div>
+
+    <div class="sheet">
+      <h2>Empilement en profondeur</h2>
+      <p>Du dos (0) à la face de la porte (160 mm), à l'échelle.</p>
+      <div class="stack" id="stack" role="img" aria-label="Empilement en profondeur de 0 à 160 mm"></div>
+      <div class="scale"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 mm</span></div>
+      <ul class="stack-list" id="stack-list"></ul>
+    </div>
+
+    <div class="sheet">
+      <h2>Implantation</h2>
+      <p>Survolez un élément pour le repérer sur la maquette ; cliquez pour le montrer.</p>
+      <ul class="parts" id="parts"></ul>
+    </div>
+  </section>
+
+  <footer>
+    Sources : <code>hw/COFFRET_SPEC.md</code> et la CAO V4 (<code>hw/cao/build_v4.py</code>) du projet ECU_Chauffage. L'écran affiche une maquette d'IHM avec des valeurs d'exemple. Les composants sont représentés par leur encombrement ; les références sont à confirmer (datasheets, devis).
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage");
+  var labelsEl = document.getElementById("labels");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  /* ---------- Empilement en profondeur (page, sans 3D) ---------- */
+  var STACK = [
+    [0, 3, "Fond", "#9aa29e"],
+    [3, 9, "Bossages d'inserts M3", "#c7ccc9"],
+    [9, 10.6, "Cartes du fond", "#1f6b45"],
+    [10.6, 40.6, "Composants (AC/DC 30 mm), borniers", "#2f7f57"],
+    [40.6, 91, "Câblage, faisceau de charnière", "#d9dedb"],
+    [91, 105.6, "Carte CPU (composants arrière + carte)", "#3d8a62"],
+    [105.6, 112.2, "Connecteur 5 mm + carte de façade", "#2a7a52"],
+    [112.2, 120, "Brides et écran 7″", "#202629"],
+    [120, 123, "Panneau intérieur", "#b9bfbb"],
+    [123, 144, "Codeur et touches", "#55606a"],
+    [144, 154, "Jeu devant le codeur", "#e9ecea"],
+    [154, 160, "Vitre et cadre de porte", "#9ec3d8"]
+  ];
+  var stackEl = document.getElementById("stack"), listEl = document.getElementById("stack-list");
+  STACK.forEach(function (s) {
+    var seg = document.createElement("span");
+    seg.style.width = ((s[1] - s[0]) / 160 * 100) + "%";
+    seg.style.background = s[3];
+    seg.title = s[0] + "–" + s[1] + " mm : " + s[2];
+    stackEl.appendChild(seg);
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="sw" style="background:' + s[3] + '"></span><span class="mm">' + s[0] + " → " + s[1] + "</span><span></span>";
+    li.lastChild.textContent = s[2];
+    listEl.appendChild(li);
+  });
+
+  if (!window.THREE || !THREE.OrbitControls) { fail(); return; }
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (e) { fail(); return; }
+  function fail() {
+    var d = document.createElement("div");
+    d.className = "fallback";
+    d.textContent = "La maquette 3D n'a pas pu démarrer (WebGL indisponible). Les cotes restent dans les tableaux ci-dessous.";
+    stage.appendChild(d);
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  stage.insertBefore(renderer.domElement, labelsEl);
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, 1.6, 5, 6000);
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, -5, 65);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 260;
+  controls.maxDistance = 2200;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.85));
+  var key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(350, 500, 700); scene.add(key);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-500, -200, 300); scene.add(fill);
+
+  /* ---------- Outils ---------- */
+  var parts = {};
+  function mat(color, extra) {
+    var o = { color: color, roughness: 0.65, metalness: 0.05 };
+    if (extra) { for (var k in extra) { o[k] = extra[k]; } }
+    return new THREE.MeshStandardMaterial(o);
+  }
+  /* Chaque élément a ses propres matériaux, pour pouvoir le repérer seul. */
+  function reg(id, mesh) {
+    var m = mesh.material;
+    if (m.userData.part !== undefined && m.userData.part !== id) {
+      var key = "clone_" + id;
+      m.userData[key] = m.userData[key] || m.clone();
+      mesh.material = m = m.userData[key];
+    }
+    m.userData.part = id;
+    (parts[id] = parts[id] || []).push(mesh);
+    return mesh;
+  }
+  function box(id, w, h, d, x, y, z, m, parent, edges) {
+    var mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    mesh.position.set(x, y, z);
+    (parent || scene).add(mesh);
+    if (edges) {
+      var l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), edgeMat);
+      mesh.add(l);
+    }
+    return id ? reg(id, mesh) : mesh;
+  }
+  function cyl(id, r, h, x, y, z, m, parent, axis) {
+    var mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 28), m);
+    if (axis === "z") { mesh.rotation.x = Math.PI / 2; }
+    mesh.position.set(x, y, z);
+    (parent || scene).add(mesh);
+    return id ? reg(id, mesh) : mesh;
+  }
+  var edgeMat = new THREE.LineBasicMaterial({ color: 0x55605b, transparent: true, opacity: 0.55 });
+
+  /* ---------- Coffret V4 (x : -190..190, y : -140..140, z : 0 dos -> 136 chant, porte 137..160) ---------- */
+  var mBox = mat(0xcbd0cc, { roughness: 0.8 });
+  box("coffret", 380, 280, 3, 0, 0, 1.5, mBox, null, true);
+  box("coffret", 3, 280, 133, -188.5, 0, 69.5, mBox, null, true);
+  box("coffret", 3, 280, 133, 188.5, 0, 69.5, mBox, null, true);
+  box("coffret", 374, 3, 133, 0, 138.5, 69.5, mBox, null, true);
+  box("coffret", 374, 3, 133, 0, -138.5, 69.5, mBox, null, true);
+  var i;
+  for (i = 0; i < 2; i++) {                                           /* charnières de porte et pattes de fermeture */
+    box("coffret", 8, 10, 9, -194, (i ? 90 : -90) - 17, 131.5, mBox, null, true);
+    box("coffret", 8, 10, 9, -194, (i ? 90 : -90) + 17, 131.5, mBox, null, true);
+    box("coffret", 8, 16, 10, 194, i ? 90 : -90, 131, mBox, null, true);
+  }
+  var mSeal = mat(0x141516, { roughness: 0.9 });                      /* cordon de joint 4 x 5 dans la gorge */
+  box("joint", 372, 4, 5, 0, 136, 134.5, mSeal);
+  box("joint", 372, 4, 5, 0, -136, 134.5, mSeal);
+  box("joint", 4, 268, 5, -186, 0, 134.5, mSeal);
+  box("joint", 4, 268, 5, 186, 0, 134.5, mSeal);
+  var mLug = mat(0xb4bab6);
+  [[-169, 153], [169, 153], [-169, -153], [169, -153]].forEach(function (p) {
+    box("pattes", 25, 34, 6, p[0], p[1], 3, mLug, null, true);
+    cyl("pattes", 3.7, 6.4, p[0], p[1], 3, mat(0x6b7370), null, "z");
+  });
+
+  /* Presse-étoupes sous le coffret (2 rangées), contre-écrous à l'intérieur */
+  var mGland = mat(0x3b4045, { roughness: 0.5 }), mGlandBus = mat(0x5a4b7a, { roughness: 0.5 });
+  [-162, -124, -86, -48].forEach(function (gx, k) {
+    [40, 90].forEach(function (gz, r) {
+      var gm = (k === 0 && r === 0) ? mGlandBus : mGland;
+      cyl("glands", 12, 19, gx, -149.5, gz, gm);
+      cyl("glands", 13.9, 5, gx, -134.5, gz, gm);
+    });
+  });
+  [[45, 40], [95, 40], [145, 40], [70, 90], [120, 90]].forEach(function (g) {
+    cyl("glands", 15, 21, g[0], -150.5, g[1], mGland);
+    cyl("glands", 17.3, 5, g[0], -134.5, g[1], mGland);
+  });
+
+  /* Cloison isolante (x 15,5..18,5, z 3..73) */
+  box("cloison", 3, 273, 70, 17, 0, 38, mat(0xe7d79c, { transparent: true, opacity: 0.85 }), null, true);
+
+  /* Carte d'entrées TBTS : 185 x 215, x -178..7, y -98..117 */
+  var mPcbT = mat(0x1f6b45, { roughness: 0.5 });
+  box("entrees", 185, 215, 1.6, -85.5, 9.5, 9.8, mPcbT);
+  var mChip = mat(0x1d1f22, { roughness: 0.4 }), mSmd = mat(0x8c7a5b), mTvs = mat(0x2a2d30);
+  box("entrees", 7, 7, 1.2, -130, 70, 11.2, mChip);                  /* ADS124S08 n°1 */
+  box("entrees", 7, 7, 1.2, -50, 70, 11.2, mChip);                   /* ADS124S08 n°2 */
+  box("entrees", 10, 10, 1.4, -10, 100, 11.3, mChip);                /* co-processeur n°1 */
+  for (i = 0; i < 8; i++) { box("entrees", 5, 4, 1.5, -160 + i * 21, 25, 11.4, mChip); }   /* ISO1212 */
+  for (i = 0; i < 16; i++) {
+    box("entrees", 4, 2, 1.4, -165 + i * 10.5, -45, 11.3, mSmd);
+    box("entrees", 5, 3.6, 2.2, -165 + i * 10.5, -55, 11.7, mTvs);
+  }
+  var mPlug = mat(0x3c9a5a, { roughness: 0.7 });
+  box("bornesT", 140, 10, 19, -90, -88, 20.1, mPlug, null, true);
+  box("bornesT", 140, 10, 27, -90, -78, 24.1, mPlug, null, true);
+
+  /* Carte de puissance 230 V : 145 x 215, x 27..172 */
+  var mPcbP = mat(0x1d5f3f, { roughness: 0.5 });
+  box("puissance", 145, 215, 1.6, 99.5, 9.5, 9.8, mPcbP);
+  box("acdc", 87, 52, 30, 110, 82, 25.6, mat(0x1b1d20, { roughness: 0.55 }), null, true);
+  box("puissance", 10, 22, 12, 40, 100, 16.6, mat(0x24272a));                 /* porte-fusible */
+  cyl("puissance", 5, 3, 40, 75, 12.1, mat(0x2b5da8), null, "z");              /* varistance */
+  box("puissance", 10, 10, 1.4, 162, 60, 11.3, mChip);                          /* co-processeur n°2 */
+  var mRel = mat(0x1f4e9a, { roughness: 0.45 });
+  for (i = 0; i < 6; i++) {
+    box("relais", 12.7, 29, 15.7, 40 + i * 21, -40, 18.45, mRel, null, true);
+    box("relais", 12.7, 29, 15.7, 40 + i * 21, -5, 18.45, mRel, null, true);
+  }
+  var mSw = mat(0x202326), mLever = mat(0xf2f2f2);
+  for (i = 0; i < 12; i++) {
+    box("forcages", 6, 10, 7, 36 + i * 10.6, 30, 14.1, mSw);
+    box("forcages", 2, 4, 5, 36 + i * 10.6, 30, 20, mLever);
+  }
+  box("b230", 137.2, 13, 25, 99.5, -86, 23.1, mPlug, null, true);
+  box("pe", 60, 9, 8, 100, -125, 8, mat(0xc9b037, { metalness: 0.4, roughness: 0.4 }), null, true);
+
+  /* ---------- Panneau intérieur (charnière : x -180, z 121,5) ---------- */
+  var lid = new THREE.Group(); lid.position.set(-180, 0, 121.5); scene.add(lid);
+  var mPanel = mat(0xb9bfbb, { roughness: 0.8 });
+  /* panneau 356 x 252 x 3 percé d'une fenêtre 158 x 90 centrée sur l'écran (x -45, y 35) */
+  box("capot", 54, 252, 3, -151 + 180, 0, 0, mPanel, lid, true);             /* x -178..-124 */
+  box("capot", 144, 252, 3, 106 + 180, 0, 0, mPanel, lid, true);             /* x 34..178 */
+  box("capot", 158, 46, 3, -45 + 180, 103, 0, mPanel, lid, true);            /* au-dessus de la fenêtre */
+  box("capot", 158, 116, 3, -45 + 180, -68, 0, mPanel, lid, true);           /* au-dessous */
+  for (i = 0; i < 2; i++) { cyl("capot", 4, 23, 0, i ? 80 : -80, 0, mat(0x8e9591), lid); }
+  /* écran : module derrière le panneau, zone active visible dans la fenêtre */
+  box("ecran", 165, 104, 5.25, 135, 35, -4.125, mat(0x111416, { roughness: 0.3 }), lid, true);
+  var screenCanvas = document.createElement("canvas"); screenCanvas.width = 800; screenCanvas.height = 480;
+  var screenTex = new THREE.CanvasTexture(screenCanvas);
+  var screen = new THREE.Mesh(new THREE.PlaneGeometry(154, 86), new THREE.MeshBasicMaterial({ map: screenTex }));
+  screen.position.set(135, 35, -1.4); lid.add(screen); reg("ecran", screen);
+  /* carte CPU 6 couches 200 x 140 (x -150..50, y -45..95), Z 104..105,6 */
+  var mPcbC = mat(0x1f6b45, { roughness: 0.5 });
+  box("cpu", 200, 140, 1.6, 130, 25, -16.7, mPcbC, lid);
+  box("cpu", 13, 13, 1.4, 140, 30, -18.2, mChip, lid);                       /* RA8D1 R7FA8D1AHECBD, BGA-224 */
+  box("cpu", 22, 11, 1.2, 90, 30, -18.1, mChip, lid);                        /* SDRAM */
+  box("cpu", 16, 13, 13, 200, 60, -24, mat(0xb0b4b8, { metalness: 0.6, roughness: 0.3 }), lid);  /* RJ45 */
+  box("cpu", 25, 8, 9, 70, 75, -22, mChip, lid);                             /* connecteur du faisceau */
+  box("cpu", 30, 6, 5, 140, -37.5, -13.4, mChip, lid);                       /* connecteur carte-à-carte */
+  /* carte de façade 2 couches en L (Z 110,6..112,2) */
+  var mPcbF = mat(0x2a7a52, { roughness: 0.5 });
+  box("facade", 255, 55, 1.6, 182.5, -57.5, -10.1, mPcbF, lid);
+  box("facade", 80, 125, 1.6, 270, 32.5, -10.1, mPcbF, lid);
+  /* commandes : capuchons de touches, codeur, guides de lumière */
+  var mKnob = mat(0x2a2f33, { roughness: 0.45 });
+  [-105, -65, -25, 15].forEach(function (x) { box("commandes", 13, 13, 15, x + 180, -62, -1, mat(0x3a4146), lid, true); });
+  cyl("commandes", 13, 20, 290, -50, 12.5, mKnob, lid, "z");
+  cyl("commandes", 9, 2, 290, -50, 23.4, mat(0x3d444a), lid, "z");
+  [0x34c759, 0xe5484d, 0xf5c518, 0xe5484d].forEach(function (c, k) {
+    cyl("commandes", 2.5, 2, 255, 80 - k * 20, 2, new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.5 }), lid, "z");
+  });
+
+  /* ---------- Porte (charnière : x -194, z 137) : cadre 20 mm, vitre PC 348 x 248 x 3 ---------- */
+  var door = new THREE.Group(); door.position.set(-194, 0, 137); scene.add(door);
+  var mFrame = mat(0x23272b, { roughness: 0.6 });
+  box("porte", 380, 20, 23, 194, 130, 11.5, mFrame, door, true);
+  box("porte", 380, 20, 23, 194, -130, 11.5, mFrame, door, true);
+  box("porte", 20, 240, 23, 14, 0, 11.5, mFrame, door, true);
+  box("porte", 20, 240, 23, 374, 0, 11.5, mFrame, door, true);
+  var glass = box("porte", 348, 248, 3, 194, 0, 18.5,
+    new THREE.MeshStandardMaterial({ color: 0xd7e3ec, transparent: true, opacity: 0.16, roughness: 0.08, metalness: 0, depthWrite: false }), door);
+  glass.add(new THREE.LineSegments(new THREE.EdgesGeometry(glass.geometry),
+    new THREE.LineBasicMaterial({ color: 0x6f8794, transparent: true, opacity: 0.8 })));
+  for (i = 0; i < 2; i++) {
+    box("porte", 8, 22, 9, 0, i ? 90 : -90, 4.5, mFrame, door, true);         /* charnons */
+    box("porte", 8, 16, 4, 388, i ? 90 : -90, 2, mFrame, door, true);         /* pattes de fermeture */
+    cyl("porte", 3.5, 5, 388, i ? 90 : -90, 6.5, mat(0x7b827e), door, "z");   /* vis quart de tour */
+  }
+
+  /* ---------- Écran d'IHM (maquette, valeurs d'exemple) ---------- */
+  function drawScreen() {
+    var c = screenCanvas.getContext("2d"), W = 800, H = 480;
+    c.fillStyle = "#0e1519"; c.fillRect(0, 0, W, H);
+    c.fillStyle = "#16222a"; c.fillRect(0, 0, W, 54);
+    c.fillStyle = "#e8eef0"; c.font = "600 26px 'Barlow Semi Condensed', Arial"; c.fillText("Chaufferie Transvaal", 22, 36);
+    c.fillStyle = "#8fa3ad"; c.font = "500 20px 'IBM Plex Mono', monospace"; c.textAlign = "right"; c.fillText("T ext 4,2 °C   21:07", W - 22, 35); c.textAlign = "left";
+    var tiles = [
+      ["Bâtiment A", "19,8 °C", "Départ 62,4 °C · vanne 46 %", "#34c759"],
+      ["Bâtiment B", "19,8 °C", "Départ 58,1 °C · vanne 39 %", "#34c759"],
+      ["Chaudière gaz", "71,2 °C", "Puissance 68 % · 1 allure", "#f5a524"],
+      ["ECS Corprimo", "57,3 °C", "Bouclage 52,0 °C", "#34c759"]
+    ];
+    tiles.forEach(function (t, k) {
+      var x = 22 + (k % 2) * 389, y = 72 + Math.floor(k / 2) * 166, w = 367, h = 150;
+      c.fillStyle = "#17242c"; c.fillRect(x, y, w, h);
+      c.fillStyle = t[3]; c.fillRect(x, y, 6, h);
+      c.fillStyle = "#9fb3bc"; c.font = "500 21px 'Barlow', Arial"; c.fillText(t[0], x + 22, y + 34);
+      c.fillStyle = "#f2f6f7"; c.font = "500 54px 'IBM Plex Mono', monospace"; c.fillText(t[1], x + 22, y + 96);
+      c.fillStyle = "#8fa3ad"; c.font = "400 19px 'Barlow', Arial"; c.fillText(t[2], x + 22, y + 130);
+    });
+    c.fillStyle = "#16222a"; c.fillRect(0, H - 54, W, 54);
+    c.fillStyle = "#34c759"; c.beginPath(); c.arc(32, H - 27, 7, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#c9d5da"; c.font = "500 20px 'Barlow', Arial"; c.fillText("Aucune alarme · bus 6/6 modules · écran d'exemple", 50, H - 20);
+    screenTex.needsUpdate = true;
+  }
+  drawScreen();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawScreen); }
+
+  /* ---------- Cotes ---------- */
+  var dims = new THREE.Group(); scene.add(dims);
+  var dimLineMat = new THREE.LineBasicMaterial({ color: 0x9a5b00 });
+  var dimConeMat = new THREE.MeshBasicMaterial({ color: 0x9a5b00 });
+  var tbtsMat = new THREE.LineBasicMaterial({ color: 0x2d5da8 }), tbtsCone = new THREE.MeshBasicMaterial({ color: 0x2d5da8 });
+  var hvMat = new THREE.LineBasicMaterial({ color: 0xb42318 }), hvCone = new THREE.MeshBasicMaterial({ color: 0xb42318 });
+  var labels = [];
+  function V(x, y, z) { return new THREE.Vector3(x, y, z); }
+  function addLabel(text, obj, cls) {
+    var el = document.createElement("div");
+    el.className = "dim" + (cls ? " " + cls : "");
+    el.textContent = text;
+    labelsEl.appendChild(el);
+    labels.push({ el: el, obj: obj });
+  }
+  function dim(a, b, off, text, parent, lm, cm, cls) {
+    parent = parent || dims; lm = lm || dimLineMat; cm = cm || dimConeMat;
+    var a2 = a.clone().add(off), b2 = b.clone().add(off);
+    var u = off.clone().normalize().multiplyScalar(6);
+    var pts = [a, a2.clone().add(u), b, b2.clone().add(u), a2, b2];
+    parent.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lm));
+    var dir = b2.clone().sub(a2).normalize();
+    [[a2, dir.clone().negate()], [b2, dir]].forEach(function (p) {
+      var cone = new THREE.Mesh(new THREE.ConeGeometry(2.4, 10, 12), cm);
+      cone.position.copy(p[0]).add(p[1].clone().multiplyScalar(-5));
+      cone.quaternion.setFromUnitVectors(V(0, 1, 0), p[1]);
+      parent.add(cone);
+    });
+    var anchor = new THREE.Object3D();
+    anchor.position.copy(a2).add(b2).multiplyScalar(0.5);
+    parent.add(anchor);
+    addLabel(text, anchor, cls);
+  }
+  dim(V(-190, -140, 160), V(190, -140, 160), V(0, -60, 0), "380 mm");
+  dim(V(-190, -140, 160), V(-190, 140, 160), V(-52, 0, 0), "280 mm");
+  dim(V(190, -140, 0), V(190, -140, 160), V(50, 0, 0), "160 mm");
+  dim(V(-187, 140, 136), V(15.5, 140, 136), V(0, 30, 0), "TBTS 202", null, tbtsMat, tbtsCone, "small tbts");
+  dim(V(18.5, 140, 136), V(187, 140, 136), V(0, 30, 0), "230 V 168", null, hvMat, hvCone, "small hv");
+  var lidDims = new THREE.Group(); lid.add(lidDims);
+  dim(V(52.5, 87, 2), V(217.5, 87, 2), V(0, 26, 0), "7″ · 165 mm", lidDims, null, null, "small");
+
+  function applyTheme() {
+    scene.background = new THREE.Color(css("--scene") || "#e2e6e3");
+    var a = new THREE.Color(css("--accent") || "#9a5b00");
+    dimLineMat.color.copy(a); dimConeMat.color.copy(a);
+    var t = new THREE.Color(css("--tbts") || "#2d5da8"); tbtsMat.color.copy(t); tbtsCone.color.copy(t);
+    var h = new THREE.Color(css("--hv") || "#b42318"); hvMat.color.copy(h); hvCone.color.copy(h);
+  }
+  applyTheme();
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) { mq.addEventListener("change", applyTheme); }
+  }
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  /* ---------- Porte, capot, cotes ---------- */
+  var state = { door: 1.95, doorT: 1.95, lid: 0, lidT: 0, showDims: true };
+  var bDoor = document.getElementById("t-porte"), bLid = document.getElementById("t-capot"), bDims = document.getElementById("t-cotes");
+  function setDoor(open) {
+    state.doorT = open ? 1.95 : 0;
+    if (!open && state.lidT > 0) { state.lidT = 0; }
+    bDoor.setAttribute("aria-pressed", String(open));
+    bLid.setAttribute("aria-pressed", String(state.lidT > 0));
+  }
+  function setLid(open) {
+    state.lidT = open ? 1.55 : 0;
+    if (open) { state.doorT = 1.95; bDoor.setAttribute("aria-pressed", "true"); }
+    bLid.setAttribute("aria-pressed", String(open));
+  }
+  bDoor.addEventListener("click", function () { setDoor(state.doorT === 0); });
+  bLid.addEventListener("click", function () { setLid(state.lidT === 0); });
+  bDims.addEventListener("click", function () {
+    state.showDims = !state.showDims;
+    dims.visible = lidDims.visible = state.showDims;
+    labelsEl.hidden = !state.showDims;
+    bDims.setAttribute("aria-pressed", String(state.showDims));
+  });
+
+  /* ---------- Vues ---------- */
+  var VIEWS = {
+    trois: [V(640, 340, 920), V(0, -5, 80)],
+    face: [V(0, 0, 1120), V(0, 0, 80)],
+    profil: [V(1120, 40, 80), V(0, 0, 80)],
+    dessous: [V(290, -800, 700), V(0, -40, 80)]
+  };
+  var tween = null, current = "trois";
+  function viewPos(name) {
+    var v = VIEWS[name], f = Math.max(1, 1.5 / camera.aspect);
+    var p = v[0].clone().sub(v[1]).multiplyScalar(f).add(v[1]);
+    return [p, v[1].clone()];
+  }
+  function goView(name, instant) {
+    current = name;
+    document.querySelectorAll("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === name)); });
+    var t = viewPos(name);
+    if (instant || reduce) { camera.position.copy(t[0]); controls.target.copy(t[1]); controls.update(); tween = null; return; }
+    tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: t[0], t1: t[1], start: performance.now(), dur: 650 };
+  }
+  document.querySelectorAll("[data-view]").forEach(function (b) {
+    b.addEventListener("click", function () { goView(b.dataset.view); });
+  });
+
+  /* ---------- Implantation : survol = repérage, clic = montrer ---------- */
+  var PARTS = [
+    ["coffret", "Coffret PC/ABS RAL 7035, parois 3 mm", "380 × 280 × 160", "#cbd0cc", "", "trois"],
+    ["joint", "Joint : cordon 4 × 5 dans gorge 4 × 4", "compr. 30 %", "#141516", "", "inside"],
+    ["porte", "Porte : cadre 20 mm + vitre PC 3 mm", "prof. 23", "#9ec3d8", "", "trois"],
+    ["ecran", "Écran tactile 7″ 800 × 480", "165 × 104 × 5,25", "#202629", "", "face"],
+    ["commandes", "Codeur, 4 touches, 4 voyants", "", "#55606a", "", "face"],
+    ["facade", "Carte de façade 2 couches en L", "255 × 55 + 80 × 125", "#2a7a52", "", "lid"],
+    ["cpu", "Carte CPU RA8D1 BGA-224 + SDRAM (dos du capot)", "200 × 140", "#3d8a62", "", "lid"],
+    ["entrees", "Carte d'entrées : 16 UI, 16 DI", "185 × 215", "#1f6b45", "t", "inside"],
+    ["bornesT", "Borniers TBTS 3,5 mm, 2 étages", "79 p.", "#3c9a5a", "t", "inside"],
+    ["cloison", "Cloison isolante", "3 × 273 × 70", "#e7d79c", "", "inside"],
+    ["puissance", "Carte de puissance", "145 × 215", "#1d5f3f", "h", "inside"],
+    ["acdc", "AC/DC 230 V → 24 V 60 W", "87 × 52 × 30", "#1b1d20", "h", "inside"],
+    ["relais", "12 relais 6 A", "29 × 12,7 × 15,7", "#1f4e9a", "h", "inside"],
+    ["forcages", "12 forçages Auto / 0 / 1", "", "#202326", "h", "inside"],
+    ["b230", "Borniers 230 V 5,08 mm", "27 p.", "#3c9a5a", "h", "inside"],
+    ["pe", "Barrette PE de continuité", "6 p.", "#c9b037", "h", "inside"],
+    ["glands", "Presse-étoupes 8 × M20 + 5 × M25", "dessous", "#3b4045", "", "dessous"],
+    ["pattes", "Pattes de fixation murale", "entraxe 338 × 306", "#b4bab6", "", "dessous"]
+  ];
+  var hiColor = new THREE.Color(0xf0b429);
+  function highlight(id, on) {
+    var seen = [];
+    (parts[id] || []).forEach(function (mesh) {
+      var m = mesh.material;
+      if (!m || !m.emissive || seen.indexOf(m) >= 0) { return; }
+      seen.push(m);
+      if (on) {
+        if (m.userData.e === undefined) { m.userData.e = m.emissive.getHex(); m.userData.ei = m.emissiveIntensity; }
+        m.emissive.copy(hiColor); m.emissiveIntensity = 0.55;
+      } else if (m.userData.e !== undefined) {
+        m.emissive.setHex(m.userData.e); m.emissiveIntensity = m.userData.ei;
+        m.userData.e = undefined;
+      }
+    });
+  }
+  var partsEl = document.getElementById("parts");
+  PARTS.forEach(function (p) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.id = "part-" + p[0];
+    b.innerHTML = '<span class="sw" style="background:' + p[3] + '"></span><span class="nm"></span><span class="mm"></span>';
+    b.querySelector(".nm").textContent = p[1];
+    if (p[4]) { var z = document.createElement("span"); z.className = "zone " + p[4]; z.textContent = p[4] === "t" ? "TBTS" : "230 V"; b.querySelector(".nm").appendChild(z); }
+    b.querySelector(".mm").textContent = p[2];
+    b.addEventListener("mouseenter", function () { highlight(p[0], true); });
+    b.addEventListener("mouseleave", function () { highlight(p[0], false); });
+    b.addEventListener("focus", function () { highlight(p[0], true); });
+    b.addEventListener("blur", function () { highlight(p[0], false); });
+    b.addEventListener("click", function () {
+      if (p[5] === "inside") { setLid(true); goView("trois"); }
+      else if (p[5] === "lid") { setLid(true); goView("face"); }
+      else if (p[5] === "face") { setLid(false); goView("face"); }
+      else { goView(p[5]); }
+    });
+    li.appendChild(b); partsEl.appendChild(li);
+  });
+
+  /* ---------- Taille, rendu, étiquettes ---------- */
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) { return; }
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  if (window.ResizeObserver) { new ResizeObserver(function () { resize(); }).observe(stage); }
+  window.addEventListener("resize", resize);
+  resize();
+  goView("trois", true);
+
+  var tmp = new THREE.Vector3();
+  function placeLabels() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    labels.forEach(function (l) {
+      if (!l.obj.parent || !l.obj.parent.visible) { l.el.hidden = true; return; }
+      l.obj.getWorldPosition(tmp);
+      tmp.project(camera);
+      var vis = tmp.z < 1 && tmp.x > -1.1 && tmp.x < 1.1 && tmp.y > -1.1 && tmp.y < 1.1;
+      l.el.hidden = !vis;
+      if (vis) { l.el.style.left = ((tmp.x + 1) / 2 * w) + "px"; l.el.style.top = ((1 - tmp.y) / 2 * h) + "px"; }
+    });
+  }
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function frame(now) {
+    if (tween) {
+      var k = Math.min(1, (now - tween.start) / tween.dur), e = ease(k);
+      camera.position.lerpVectors(tween.p0, tween.p1, e);
+      controls.target.lerpVectors(tween.t0, tween.t1, e);
+      if (k >= 1) { tween = null; }
+    }
+    var s = reduce ? 1 : 0.12;
+    state.door += (state.doorT - state.door) * s;
+    state.lid += (state.lidT - state.lid) * s;
+    door.rotation.y = -state.door;
+    lid.rotation.y = -state.lid;
+    controls.update();
+    renderer.render(scene, camera);
+    placeLabels();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
