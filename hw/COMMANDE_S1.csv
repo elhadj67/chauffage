@@ -1,7 +1,7 @@
 Lot;Article;Fabricant;Reference fabricant;Qte;Prix_unitaire_EUR_HT;Origine du prix;Fournisseur suggere;Usage
 A;Interface USB - CAN FD;PEAK-System;IPEH-004022 (PCAN-USB FD);0;330;DEJA DISPONIBLE - ne pas commander;-;Espionnage et attaques du bus (C, C2)
 A;Cable paire torsadee 120 Ohm 10 m + 2 terminaisons 120 Ohm;-;-;1;25;estimation;-;Bus CAN realiste
-A;Emulateur de debogage Renesas E2 emulator Lite (SWD), avec cable 10 broches 1,27 mm Cortex-M (a verifier a la commande);Renesas;RTE0T0002LKCE00000R;0;80;NON COMMANDE - remplace par la sonde Lauterbach TRACE32 deja disponible (licence Cortex-M a verifier);-;Programmation et debogage de la CPU RA8D1 et des co-processeurs (si RA4E2) - remplace le debogueur des kits
+A;Emulateur de debogage Renesas E2 emulator Lite (SWD), avec cable 10 broches 1,27 mm Cortex-M (a verifier a la commande);Renesas;RTE0T0002LKCE00000R;1;80;estimation - A COMMANDER (decision du 28/11/2026 : TRACE32 installe pour HC12/S12 uniquement);-;Programmation et debogage de la CPU RA8D1 et des co-processeurs (si RA4E2) - remplace le debogueur des kits
 A;Cable USB - serie TTL 3,3 V (console de mise en route);FTDI;TTL-232R-3V3;1;20;estimation;Farnell / Mouser;Console de la CPU et des co-processeurs pendant la mise en route
 B;Coffret polycarbonate, porte transparente fumee, 400 x 300 x 180 mm, IP65 IK08;Fibox;CAB PC 304018 T (8113051);1;80;estimation, prix sur devis;Distributeur Fibox / RS;Coffret d'essai sous tension 230 V (le prototype imprime V7 ne doit jamais etre alimente en 230 V)
 B;Plaque de montage 370 x 270 x 1,5 mm;Fibox;EKIV 43 (4712119);1;15;estimation;Distributeur Fibox;Fixation des cartes d'essai 230 V dans le coffret d'essai

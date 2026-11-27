@@ -131,7 +131,7 @@ Le bus accepte jusqu'à 16 modules, soit 128 entrées universelles, 256 entrées
 | Radio (option) | Emplacement module UART : LTE-M (Quectel BG95) ou Wi-Fi/BLE | Module pré-certifié RED ; voir §8 pour la directive RED déléguée (EN 18031) |
 | M-Bus (option) | Convertisseur de niveau M-Bus maître du commerce, sur UART | Lecture des compteurs d'énergie (débit des circuits, §3.6 du dossier d'architecture) |
 | Détection d'ouverture | Microrupteur de capot vers une broche de détection d'intrusion du RA8D1 | Journalisation, effacement de clés possible |
-| Débogage | Connecteur Cortex Debug 10 broches au pas de 1,27 mm (SWD sur P210/P211, SWO sur P209) | Sonde Lauterbach TRACE32 (J-Link ou E2 en secours). Trace ETM impossible : broches partagées avec la SDRAM. Verrouillé ou à débogage authentifié en production |
+| Débogage | Connecteur Cortex Debug 10 broches au pas de 1,27 mm (SWD sur P210/P211, SWO sur P209) | Émulateur Renesas E2 Lite (J-Link ou TRACE32 possibles). Trace ETM impossible : broches partagées avec la SDRAM. Verrouillé ou à débogage authentifié en production |
 
 ### 3.2 Affectation des périphériques du RA8D1
 
@@ -335,8 +335,8 @@ Réalisé :
 
 À venir (décision du 29/10/2026 : directement les cartes définitives, sans kit d'évaluation) :
 1. **Commandes de la semaine 1** (`doc/COMMANDE_S1.md`) : l'écran 7" en premier (délai pouvant atteindre 18 semaines), câble de console, matériel d'impression du coffret, devis Fibox.
-2. **Schémas puis routage** des cartes, dans l'ordre CPU (avec la façade), entrées TBTS, puissance. Les cartes sont conçues pour la mise en route : points de test, résistances de 0 Ω entre les blocs, SWD + SWO, console série, LED d'état, montage par étapes de la carte TBTS.
-3. **Vérifier la sonde TRACE32** : licence Cortex-M, gestion du Cortex-M85 / RA8D1 (programmation de la Flash interne) et du co-processeur choisi.
+2. **Schémas puis routage** des cartes sous **KiCad 9** (décision du 28/11/2026), dans l'ordre CPU (avec la façade), entrées TBTS, puissance. Les cartes sont conçues pour la mise en route : points de test, résistances de 0 Ω entre les blocs, SWD + SWO, console série, LED d'état, montage par étapes de la carte TBTS.
+3. **Débogage** : émulateur Renesas E2 Lite commandé (décision du 28/11/2026 ; TRACE32 n'est installé que pour le HC12/S12).
 4. **Prototypes** selon `doc/PLAN_ESSAIS.md` : premier démarrage du firmware sur la carte CPU, essais fonctionnels sur le simulateur de chaufferie (le modèle `sim/` se pilote comme un banc HIL), pré-essais CEM. Un deuxième jet de carte est possible.
 5. **Sécurité** : modèle de menaces, réglages TF-M et MCUboot, injection des clés en production, audit, test d'intrusion.
 6. **Présérie** sur la chaufferie Transvaal, en parallèle de l'existant si possible, puis certification CE (CEM, sécurité électrique, radio si présente) et dossier CRA.
@@ -346,6 +346,6 @@ Réalisé :
 - Références exactes, disponibilité et prix : RA8D1 R7FA8D1AHECBD (fréquence maximale de 400 ou 480 MHz selon la référence, niveau de certification PSA/SESIP), IS42S16160J, MX25LM51245G, ADS124S08, ISO1212, AD5676.
 - Synchronisations de l'écran Newhaven NHD-7.0-800480AF et pilote tactile FT5426 pour LVGL.
 - Commandes OPI de la Flash Macronix (réglées dans le FSP, à vérifier sur la fiche).
-- Choix du co-processeur de la carte TBTS et des modules (RA4E2 ou STM32G0B1).
+- Co-processeur de la carte TBTS : RA4E2 décidé le 31/10/2026 (`hw/COFFRET_SPEC.md`) ; à confirmer pour les modules d'extension.
 - Convertisseur M-Bus maître (produit du commerce ou conception dédiée selon EN 13757-2).
 - Plan de certification CE et laboratoire d'essais CEM.

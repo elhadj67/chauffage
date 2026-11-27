@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ECU_CPU")(type "KiCad")(uri "${KIPRJMOD}/../lib/ECU_CPU.pretty")(options "")(descr "Empreintes propres au projet ECU"))
+)

@@ -8,13 +8,13 @@ Prix relevés en octobre 2026 sur les sites des distributeurs, ou estimés quand
 
 | Lot | Contenu | Montant HT |
 |---|---|---|
-| A | Outils : câble de console USB-série, câble CAN. Le PCAN-USB FD et la sonde Lauterbach TRACE32 sont déjà disponibles. | ~45 € |
+| A | Outils : **émulateur Renesas E2 Lite**, câble de console USB-série, câble CAN. Le PCAN-USB FD est déjà disponible. | ~125 € |
 | B | Composants clés et coffret d'essai sous tension : coffret Fibox et plaque de montage, écran 7″, AC/DC, relais, borniers, presse-étoupes | ~335 € |
 | C | *(supprimé : carte d'adaptation UI-2 et montage de référence)* | — |
 | D | Capteurs et moyens d'essai : sondes, étalons, transformateur 24 V AC, RS-485 | ~255 € |
 | E | Prototype imprimé du coffret V7 : PETG, inserts, visserie, pions, axes, réglettes aluminium, vitre, joints, embase USB-C, colle | ~150 € |
 | F | **Prototypes des cartes définitives** : CPU, façade, entrées TBTS, puissance. Circuits imprimés, assemblage, composants, radiographie du BGA. **Ordre de grandeur, à chiffrer après les schémas.** | ~1 210 € |
-| **Total** | | **~1 990 € HT** |
+| **Total** | | **~2 070 € HT** |
 
 Ne sont pas comptés :
 - le multimètre 6½ digits et l'alimentation de laboratoire, supposés disponibles au labo ;
@@ -24,7 +24,7 @@ Ne sont pas comptés :
 
 1. **Commander l'écran 7″** sans attendre : DigiKey annonce 18 semaines de délai fabricant quand il n'y a pas de stock.
 2. **Concevoir les cartes** (schémas puis routage), dans l'ordre CPU, TBTS, puissance. Le lot F se commande à la fin du routage, sur devis de l'assembleur.
-3. **Lot A avant l'arrivée des cartes** : le câble de console est indispensable à la première mise sous tension, et il faut avoir vérifié que la sonde TRACE32 gère le RA8D1.
+3. **Lot A avant l'arrivée des cartes** : l'E2 Lite et le câble de console sont indispensables à la première mise sous tension. Sans kit, c'est la seule sonde capable de programmer la carte CPU.
 3. **Lot E dès que possible**, pour commencer à imprimer :
    - d'abord le PETG et les inserts courts, pour imprimer les calibres de bossage et choisir le diamètre de perçage ;
    - ensuite la vitre, les réglettes et les joints.
@@ -44,12 +44,12 @@ Ne sont pas comptés :
     - résistances de 0 Ω entre les blocs ;
     - connecteur SWD et trace, console série, LED d'état ;
     - options de montage par étapes sur la carte TBTS (ADC seul, puis frontal, puis protections).
-- **Débogage** : sans kit, il n'y a plus de débogueur intégré. On utilise la **sonde Lauterbach TRACE32 déjà disponible**, à la place de l'émulateur Renesas E2 Lite (−80 €). Avant l'arrivée des cartes, il faut vérifier trois points :
+- **Débogage (décision du 28/11/2026)** : sans kit, il n'y a plus de débogueur intégré. **L'émulateur Renesas E2 Lite est commandé** (~80 €) : il gère le RA8D1 et le co-processeur RA4E2, avec e2 studio et RFP. Raison : sur ce poste, TRACE32 (R.2025.02) n'est installé que pour la famille HC12/S12 (`t32m12.exe` seul, pas de `t32marm.exe`), et la licence du câble Lauterbach disponible vise probablement le S12. TRACE32 ne reste une option que si les trois points suivants sont confirmés :
   - la licence couvre le **Cortex-M**, et la version de TRACE32 gère le **Cortex-M85 / RA8D1**. La programmation de la Flash interne du RA8 dépend de la version ;
   - le co-processeur choisi (RA4E2 Cortex-M33, ou STM32G0B1 Cortex-M0+) est lui aussi géré ;
   - le câble ou l'adaptateur vers le connecteur Cortex Debug de la carte est disponible.
   
-  Sur la carte, prévoir le connecteur standard **Cortex Debug à 10 broches au pas de 1,27 mm** (SWD + SWO), utilisable par TRACE32 comme par une sonde J-Link ou E2 de secours. La trace ETM parallèle n'est pas possible : ses broches sont aussi les adresses de la SDRAM (voir `hw/BROCHAGE_RA8D1.md`, point 7).
+  Sur la carte, prévoir le connecteur standard **Cortex Debug à 10 broches au pas de 1,27 mm** (SWD + SWO), utilisable par l'E2 Lite (avec son adaptateur 10 broches), une sonde J-Link ou TRACE32. La trace ETM parallèle n'est pas possible : ses broches sont aussi les adresses de la SDRAM (voir `hw/BROCHAGE_RA8D1.md`, point 7).
 - **PCAN-USB FD déjà disponible (−330 €)** : la ligne est conservée dans le CSV avec une quantité de 0.
 
 - **Coffret : prototype imprimé du coffret sur mesure V7 (380 × 280 × 160 mm)**, au lieu d'une maquette dans un coffret du commerce. Il est imprimé avec le kit `doc/imprimante_3d/KIT_IMPRESSION_FLASHFORGE_ADVENTURER_5M_PRO_V7.zip`, et son matériel fait l'objet du **lot E**.

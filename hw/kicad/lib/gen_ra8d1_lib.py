@@ -1,0 +1,206 @@
+"""
+gen_ra8d1_lib.py - Bibliothèque KiCad 9 du RA8D1 R7FA8D1AHECBD (BGA-224 sans MIPI).
+
+Entrée : texte extrait de la datasheet RA8D1 (R01DS0416, rév. 1.40), tableau 1.16
+« Pin list » (hw/calc/ra8d1_ds_r140.txt, non versionné).
+
+Sorties (dans le dossier de ce script) :
+  - ECU_CPU.kicad_sym : symbole RA8D1_BGA224, une unité « alimentation » puis une
+    unité par groupe de ports (P0xx ... PBxx). Noms de broches génériques (port,
+    plus la fonction système éventuelle) : l'affectation du projet est portée par
+    les étiquettes de nets du schéma (hw/BROCHAGE_RA8D1.md).
+  - ECU_CPU.pretty/BGA-224_13x13mm_P0.8mm.kicad_mod : empreinte, grille 15 × 15
+    au pas de 0,8 mm (lignes A..R sans I, O, Q).
+
+Usage :
+    python gen_ra8d1_lib.py ../../calc/ra8d1_ds_r140.txt
+
+Points à vérifier sur le dessin du boîtier (PLBG0224GA-A) avant routage :
+diamètre de bille, taille des pastilles (0,38 mm NSMD retenue ici), corps de 13 × 13 mm.
+"""
+import os
+import re
+import sys
+from collections import OrderedDict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROWS = "ABCDEFGHJKLMNPR"          # 15 lignes, sans I, O, Q
+PITCH = 0.8
+BODY = 13.0
+PAD = 0.38
+
+# ---------------------------------------------------------------- lecture
+def read_balls(txt):
+    lines = open(txt, encoding="utf-8").read().splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith("Table 1.16 Pin list (1 of"))
+    end = next(i for i, l in enumerate(lines) if i > start and l.startswith("2. Electrical"))
+    skip = ("RA8D1 Datasheet", "R01DS", "Jul ", "Page ", "=====", "Table 1.16", "BGA224",
+            "without MIPI", "LQFP176", "Power, System", "Clock, Debug", "CAC I/O", "SCI/IIC",
+            "USBHS", "ETHERC", "GPT/AGT", "ULPT/RTC", "ADC12/", "DAC12/", "ACMPHS")
+    entry = re.compile(r"^([A-R]\d{1,2}|-) ([A-R]\d{1,2}|-) (\d{1,3}|-) (\d{1,3}|-) (.*)$")
+    out, cur = [], None
+    for l in lines[start:end]:
+        m = entry.match(l)
+        if m:
+            if cur:
+                out.append(cur)
+            cur = {"ball": m.group(2), "text": m.group(5)}
+        elif cur is not None and not l.startswith(skip):
+            cur["text"] += " " + l
+    if cur:
+        out.append(cur)
+    return [e for e in out if e["ball"] != "-"]
+
+
+PORT_RE = re.compile(r"\bP([0-9AB])([0-9]{2})\b")
+
+
+def classify(e):
+    """Retourne (groupe, nom de broche, type électrique)."""
+    toks = e["text"].split()
+    m = PORT_RE.search(e["text"])
+    if m:
+        port = "P" + m.group(1) + m.group(2)
+        sysf = toks[0] if toks and toks[0] != "-" and not PORT_RE.fullmatch(toks[0]) else ""
+        sysf = sysf.strip("/")
+        name = port + ("/" + sysf if sysf else "")
+        return "P" + m.group(1), name, "bidirectional"
+    name = toks[0] if toks[0] != "-" else next(t for t in toks if t != "-")
+    if name.startswith(("VSS", "AVSS")):
+        typ = "power_in"
+    elif name in ("VCL", "VLO", "USBHS_RREF"):
+        typ = "passive"
+    elif name == "RES":
+        typ = "input"
+    elif name == "XCIN":
+        typ = "input"
+    elif name == "XCOUT":
+        typ = "output"
+    elif name.startswith("USBHS_D"):
+        typ = "bidirectional"
+    else:
+        typ = "power_in"
+    return "PWR", name, typ
+
+
+def ball_key(b):
+    return ROWS.index(b[0]), int(b[1:])
+
+
+def port_key(name):
+    m = PORT_RE.match(name)
+    return int(m.group(1), 16), int(m.group(2))
+
+# ---------------------------------------------------------------- symbole
+def fmt(v):
+    s = ("%.3f" % v).rstrip("0").rstrip(".")
+    return "0" if s == "-0" else s
+
+
+def pin(typ, x, y, ang, name, num, hidden=False):
+    return ('      (pin %s line (at %s %s %d) (length 2.54)%s\n'
+            '        (name "%s" (effects (font (size 1.27 1.27))))\n'
+            '        (number "%s" (effects (font (size 1.27 1.27)))))\n'
+            % (typ, fmt(x), fmt(y), ang, " hide" if hidden else "", name, num))
+
+
+def unit_block(sym, unit, left, right, width=25.4):
+    """left/right : listes de (nom, bille, type), du haut vers le bas."""
+    n = max(len(left), len(right), 1)
+    h = (n + 1) * 2.54
+    top = round(h / 2 / 2.54) * 2.54
+    s = '    (symbol "%s_%d_1"\n' % (sym, unit)
+    s += ('      (rectangle (start %s %s) (end %s %s) (stroke (width 0.254) (type default))'
+          ' (fill (type background)))\n' % (fmt(-width / 2), fmt(top), fmt(width / 2), fmt(top - h)))
+    for i, (nm, b, t) in enumerate(left):
+        s += pin(t, -width / 2 - 2.54, top - 2.54 * (i + 1), 0, nm, b)
+    for i, (nm, b, t) in enumerate(right):
+        s += pin(t, width / 2 + 2.54, top - 2.54 * (i + 1), 180, nm, b)
+    s += "    )\n"
+    return s
+
+
+def prop(name, value, y, hidden=False):
+    return ('    (property "%s" "%s" (at 0 %s 0) (effects (font (size 1.27 1.27))%s))\n'
+            % (name, value, fmt(y), " (hide yes)" if hidden else ""))
+
+
+def write_symbol(balls, path):
+    groups = OrderedDict()
+    for e in balls:
+        g, nm, t = classify(e)
+        groups.setdefault(g, []).append((nm, e["ball"], t))
+    sym = "RA8D1_BGA224"
+    out = ['(kicad_symbol_lib (version 20241209) (generator "ecu_gen_ra8d1") (generator_version "9.0")\n',
+           '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % sym,
+           prop("Reference", "U", 2.54),
+           prop("Value", "R7FA8D1AHECBD", 0),
+           prop("Footprint", "ECU_CPU:BGA-224_13x13mm_P0.8mm", -2.54, True),
+           prop("Datasheet", "https://www.renesas.com/ra8d1", -5.08, True),
+           prop("Description", "Renesas RA8D1, Cortex-M85 480 MHz, 2 Mo Flash, 1 Mo SRAM, BGA-224 13x13 mm sans MIPI", -7.62, True),
+           prop("MPN", "R7FA8D1AHECBD", -10.16, True)]
+    # unité 1 : alimentations et système (positifs à gauche, masses à droite)
+    pw = sorted(groups.pop("PWR"), key=lambda p: (p[0], ball_key(p[1])))
+    neg = [p for p in pw if p[0].startswith(("VSS", "AVSS")) or p[0].startswith("VREFL")]
+    pos = [p for p in pw if p not in neg]
+    units = [(pos, neg)]
+    # une unité par groupe de ports, triée par numéro de port
+    for g in sorted(groups, key=lambda g: int(g[1], 16)):
+        ps = sorted(groups[g], key=lambda p: port_key(p[0]))
+        half = (len(ps) + 1) // 2
+        units.append((ps[:half], ps[half:]))
+    for i, (l, r) in enumerate(units, start=1):
+        out.append(unit_block(sym, i, l, r))
+    out.append("  )\n)\n")
+    open(path, "w", encoding="utf-8", newline="\n").write("".join(out))
+    return len(units), sum(len(l) + len(r) for l, r in units)
+
+# ---------------------------------------------------------------- empreinte
+def write_footprint(balls, path):
+    used = {e["ball"] for e in balls}
+    n = len(ROWS)
+    off = (n - 1) / 2
+    name = "BGA-224_13x13mm_P0.8mm"
+    o = ['(footprint "%s" (version 20241229) (generator "ecu_gen_ra8d1") (generator_version "9.0")\n' % name,
+         '  (layer "F.Cu")\n',
+         '  (descr "BGA-224, 13x13 mm, pas 0,8 mm, Renesas PLBG0224GA-A (RA8D1 R7FA8D1AHECBD). '
+         'Pastilles NSMD %s mm, a verifier sur le dessin du boitier")\n' % fmt(PAD),
+         '  (tags "BGA 224 0.8mm RA8D1")\n',
+         '  (property "Reference" "REF**" (at 0 -8.2 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n',
+         '  (property "Value" "%s" (at 0 8.2 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))\n' % name,
+         '  (attr smd)\n']
+    h = BODY / 2
+    # contour de fabrication avec chanfrein en A1
+    o.append('  (fp_poly (pts (xy %s %s) (xy %s %s) (xy %s %s) (xy %s %s) (xy %s %s)) '
+             '(stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))\n'
+             % (fmt(-h + 1), fmt(-h), fmt(h), fmt(-h), fmt(h), fmt(h), fmt(-h), fmt(h), fmt(-h), fmt(-h + 1)))
+    s = h + 0.11
+    for (x1, y1, x2, y2) in ((-s + 1.5, -s, s, -s), (s, -s, s, s), (s, s, -s, s), (-s, s, -s, -s + 1.5)):
+        o.append('  (fp_line (start %s %s) (end %s %s) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))\n'
+                 % (fmt(x1), fmt(y1), fmt(x2), fmt(y2)))
+    o.append('  (fp_circle (center %s %s) (end %s %s) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))\n'
+             % (fmt(-s - 0.6), fmt(-s - 0.6), fmt(-s - 0.4), fmt(-s - 0.6)))
+    c = h + 0.5
+    o.append('  (fp_rect (start %s %s) (end %s %s) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
+             % (fmt(-c), fmt(-c), fmt(c), fmt(c)))
+    o.append('  (fp_text user "${REFERENCE}" (at 0 0 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))\n')
+    for r, row in enumerate(ROWS):
+        for col in range(1, n + 1):
+            b = "%s%d" % (row, col)
+            if b not in used:
+                continue
+            o.append('  (pad "%s" smd circle (at %s %s) (size %s %s) (layers "F.Cu" "F.Paste" "F.Mask"))\n'
+                     % (b, fmt((col - 1 - off) * PITCH), fmt((r - off) * PITCH), fmt(PAD), fmt(PAD)))
+    o.append(")\n")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w", encoding="utf-8", newline="\n").write("".join(o))
+    missing = ["%s%d" % (row, c) for row in ROWS for c in range(1, n + 1) if "%s%d" % (row, c) not in used]
+    return missing
+
+
+if __name__ == "__main__":
+    balls = read_balls(sys.argv[1])
+    assert len(balls) == 224 and len({e["ball"] for e in balls}) == 224, len(balls)
+    nu, npins = write_symbol(balls, os.path.join(HERE, "ECU_CPU.kicad_sym"))
+    miss = write_footprint(balls, os.path.join(HERE, "ECU_CPU.pretty", "BGA-224_13x13mm_P0.8mm.kicad_mod"))
+    print("symbole : %d unites, %d broches ; empreinte : 224 pastilles, bille absente : %s" % (nu, npins, ", ".join(miss)))

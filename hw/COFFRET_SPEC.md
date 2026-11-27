@@ -59,7 +59,7 @@ Les valeurs marquées « à confirmer » sont à valider sur datasheet ou par de
 
 Les deux co-processeurs gardent l'authentification des trames (AES-CMAC). Le coût est négligeable, et le modèle de sécurité reste le même que pour l'extension.
 
-**Co-processeur** : **Renesas RA4E2** (décidé le 31/10/2026), avec transceiver TCAN1044A. Il utilise les mêmes outils que la CPU : FSP, sonde de débogage TRACE32, compilation.
+**Co-processeur** : **Renesas RA4E2** (décidé le 31/10/2026), avec transceiver TCAN1044A. Il utilise les mêmes outils que la CPU : FSP, émulateur de débogage E2 Lite, compilation.
 - **Le n°1** pilote les 2 ADS124S08 (SPI, 2 CS), les 2 expandeurs, les 16 DI et **les 4 sorties 0-10 V** (CNA et amplificateurs, décidé le 31/10/2026). Il porte 4 instances `iomod_t` : @1, @2, @3 et @6.
 - **Le n°2** pilote les relais (via le registre à décalage TPIC6B595 à sortie MOSFET) et lit les 12 commutateurs de forçage. Il porte 2 instances : @4 et @5.
 
@@ -120,7 +120,7 @@ Le contenu de `doc/HARDWARE.md` §3 est repris : Flash octale, FRAM, Ethernet, R
 
 **Pourquoi le BGA-224 et non le LQFP-176.** En LQFP-176, les broches de données de l'écran (LCD_DATA0 à 17, groupe « _A ») sont **les mêmes que celles de la SDRAM** (P609–P615, P112–P115, P300–P312) : l'écran RGB et la SDRAM ne peuvent pas fonctionner ensemble. Le groupe « _B » (P902–P915, P711–P715, PB07, P805–P807, P513) n'existe qu'en BGA-224. Ce point est vérifié sur le tableau des broches de la datasheet R01DS0416, rév. 1.40. Le BGA impose un contrôle des soudures par **radiographie** chez l'assembleur (à inclure dans le devis).
 
-Le firmware ne change pas, à part le projet FSP : le portage `port/ra8m1/` s'applique tel quel, seul le composant cible du projet change.
+Le firmware ne change pas, à part le projet FSP : le portage est `port/ra8d1/` (configuration RASC validée, compilation vérifiée).
 
 | Fonction | Choix | Remarque |
 |---|---|---|
@@ -129,7 +129,7 @@ Le firmware ne change pas, à part le projet FSP : le portage `port/ra8m1/` s'ap
 | Faisceau de charnière | Connecteur à 16 points au dos de la CPU : 24 V, 0 V, CAN FD (2), 2 × RS-485 isolées (2 × 3), chien de garde / réinitialisation, contact d'ouverture ; câble Ethernet séparé | Boucle de câble à la charnière, serre-câbles des deux côtés |
 | Mémoire graphique | **SDRAM 256 Mbit (32 Mo), 16 bits**, ex. ISSI IS42S16160J (à confirmer) | 800 × 480 en RGB565 = 750 Ko par image : double tampon + images d'interface hors de la SRAM interne |
 | Écran | **TFT IPS 7" 800 × 480**, interface RGB 18/24 bits, luminosité ≥ 500 cd/m², angle de vue 85°/85°, plage de −20 à +70 °C ; module d'environ 165 × 100 × 6 mm (zone active 154 × 86 mm) | Choisir un fournisseur industriel avec longévité ≥ 7 ans (à confirmer) |
-| Tactile | Capacitif projeté, contrôleur I²C (ex. GT911), vitre de 1,1 mm collée optiquement | Utilisable avec des gants fins ; le codeur reste la commande principale |
+| Tactile | Capacitif projeté, contrôleur I²C **FT5426** (écran Newhaven NHD-7.0-800480AF-ASXP-CTP), vitre collée optiquement | Utilisable avec des gants fins ; le codeur reste la commande principale |
 | Commandes | Codeur rotatif à poussoir + 4 touches (Menu, Retour, Acquit, Info) | Utilisable avec des gants épais, porte ouverte |
 | Logiciel d'IHM | **LVGL** (port Renesas FSP avec D/AVE 2D) ou emWin | Synoptique de la chaufferie, courbes des 24 h, alarmes, réglages, mise en service |
 | Voyants | 4 LED : Marche (vert), Alarme (rouge), Bus (jaune), Défaut général (rouge clignotant) | Visibles porte fermée |
@@ -235,7 +235,7 @@ Pour comparaison : la solution sur rail DIN pour Transvaal revenait à environ 5
   - `test/test_iobus.c` : 149 vérifications, dont le plan du coffret, l'échange sur un DO-4R, un AO-4 et l'extension, puis l'échange, le repli et l'absence de module rejoués sur le coffret. Les tests d'attaque ne tournent que sur le plan rail DIN : le protocole est identique ;
   - Transvaal : 9 vérifications sur 9 avec le coffret seul ;
   - Démo : 13 vérifications sur 13 avec le coffret et l'extension.
-- `port/ra8m1/main_ra8m1.c` déclare les E/S du coffret au démarrage (`iobus_plan_box()`, `iobus_set_base()`).
+- `port/ra8d1/ecu_start_ra8d1.c` déclare les E/S du coffret au démarrage (`iobus_plan_box()`, `iobus_set_base()`).
 - **À faire** :
   - le firmware des co-processeurs RA4E2, avec 4 instances `iomod_t` sur le n°1 et 2 sur le n°2 ;
   - l'IHM LVGL sur le RA8D1 : une tâche FreeRTOS de priorité 1 qui lit l'état de l'ECU et la table des alarmes, et dont les réglages passent par les mêmes contrôles que Modbus.

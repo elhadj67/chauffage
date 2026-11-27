@@ -109,7 +109,7 @@ Toutes les conversions se font en conversion unique, avec le filtre faible laten
 | AVDD 5,0 V | LDO faible bruit (Vin ≤ 6 V, ex. famille TPS7A20, à confirmer) + SMAJ5.0A | ADS124S08 (~1 mA), multiplexeurs, interrupteurs |
 | 3,3 V | LDO TLV755P | Microcontrôleur, DVDD/IOVDD, expandeur, CAN FD |
 
-**Microcontrôleur** : il faut CAN FD, SPI, I²C, 128 Ko de Flash, et de préférence une mémoire non volatile pour l'étalonnage et les replis. Le **RA4E2** (Renesas) est retenu (décision du 31/10/2026) : un seul écosystème avec la CPU (FSP, sonde TRACE32). Le transceiver CAN FD est un TCAN1044A. À prévoir aussi :
+**Microcontrôleur** : il faut CAN FD, SPI, I²C, 128 Ko de Flash, et de préférence une mémoire non volatile pour l'étalonnage et les replis. Le **RA4E2** (Renesas) est retenu (décision du 31/10/2026) : un seul écosystème avec la CPU (FSP, émulateur E2 Lite). Le transceiver CAN FD est un TCAN1044A. À prévoir aussi :
 - roue codeuse d'adresse (1 à 16) ;
 - LED d'état ;
 - connecteur de programmation et de débogage (Tag-Connect ou 2×5 au pas de 1,27 mm).
