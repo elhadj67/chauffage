@@ -2,23 +2,22 @@ Lot;Article;Fabricant;Reference fabricant;Qte;Prix_unitaire_EUR_HT;Origine du pr
 A;Interface USB - CAN FD;PEAK-System;IPEH-004022 (PCAN-USB FD);0;330;DEJA DISPONIBLE - ne pas commander;-;Espionnage et attaques du bus (C, C2)
 A;Cable paire torsadee 120 Ohm 10 m + 2 terminaisons 120 Ohm;-;-;1;25;estimation;-;Bus CAN realiste
 A;Emulateur de debogage Renesas E2 emulator Lite (SWD), avec cable 10 broches 1,27 mm Cortex-M (a verifier a la commande);Renesas;RTE0T0002LKCE00000R;1;80;estimation - A COMMANDER (decision du 28/11/2026 : TRACE32 installe pour HC12/S12 uniquement);-;Programmation et debogage de la CPU RA8D1 et des co-processeurs (si RA4E2) - remplace le debogueur des kits
-A;Cable USB - serie TTL 3,3 V (console de mise en route);FTDI;TTL-232R-3V3;1;20;estimation;Farnell / Mouser;Console de la CPU et des co-processeurs pendant la mise en route
-B;Coffret polycarbonate, porte transparente fumee, 400 x 300 x 180 mm, IP65 IK08;Fibox;CAB PC 304018 T (8113051);1;80;estimation, prix sur devis;Distributeur Fibox / RS;Coffret d'essai sous tension 230 V (le prototype imprime V7 ne doit jamais etre alimente en 230 V)
-B;Plaque de montage 370 x 270 x 1,5 mm;Fibox;EKIV 43 (4712119);1;15;estimation;Distributeur Fibox;Fixation des cartes d'essai 230 V dans le coffret d'essai
+A;Adaptateur USB - serie TTL 3,3 V (console de mise en route), CP2102 generique;-;CP2102 3,3 V;1;6;estimation (decision du 28/11/2026, remplace FTDI TTL-232R-3V3 a 20 EUR);-;Console de la CPU et des co-processeurs pendant la mise en route
+B;Coffret polycarbonate IP65 environ 400 x 300 x 170 mm avec plaque de montage (generique, isolant, adapte au 230 V);-;-;1;55;estimation (decision du 28/11/2026, remplace Fibox CAB PC 304018 T et plaque EKIV 43 a 95 EUR);-;Coffret d essai sous tension 230 V (le prototype imprime V7 ne doit jamais etre alimente en 230 V)
 B;Ecran TFT IPS 7 pouces 800x480 RGB, 850 cd/m2, tactile capacitif (FT5426);Newhaven Display;NHD-7.0-800480AF-ASXP-CTP;1;100;releve 866,70 HKD (RS Hong Kong), a convertir;DigiKey / RS;Encombrement, lisibilite, raccordement RGB
-B;AC/DC 230 V -> 24 V 60 W encapsule pour circuit imprime, 87 x 52 x 29,5 mm;MEAN WELL;IRM-60-24;2;18.55;releve (alimentatorishop.com, France);Distributeur MEAN WELL;Essais d'echauffement et de CEM
+B;AC/DC 230 V -> 24 V 60 W encapsule pour circuit imprime, 87 x 52 x 29,5 mm;MEAN WELL;IRM-60-24;1;18.55;releve (alimentatorishop.com, France) - 1 seule (decision du 28/11/2026);Distributeur MEAN WELL;Essais d echauffement et de CEM
 B;Relais 16 A 1 contact NO, bobine 24 V DC, isolation renforcee;Omron;G2RL-1A-E DC24;10;2.70;releve 2,87 USD (Mouser);Mouser;Carte d'essai 230 V
-B;Relais 10 A 1 inverseur, bobine 24 V DC (comparaison);Finder;40.31.9.024.0000;4;5.34;releve (SOS electronic);SOS electronic / Farnell;Comparaison encombrement / isolement
+B;Relais 10 A 1 inverseur, bobine 24 V DC (comparaison);Finder;40.31.9.024.0000;0;5.34;SUPPRIME (decision du 28/11/2026) - Omron G2RL-1A-E retenu;-;-
 B;Borniers debrochables a ressort 3,5 mm, 8 poles : fiche + embase;Phoenix Contact;FMC 1,5/8-ST-3,5 + embase MC 1,5/8-G-3,5 (codes a verifier);10;2.50;estimation;Farnell / Phoenix;Maquette des borniers TBTS
 B;Borniers debrochables 5,08 mm, 8 poles : fiche + embase;Phoenix Contact;FKC 2,5/8-ST-5,08 + embase MSTBV 2,5/8-G-5,08 (codes a verifier);4;3.50;estimation;Farnell / Phoenix;Maquette des borniers 230 V
 B;Presse-etoupes M20 + contre-ecrous;-;-;8;1.00;estimation;-;Cote TBTS
 B;Presse-etoupes M25 + contre-ecrous;-;-;5;1.30;estimation;-;Cote 230 V
 D;Sondes Pt1000 classe A (applique et plongeur);-;-;2;25;estimation;-;Mesure reelle
 D;Sondes CTN 10 kOhm;-;-;2;15;estimation;-;Mesure reelle
-D;Transmetteur de pression 4-20 mA 2 fils;-;-;1;60;estimation;-;Boucle 4-20 mA
-D;Resistances etalons 0,01 % (100 Ohm, 1 kOhm, 1,5 kOhm, 10 kOhm);-;-;4;15;estimation;-;Precision et etalonnage (a defaut d'une decade)
+D;Transmetteur de pression 4-20 mA 2 fils, 0-10 bar, generique industriel;-;-;1;25;estimation (decision du 28/11/2026);-;Boucle 4-20 mA
+D;Resistances 0,1 % 25 ppm (100 Ohm, 1 kOhm, 1,5 kOhm, 10 kOhm), valeurs relevees au multimetre 6 1/2 digits du labo;-;-;4;2;estimation (decision du 28/11/2026, remplace des etalons 0,01 % a 15 EUR);-;Precision et etalonnage (le multimetre sert de reference)
 D;Transformateur 230/24 V AC 1 A avec fusible;-;-;1;25;estimation;-;Essai de branchement errone (B3)
-D;Convertisseur USB - RS-485 isole;-;-;1;30;estimation;-;Modbus RTU vers PC
+D;Convertisseur USB - RS-485 non isole (cote PC, sur le banc);-;-;1;8;estimation (decision du 28/11/2026);-;Modbus RTU vers PC
 E;Filament PETG 1,75 mm, bobine 1 kg;-;-;2;20;estimation;-;Impression du prototype V7 (coque, porte, panneau, plaquettes)
 E;Inserts laiton a chaud M3 courts (L <= 4 mm, diametre ext. 4,5 a 5 mm), lot de 50;-;-;1;10;estimation;-;12 bossages de vitre + calibres d'essai
 E;Vis inox M3 x 8 tete cylindrique, lot;-;-;1;5;estimation;-;Reglettes de vitre (12)
