@@ -334,7 +334,7 @@ Réalisé :
 - coffret V7 : CAO, visionneuse 3D, kit d'impression du prototype.
 
 À venir (décision du 29/10/2026 : directement les cartes définitives, sans kit d'évaluation) :
-1. **Commandes de la semaine 1** (`doc/COMMANDE_S1.md`) : l'écran 7" en premier (délai pouvant atteindre 18 semaines), câble de console, matériel d'impression du coffret, devis Fibox.
+1. **Commandes de la semaine 1** (`doc/COMMANDE_S1.md`) : l'écran 7" en premier (délai pouvant atteindre 18 semaines), câble de console, matériel d'impression du coffret, coffret d'essai 230 V générique.
 2. **Schémas puis routage** des cartes sous **KiCad 9** (décision du 28/11/2026), dans l'ordre CPU (avec la façade), entrées TBTS, puissance. Les cartes sont conçues pour la mise en route : points de test, résistances de 0 Ω entre les blocs, SWD + SWO, console série, LED d'état, montage par étapes de la carte TBTS.
 3. **Débogage** : émulateur Renesas E2 Lite commandé (décision du 28/11/2026 ; TRACE32 n'est installé que pour le HC12/S12).
 4. **Prototypes** selon `doc/PLAN_ESSAIS.md` : premier démarrage du firmware sur la carte CPU, essais fonctionnels sur le simulateur de chaufferie (le modèle `sim/` se pilote comme un banc HIL), pré-essais CEM. Un deuxième jet de carte est possible.
