@@ -239,7 +239,7 @@ def zone(layer, netname, prio=0):
     ol = z.Outline(); ol.NewOutline()
     for x, y in ((0.5, 0.5), (W - 0.5, 0.5), (W - 0.5, H - 0.5), (0.5, H - 0.5)):
         ol.Append(MM(x), MM(y))
-    z.SetLocalClearance(MM(0.2)); z.SetMinThickness(MM(0.15))
+    z.SetLocalClearance(MM(0.1)); z.SetMinThickness(MM(0.1))   # 0,1 mm : le plan pénètre entre les vias du BGA (pas 0,8 mm)
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     board.Add(z)
 
