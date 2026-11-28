@@ -25,3 +25,5 @@ hw/calc/txt/
 fp-info-cache
 hw/kicad/**/erc.rpt
 _autosave-*
+hw/kicad/lib/ECU_CPU.3dshapes/
+hw/calc/*.step

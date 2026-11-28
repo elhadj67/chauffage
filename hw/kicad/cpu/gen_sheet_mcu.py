@@ -363,9 +363,8 @@ def build():
     text("Régulateur DCDC interne (R01AN7087 §1.2, tableau 3) : pistes courtes et larges, VSS_DCDC (J1) relié au plan de masse en un seul point.", 20, y2 - 12, 1.5)
     cap(20, y2, "100n", "+3V3", near="VCC_DCDC G1/G2")
     cap(30, y2, "22u", "+3V3", fp="Capacitor_SMD:C_1206_3216Metric", mpn="GRM31CR70J226KE19", near="VCC_DCDC G1/G2")
-    lp = place("Device:L", 50, y2, "2.2u", fp="Inductor_SMD:L_Wuerth_MAPI-5020",
-               fields={"MPN": "TDK SPM5020T-2R2M-LR (DCR <= 100 mOhm)",
-                       "Note": "empreinte a verifier : remplacer par celle du SPM5020"})
+    lp = place("Device:L", 50, y2, "2.2u", fp="ECU_CPU:L_TDK_SPM5020",
+               fields={"MPN": "TDK SPM5020T-2R2M-LR (2,2 uH, 4,6 A, DCR 37 mOhm)"})
     label("VLO", lp["1"][0], lp["1"][1], "up")
     label("VCL", lp["2"][0], lp["2"][1], "down")
     cap(65, y2, "47u", "VCL", fp="Capacitor_SMD:C_1210_3225Metric", mpn="GRM32ER70J476KE20", near="sortie de l'inductance")
