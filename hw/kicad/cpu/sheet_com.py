@@ -179,12 +179,13 @@ def build_com():
 
     # ---------------------------------------------------------------- CAN FD
     yb = 392
-    text("U15 TCAN1044AV : CAN FD 5 Mbit/s, VCC 5 V, VIO 3,3 V, STB à 0 V (mode normal). Terminaison 2 x 60,4 ohm + 4,7 nF par pont JP "
+    text("U15 TCAN1044AV : CAN FD 5 Mbit/s, VCC 5 V, VIO 3,3 V. STB = HEARTBEAT_CUT (P208), rappel 10k vers +3V3 : émetteur en veille (pilote coupé) pendant un reset ou si le firmware coupe la trame de vie -> repli des modules. Terminaison 2 x 60,4 ohm + 4,7 nF par pont JP "
          "(la CPU est en bout de bus) ; CAN_TERM_EN (P314) réservé. Protection NUP2105L.", 20, yb - 15, 1.5)
     u = place("Interface_CAN_LIN:MCP2562-E-SN", 90, yb + 15, "TCAN1044AVDRQ1", ref="U15", fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
               fields={"MPN": "TCAN1044AVDRQ1 (brochage identique au MCP2562)"})
-    hook(u, 90, {"1": "CAN0_TX", "2": "GND", "3": "+5V", "4": "CAN0_RX", "5": "+3V3", "6": "CAN_L", "7": "CAN_H", "8": "GND"},
-         globs=("CAN0_TX", "CAN0_RX", "CAN_L", "CAN_H"))
+    hook(u, 90, {"1": "CAN0_TX", "2": "GND", "3": "+5V", "4": "CAN0_RX", "5": "+3V3", "6": "CAN_L", "7": "CAN_H",
+                 "8": "HEARTBEAT_CUT"}, globs=("CAN0_TX", "CAN0_RX", "CAN_L", "CAN_H", "HEARTBEAT_CUT"))
+    pull(50, yb + 25, "HEARTBEAT_CUT", "+3V3", "10k", glob=True)
     capn(20, yb + 30, "100n", "+5V", near="VCC de U15")
     capn(30, yb + 30, "4.7u", "+5V", fp="Capacitor_SMD:C_0603_1608Metric", near="VCC de U15")
     capn(40, yb + 30, "100n", "+3V3", near="VIO de U15")

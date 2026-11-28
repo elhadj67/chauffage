@@ -40,7 +40,8 @@ SHEETS = [("Alimentation", "alim.kicad_sch", str(uuid.uuid5(NS, "sheet-alim")), 
           ("MCU", "mcu.kicad_sch", str(uuid.uuid5(NS, "sheet-mcu")), str(uuid.uuid5(NS, "file-mcu")), "", "A1"),
           ("Mémoires", "memoires.kicad_sch", str(uuid.uuid5(NS, "sheet-mem")), str(uuid.uuid5(NS, "file-mem")), "mem:", "A2"),
           ("Écran", "ecran.kicad_sch", str(uuid.uuid5(NS, "sheet-lcd")), str(uuid.uuid5(NS, "file-lcd")), "lcd:", "A2"),
-          ("Communications", "communications.kicad_sch", str(uuid.uuid5(NS, "sheet-com")), str(uuid.uuid5(NS, "file-com")), "com:", "A1")]
+          ("Communications", "communications.kicad_sch", str(uuid.uuid5(NS, "sheet-com")), str(uuid.uuid5(NS, "file-com")), "com:", "A1"),
+          ("Façade et service", "facade_service.kicad_sch", str(uuid.uuid5(NS, "sheet-svc")), str(uuid.uuid5(NS, "file-svc")), "svc:", "A3")]
 PATH = ""
 
 # ---------------------------------------------------------------- lecture des bibliothèques
@@ -551,7 +552,7 @@ def write_root():
               '    (property "Sheetfile" "%s" (at %s 56.47 0) (effects (font (size 1.27 1.27)) (justify left top)))\n'
               % (fname, g(x)),
               '    (instances (project "%s" (path "/%s" (page "%d"))))\n  )\n' % (PROJECT, ROOT_UUID, k + 2)]
-    s += ['  (text "Feuilles a venir : Facade et service, Connecteurs '
+    s += ['  (text "Feuille a venir : Connecteurs '
           '(voir hw/kicad/README.md)" (exclude_from_sim no) (at 30.48 76.2 0) (effects (font (size 1.27 1.27)) '
           '(justify left bottom)) (uuid "%s"))\n' % str(uuid.uuid5(NS, "root-txt")),
           '  (sheet_instances (path "/" (page "1")))\n)\n']
@@ -563,8 +564,9 @@ if __name__ == "__main__":
     exec(open(os.path.join(HERE, "sheet_mem.py"), encoding="utf-8").read())    # feuille 3
     exec(open(os.path.join(HERE, "sheet_lcd.py"), encoding="utf-8").read())    # feuille 4
     exec(open(os.path.join(HERE, "sheet_com.py"), encoding="utf-8").read())    # feuille 5
+    exec(open(os.path.join(HERE, "sheet_svc.py"), encoding="utf-8").read())    # feuille 6
     builders = {"Alimentation": build_power, "MCU": build, "Mémoires": build_mem, "Écran": build_lcd,
-                "Communications": build_com}
+                "Communications": build_com, "Façade et service": build_svc}
     for name, fname, suid, fuid, salt, paper in SHEETS:
         SALT, PATH = salt, "/%s/%s" % (ROOT_UUID, suid)
         ITEMS.clear()

@@ -121,6 +121,20 @@ Générée par `cpu/sheet_com.py` :
 
 ERC : **0 erreur** ; 17 étiquettes isolées pour les feuilles Façade et service, et Connecteurs.
 
+## Feuille 6 (Façade et service) : faite le 28/11/2026
+
+Générée par `cpu/sheet_svc.py` :
+- **J7** vers la carte de façade, 2 × 10 au pas de 1,27 mm : 4 touches, codeur (A, B, poussoir), 4 voyants commandés à 0. Rappels de 10 kΩ et filtres 1 kΩ / 10 nF sur les 7 entrées, au plus près de J7. Les LED et leurs résistances sont sur la carte de façade ;
+- **J8** console série SCI1, 3 points (0 V, RXD, TXD), 100 Ω en série ;
+- **BOARD_ID** (P200) : rappel 10 kΩ vers 0 V pour la révision A, emplacement vers +3V3 non monté ;
+- **U16 ATECC608B** (élément sécurisé I²C) : option non montée.
+
+Modification de la feuille 5 : **STB du TCAN1044AV relié à HEARTBEAT_CUT (P208)**, avec un rappel de 10 kΩ vers +3V3. Pendant un reset (sortie en haute impédance), ou si le firmware met P208 à 1, l'émetteur passe en veille (pilote coupé, TI tableau 8-4) : la trame de vie s'arrête et les modules passent en repli. Le FSP met P208 à 0 au démarrage : mode normal.
+
+À valider : couple embase / connecteur de 5 mm de hauteur pour J7 ; courant de sortie des GPIO du RA8D1 pour les voyants (≤ 4 mA en commande normale, à vérifier au chapitre des caractéristiques électriques).
+
+ERC : **0 erreur** ; il ne reste que +24V_IN et TAMPER, qui arrivent par le faisceau (feuille 7).
+
 ## Suite
 
-Feuille 6 (Façade et service : connecteur carte-à-carte, console série, élément sécurisé, BOARD_ID, TAMPER), puis feuille 7 (Connecteurs : faisceau de charnière, extension CAN FD). L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.
+Feuille 7 (Connecteurs) : faisceau de charnière 16 points (24 V, CAN FD, 2 × RS-485 isolées, contact d'ouverture TAMPER) et extension CAN FD 4 points. L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.
