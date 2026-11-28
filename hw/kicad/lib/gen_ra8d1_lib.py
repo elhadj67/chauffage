@@ -158,6 +158,8 @@ def write_symbol(balls, path):
     out.append(mx25lm())
     out.append(ksz8091rnb())
     out.append(we_rj45())
+    out.append(tpic6b595())
+    out.append(ra4e2())
     out.append(")\n")
     open(path, "w", encoding="utf-8", newline="\n").write("".join(out))
     return len(units), sum(len(l) + len(r) for l, r in units)
@@ -223,6 +225,57 @@ def we_rj45():
     s += prop("Description", "RJ45 10/100Base-TX avec transformateurs et LED, Wurth WE-RJ45LAN", -17.78, True)
     s += prop("MPN", "7499010211A", -20.32, True)
     s += unit_block(name, 1, left, right, width=17.78)
+    return s + "  )\n"
+
+
+def tpic6b595():
+    """TPIC6B595 (TI, figure 4-1, SOIC-20 DW). Le tableau 4-1 donne SRCK en 15 par erreur : 13 d'après la figure."""
+    name = "TPIC6B595DW"
+    left = [("VCC", "2", "power_in"), ("SER_IN", "3", "input"), ("SRCK", "13", "input"), ("RCK", "12", "input"),
+            ("~{SRCLR}", "8", "input"), ("~{G}", "9", "input"), ("SER_OUT", "18", "output"),
+            ("NC", "1", "no_connect"), ("NC", "20", "no_connect")]
+    right = [("DRAIN%d" % k, n, "open_collector") for k, n in enumerate(("4", "5", "6", "7", "14", "15", "16", "17"))] + \
+            [("GND", "10", "power_in"), ("GND", "11", "power_in"), ("GND", "19", "power_in")]
+    s = '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % name
+    s += prop("Reference", "U", 17.78)
+    s += prop("Value", "TPIC6B595DW", 15.24)
+    s += prop("Footprint", "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm", -17.78, True)
+    s += prop("Datasheet", "https://www.ti.com/lit/ds/symlink/tpic6b595.pdf", -20.32, True)
+    s += prop("Description", "Registre a decalage 8 bits a sorties drain ouvert 150 mA, 50 V", -22.86, True)
+    s += prop("MPN", "TPIC6B595DWR", -25.4, True)
+    s += unit_block(name, 1, left, right, width=17.78)
+    return s + "  )\n"
+
+
+def ra4e2():
+    """RA4E2 R7FA4E2B93CFM (LQFP-64), d'après le tableau 1.15 de la datasheet R01DS0438 (hw/calc/ra4e2_pins.py)."""
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "calc"))
+    from ra4e2_pins import pins
+    pl = pins(os.path.join(HERE, "..", "..", "calc", "datasheets", "ra4e2_ds.txt"))
+    assert len(pl) == 64, len(pl)
+    name = "R7FA4E2B93CFM"
+    pwr, ports = [], []
+    for n, p in sorted(pl.items()):
+        nm = p["name"]
+        if re.fullmatch(r"P\d{3}", nm):
+            extra = p["sys"] if p["sys"] and p["sys"] not in (nm, "—") else ""
+            ports.append((nm + ("/" + extra if extra else ""), str(n), "bidirectional"))
+        else:
+            t = "power_in" if nm.startswith(("VCC", "VSS", "VREF", "AVCC")) else ("input" if nm in ("RES", "XCIN") else "passive")
+            pwr.append((nm, str(n), t))
+    ports.sort(key=lambda q: q[0])
+    half = (len(ports) + 1) // 2
+    nmax = max(len(pwr), half)
+    ytop = round((nmax + 1) * 2.54 / 2 / 2.54) * 2.54
+    s = '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % name
+    s += prop("Reference", "U", ytop + 5.08)
+    s += prop("Value", name, ytop + 2.54)
+    s += prop("Footprint", "Package_QFP:LQFP-64_10x10mm_P0.5mm", -ytop - 5.08, True)
+    s += prop("Datasheet", "https://www.renesas.com/en/document/dst/ra4e2-group-datasheet", -ytop - 7.62, True)
+    s += prop("Description", "Renesas RA4E2, Cortex-M33 100 MHz, 128 Ko Flash, CAN FD, LQFP-64", -ytop - 10.16, True)
+    s += prop("MPN", name, -ytop - 12.7, True)
+    s += unit_block(name, 1, pwr, [], width=20.32)
+    s += unit_block(name, 2, ports[:half], ports[half:], width=25.4)
     return s + "  )\n"
 
 

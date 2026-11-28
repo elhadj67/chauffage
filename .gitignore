@@ -34,3 +34,4 @@ hw/kicad/**/*.xml
 hw/kicad/**/*.dsn
 hw/kicad/**/*.ses
 hw/kicad/**/drc.rpt
+hw/kicad/**/erc.rpt

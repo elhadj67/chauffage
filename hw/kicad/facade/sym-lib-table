@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ECU_CPU")(type "KiCad")(uri "${KIPRJMOD}/../lib/ECU_CPU.kicad_sym")(options "")(descr "Bibliotheque du projet ECU"))
+)
