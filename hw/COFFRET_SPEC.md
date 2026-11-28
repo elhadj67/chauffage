@@ -153,9 +153,9 @@ Le firmware ne change pas, à part le projet FSP : le portage est `port/ra8d1/` 
 |---|---|
 | Entrée réseau | Bornes L, N (+ PE de continuité) ; fusible temporisé T 2 A ; varistance 275 V ; filtre CEM (X2 + self de mode commun) |
 | AC/DC | Module encapsulé **230 V AC → 24 V DC 60 W** pour circuit imprimé (ex. MEAN WELL IRM-60-24, 87 × 52 × 29,5 mm, à confirmer) ; classe II, EN 62368-1 |
-| 12 relais | 2 rangées de 6. Relais 6 A 250 V AC à **isolation renforcée bobine/contact** (≥ 4 kV, ex. Omron G2RL ou Finder 40.31, à confirmer) ; contact NO, 2 bornes par relais ; varistance ou circuit RC sur les sorties de pompes ; commande par TPIC6B595 |
+| 12 relais | 2 rangées de 6. Relais 6 A 250 V AC à **isolation renforcée bobine/contact** (≥ 4 kV, ex. Omron G2RL ou Finder 40.31, à confirmer) ; contact NO, 2 bornes par relais ; varistance ou circuit RC sur les sorties de pompes ; commande par 2 × TPL7407L (le TPIC6B595 demande VIH ≥ 0,85 × VCC en 5 V, incompatible avec le RA4E2 en 3,3 V ; décision du 28/11/2026) |
 | Forçage | 12 commutateurs à 3 positions (Auto / 0 / 1) sur la carte, accessibles capot ouvert ; position lue par le co-processeur et remontée à la CPU (`hal_do_override`) ; forçage câblé, prioritaire sur le logiciel |
-| Co-processeur n°2 | RA4E2, TCAN1044A, connecteur Cortex Debug 10 broches (SWD). Applique les replis des relais si la CPU se tait ; les relais retombent si le co-processeur lui-même s'arrête (chien de garde matériel sur l'activation du TPIC6B595) |
+| Co-processeur n°2 | RA4E2, TCAN1044A, connecteur Cortex Debug 10 broches (SWD). Applique les replis des relais si la CPU se tait ; les relais retombent si le co-processeur lui-même s'arrête (rappels vers 0 V sur les entrées des TPL7407L et chien de garde TPS3431 sur le reset du co-processeur) |
 
 **Pourquoi la logique de commande est sur la carte de puissance et non sur la carte d'entrées** : les relais, le forçage et le repli doivent rester sur la même carte que leur co-processeur. Une nappe en panne ne doit pas laisser de relais commandé sans contrôle.
 

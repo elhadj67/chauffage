@@ -19,7 +19,7 @@ for helper in ("sheet_alim.py", "sheet_com.py"):
     exec(open(os.path.join(HERE, "cpu", helper), encoding="utf-8").read(), g.__dict__)
 
 BOARDS = {
-    "facade": {"title": "Carte de facade", "sheets": [("Façade", "facade.kicad_sch", "sheet_facade.py", "build_facade", "A4")]},
+    "facade": {"title": "Carte de facade", "sheets": [("Façade", "facade_feuille.kicad_sch", "sheet_facade.py", "build_facade", "A4")]},
     "puissance": {"title": "Carte de puissance 230 V", "sheets": [
         ("Secteur et 24 V", "secteur.kicad_sch", "sheet_secteur.py", "build_secteur", "A3"),
         ("Co-processeur", "copro.kicad_sch", "sheet_copro_pw.py", "build_copro_pw", "A3"),
@@ -73,6 +73,14 @@ def main(board):
     g.PROJECT = board
     root_uuid = str(uuid.uuid5(g.NS, "root"))
     g.REFS.clear(); g.USED_REFS.clear()
+    # repères donnés explicitement dans les feuilles : réservés d'avance pour que la numérotation automatique les saute
+    import re as _re
+    srcs = [os.path.join(d, s_[2]) for s_ in cfg["sheets"]] + [os.path.join(HERE, "copro_ra4e2.py")]
+    for f_ in set(srcs):
+        for r_ in _re.findall(r'ref="([A-Z]+\d+)"', open(f_, encoding="utf-8").read()):
+            g.USED_REFS.add(r_)
+    for r_ in [("X%d" % k) for k in range(1, 14)] if board == "tbts" else []:
+        g.USED_REFS.add(r_)
     done, sheets = set(), []
     for name, fname, src, fn, paper in cfg["sheets"]:
         if src not in done:

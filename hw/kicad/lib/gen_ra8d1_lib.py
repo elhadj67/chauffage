@@ -160,6 +160,9 @@ def write_symbol(balls, path):
     out.append(we_rj45())
     out.append(tpic6b595())
     out.append(ra4e2())
+    out.append(ads124s08())
+    out.append(tca6424a())
+    out.append(tmux1511())
     out.append(")\n")
     open(path, "w", encoding="utf-8", newline="\n").write("".join(out))
     return len(units), sum(len(l) + len(r) for l, r in units)
@@ -277,6 +280,58 @@ def ra4e2():
     s += unit_block(name, 1, pwr, [], width=20.32)
     s += unit_block(name, 2, ports[:half], ports[half:], width=25.4)
     return s + "  )\n"
+
+
+def simple(name, value, fp, ds, desc, mpn, left, right, width=20.32):
+    n = max(len(left), len(right))
+    ytop = round((n + 1) * 2.54 / 2 / 2.54) * 2.54
+    s = '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % name
+    s += prop("Reference", "U", ytop + 5.08)
+    s += prop("Value", value, ytop + 2.54)
+    s += prop("Footprint", fp, -ytop - 5.08, True)
+    s += prop("Datasheet", ds, -ytop - 7.62, True)
+    s += prop("Description", desc, -ytop - 10.16, True)
+    s += prop("MPN", mpn, -ytop - 12.7, True)
+    s += unit_block(name, 1, left, right, width=width)
+    return s + "  )\n"
+
+
+def ads124s08():
+    """ADS124S08 (TI SBAS660C, « Pin Functions », boîtier PBS TQFP-32 5 x 5 mm)."""
+    left = [("AVDD", "26", "power_in"), ("DVDD", "16", "power_in"), ("IOVDD", "15", "power_in"),
+            ("AIN0", "7", "input"), ("AIN1", "6", "input"), ("AIN2", "5", "input"), ("AIN3", "4", "input"),
+            ("AIN4", "3", "input"), ("AIN5", "2", "input"), ("REFP1/AIN6", "32", "input"), ("REFN1/AIN7", "31", "input"),
+            ("GPIO0/AIN8", "22", "passive"), ("GPIO1/AIN9", "21", "passive"), ("GPIO2/AIN10", "20", "passive"),
+            ("GPIO3/AIN11", "19", "passive"), ("AINCOM", "1", "input")]
+    right = [("~{CS}", "9", "input"), ("SCLK", "11", "input"), ("DIN", "10", "input"), ("DOUT/~{DRDY}", "12", "tri_state"),
+             ("~{DRDY}", "13", "output"), ("START/SYNC", "8", "input"), ("~{RESET}", "18", "input"), ("CLK", "17", "input"),
+             ("REFP0", "30", "input"), ("REFN0", "29", "input"), ("REFOUT", "23", "power_out"), ("REFCOM", "24", "passive"),
+             ("NC", "25", "no_connect"), ("AVSS", "27", "power_in"), ("AVSS-SW", "28", "power_in"), ("DGND", "14", "power_in")]
+    return simple("ADS124S08IPBS", "ADS124S08IPBSR", "Package_QFP:TQFP-32_5x5mm_P0.5mm",
+                  "https://www.ti.com/lit/ds/symlink/ads124s08.pdf", "ADC 24 bits 12 entrees, PGA, IDAC, reference 2,5 V",
+                  "ADS124S08IPBSR", left, right, width=25.4)
+
+
+def tca6424a():
+    """TCA6424A (TI SCPS193D tableau 5-1, boîtier RGJ VQFN-32 avec pastille thermique)."""
+    left = [("VCCI", "31", "power_in"), ("VCCP", "27", "power_in"), ("SCL", "29", "input"), ("SDA", "30", "bidirectional"),
+            ("~{INT}", "32", "open_collector"), ("~{RESET}", "28", "input"), ("ADDR", "26", "input"), ("GND", "25", "power_in"),
+            ("PAD", "33", "passive")] + [("P0%d" % k, str(1 + k), "bidirectional") for k in range(8)]
+    right = [("P1%d" % k, str(9 + k), "bidirectional") for k in range(8)] + [("P2%d" % k, str(17 + k), "bidirectional") for k in range(8)]
+    return simple("TCA6424ARGJ", "TCA6424ARGJR", "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+                  "https://www.ti.com/lit/ds/symlink/tca6424a.pdf", "Expandeur d'E/S I2C 24 bits, 1,65 a 5,5 V",
+                  "TCA6424ARGJR", left, right, width=20.32)
+
+
+def tmux1511():
+    """TMUX1511 (TI SCDS390B, figure 4-1, boîtier PW TSSOP-14) : 4 interrupteurs SPST, SEL = 1 -> fermé."""
+    left = [("VDD", "14", "power_in"), ("SEL1", "1", "input"), ("SEL2", "4", "input"), ("SEL3", "10", "input"),
+            ("SEL4", "13", "input"), ("GND", "7", "power_in")]
+    right = [("S1", "2", "passive"), ("D1", "3", "passive"), ("S2", "5", "passive"), ("D2", "6", "passive"),
+             ("S3", "9", "passive"), ("D3", "8", "passive"), ("S4", "12", "passive"), ("D4", "11", "passive")]
+    return simple("TMUX1511PW", "TMUX1511PWR", "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+                  "https://www.ti.com/lit/ds/symlink/tmux1511.pdf", "4 interrupteurs analogiques SPST 5 V, faible fuite",
+                  "TMUX1511PWR", left, right, width=15.24)
 
 
 def mx25lm():

@@ -18,6 +18,9 @@ def build_facade():
               fp="Connector_PinHeader_1.27mm:PinHeader_2x10_P1.27mm_Vertical_SMD",
               fields={"MPN": "embase 2 x 10, 1,27 mm, accouplee a J7 (hauteur 5 mm a valider)"})
     hook(j, 40, {str(k): v for k, v in CONN.items()})
+    for k, n in enumerate(("+3V3", "GND")):             # alimentée par la carte CPU via J1
+        place("power:" + n, 15 + 20 * k, 100, n); wire(15 + 20 * k, 100, 22.62 + 20 * k, 100)
+        place("power:PWR_FLAG", 22.62 + 20 * k, 100, "PWR_FLAG")
     cap(15, 85, "10u", "+3V3", fp="Capacitor_SMD:C_0805_2012Metric", near="J1")
     cap(25, 85, "100n", "+3V3", near="J1")
 

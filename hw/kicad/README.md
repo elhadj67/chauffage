@@ -182,3 +182,30 @@ DRC (`kicad-cli pcb drc`) : **aucune erreur de règle** ; il reste les 499 liais
 1. Relecture du schéma (revue de conception) : points « à vérifier » de chaque feuille ci-dessus ;
 2. Placement et routage sous KiCad (carte 6 couches 200 × 140 mm) : BGA d'abord, puis SDRAM, OSPI, RMII ;
 3. Schémas des cartes TBTS, puissance et façade. L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.
+
+
+## Autres cartes : schémas du 28/11/2026
+
+Générés par `gen_schema_board.py <carte>` (pilote commun, réutilise les fonctions du générateur de la CPU). Bloc co-processeur commun : `copro_ra4e2.py` (RA4E2 R7FA4E2B93CFM en LQFP-64, symbole généré du tableau 1.15 de R01DS0438 par `hw/calc/ra4e2_pins.py` ; quartz 20 MHz, SWD, TPS3431, TCAN1044AV, LED).
+
+| Carte | Dossier | Composants | Nets | ERC |
+|---|---|---|---|---|
+| Façade | `facade/` | 24 | 22 | 0 erreur |
+| Puissance 230 V | `puissance/` | 172 | 154 | 0 erreur |
+| Entrées TBTS | `tbts/` | 461 | 399 | 0 erreur |
+
+Chaque dossier contient le schéma, son PDF et sa nomenclature (`*_bom.csv`).
+
+- **Façade** : J1 vers J7 de la CPU ; 4 touches ; codeur PEC11R à poussoir ; 4 voyants commandés par 2N7002 (niveau 1 = allumé, rappel 100k : éteint au reset).
+- **Puissance** : secteur L/N/PE, fusible T 2 A, varistance S10K275, X2, self de mode commun, **IRM-60-24** ; liaison J2 (24 V protégé 2 A + CAN) vers la TBTS ; co-processeur n°2 ; **12 relais G2RL-1-E** commandés par 2 × TPL7407L (rappel à 0 sur chaque entrée), **forçage câblé Auto / 0 / 1** (inverseur ON-OFF-ON entre la bobine et le pilote, ou la masse), relecture de l'état réel de chaque bobine (100k / 12k) vers le co-processeur, borniers 5,08 mm, RC d'antiparasitage en option.
+- **TBTS** : alimentation 24 V → 5,65 V (LMR36510) → AVDD/+5V (TPS7A2050) et +3V3 (TLV75533), 4 sorties +24 V capteurs à 100 mA ; co-processeur n°1 ; **2 frontaux UI-8** conformes à `hw/UI8_SPEC.md` (ADS124S08, TMUX1208, 4 × TMUX1511, TCA6424A, R_REF 5,11 kΩ en Kelvin, protections par voie) ; **16 entrées TOR** par 8 × ISO1212 (R_THR 1 kΩ type 3, R_SENSE 562 Ω, C_IN 10 nF, SUB non connectées) ; **4 sorties 0-10 V** (DAC80504 → OPA2197 gain 2 sous 24 V, 47 Ω + CTP + TVS, relecture par l'ADC du co-processeur) ; borniers 3,5 mm (UI, 24 V capteurs, DI, AO, 2 × RS-485, extension CAN, contact de capot) et J2 vers le faisceau de la CPU.
+
+Symboles créés d'après les datasheets : ADS124S08 (TI SBAS660C), TCA6424A (SCPS193D), TMUX1511 (SCDS390B), TPIC6B595 (non utilisé finalement), RA4E2.
+
+### À vérifier sur ces cartes
+
+- **RA4E2** : valeur du condensateur VCL (4,7 µF provisoire, à prendre dans le manuel matériel RA4E2) ; affectation des broches à valider dans le FSP Configurator, comme pour la CPU.
+- **DAC80504** et **OPA2197** : symboles KiCad repris tels quels ; brochage et réglages (GAIN, RSTSEL, REFDIV, LDAC) à recouper avec les fiches TI.
+- **ISO1212** : position de C_IN (entre IN et FGND) à recouper avec la figure 8-2 de la fiche.
+- **Puissance** : self de mode commun et isolement 230 V / TBTS (≥ 6 mm, fente) à dimensionner au routage ; commutateurs de forçage ON-OFF-ON (référence et empreinte) ; relais G2RL-1-E (inverseur) au lieu du G2RL-1A-E de la commande S1.
+- **TBTS** : MOSFET des shunts 4-20 mA (60 V, ≤ 60 mΩ) à choisir ; R_SH 1 W à valider par essai (tenue au 24 V AC) ; deux groupes RS-485 au lieu d'un dans COFFRET_SPEC §6.
