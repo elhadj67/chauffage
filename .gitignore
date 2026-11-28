@@ -18,3 +18,10 @@ hw/calc/*.pdf
 hw/calc/*.zip
 hw/calc/ek-ra8d1/
 hw/calc/txt/
+
+# KiCad : fichiers locaux et rapports
+*-backups/
+*.kicad_prl
+fp-info-cache
+hw/kicad/**/erc.rpt
+_autosave-*

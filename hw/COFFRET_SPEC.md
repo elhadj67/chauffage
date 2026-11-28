@@ -124,7 +124,7 @@ Le firmware ne change pas, à part le projet FSP : le portage est `port/ra8d1/` 
 
 | Fonction | Choix | Remarque |
 |---|---|---|
-| Microcontrôleur | **R7FA8D1AHECBD** : BGA-224 de 13 × 13 mm au pas de 0,8 mm, sans MIPI, 2 Mo de Flash, 1 Mo de SRAM, 175 E/S | Écran RGB565 sur le groupe _B, SDRAM 16 bits sur le groupe _A. Brochage préliminaire sans conflit (132 ports attribués, 43 libres) : `hw/BROCHAGE_RA8D1.md`, à figer avec le FSP Configurator |
+| Microcontrôleur | **R7FA8D1AHECBD** : BGA-224 de 13 × 13 mm au pas de 0,8 mm, sans MIPI, 2 Mo de Flash, 1 Mo de SRAM, 175 E/S | Écran RGB565 sur le groupe _B, SDRAM 16 bits sur le groupe _A. Brochage préliminaire sans conflit (133 ports attribués, 42 libres) : `hw/BROCHAGE_RA8D1.md`, à figer avec le FSP Configurator |
 | Cartes | **Carte CPU 6 couches, 200 × 140 mm** (RA8D1, SDRAM, Flash octale, FRAM, Ethernet, 2 × RS-485 isolées, CAN FD, chien de garde, connecteur d'écran) + **carte de façade 2 couches en L** (touches, codeur, 4 voyants par guides de lumière). Liaison par **connecteur carte-à-carte de 5 mm** (2 × 10 contacts) et 2 entretoises | Moins cher qu'une carte unique en 6 couches de 300 × 190 mm ; aucune nappe ne traverse la charnière |
 | Faisceau de charnière | Connecteur à 16 points au dos de la CPU : 24 V, 0 V, CAN FD (2), 2 × RS-485 isolées (2 × 3), chien de garde / réinitialisation, contact d'ouverture ; câble Ethernet séparé | Boucle de câble à la charnière, serre-câbles des deux côtés |
 | Mémoire graphique | **SDRAM 256 Mbit (32 Mo), 16 bits**, ex. ISSI IS42S16160J (à confirmer) | 800 × 480 en RGB565 = 750 Ko par image : double tampon + images d'interface hors de la SRAM interne |

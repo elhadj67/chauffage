@@ -136,7 +136,7 @@ Le bus accepte jusqu'à 16 modules, soit 128 entrées universelles, 256 entrées
 ### 3.2 Affectation des périphériques du RA8D1
 
 L'affectation est figée et validée dans l'outil de configuration Renesas (RASC, FSP 6.6.0) :
-- brochage complet (132 broches) : `hw/BROCHAGE_RA8D1.md` ;
+- brochage complet (133 broches) : `hw/BROCHAGE_RA8D1.md` ;
 - horloges et pilotes (instances, débits, priorités) : `port/ra8d1/fsp_ra8d1/LISEZ_MOI.md`.
 
 | Périphérique | Usage |

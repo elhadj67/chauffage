@@ -10,6 +10,7 @@ Décision du 28/11/2026 : schémas et routage sous **KiCad** (installé : **10.0
 | `lib/ECU_CPU.kicad_sym` | Symbole `RA8D1_BGA224` : unité 1 = alimentations et système, unités 2 à 13 = groupes de ports P0 à PB. Noms de broches génériques (port + fonction système) |
 | `lib/ECU_CPU.pretty/` | Empreinte `BGA-224_13x13mm_P0.8mm` (224 pastilles, A1 absente = repère) |
 | `cpu/ecu_cpu.kicad_pro` | Projet de la carte CPU, avec les tables de bibliothèques locales |
+| `cpu/gen_sheet_mcu.py` | Génère la racine `ecu_cpu.kicad_sch` et la feuille `mcu.kicad_sch` (ne pas éditer ces deux fichiers à la main tant que la feuille est générée) |
 
 Régénérer la bibliothèque (le texte de la datasheet n'est pas versionné) :
 ```
@@ -17,7 +18,7 @@ cd hw/kicad/lib
 python gen_ra8d1_lib.py ../../calc/ra8d1_ds_r140.txt
 ```
 Vérifications faites :
-- le symbole a été recoupé avec `hw/BROCHAGE_RA8D1.md` : les 132 affectations correspondent au port et à la bille ;
+- le symbole a été recoupé avec `hw/BROCHAGE_RA8D1.md` : les 133 affectations correspondent au port et à la bille ;
 - KiCad 10.0.8 charge le symbole (13 unités) et l'empreinte (224 pastilles) sans erreur (`kicad-cli sym export svg`, `kicad-cli fp upgrade`).
 
 **À vérifier avant routage** sur le dessin du boîtier PLBG0224GA-A : diamètre de bille et taille des pastilles (0,38 mm NSMD retenue), corps de 13 × 13 mm.
@@ -38,7 +39,22 @@ Carte 6 couches, 200 × 140 mm, au dos du capot-panneau (`hw/COFFRET_SPEC.md` §
 
 Aides à la mise en route (pas de carte de référence) : points de test sur chaque rail, résistances de 0 Ω entre les blocs, SWD + SWO, console série, LED d'état.
 
+## Feuille 2 (MCU) : faite le 28/11/2026
+
+Générée par `cpu/gen_sheet_mcu.py` (`python gen_sheet_mcu.py` dans `hw/kicad/cpu`). Contenu :
+- RA8D1 complet (13 unités) ; chaque port de `hw/BROCHAGE_RA8D1.md` porte une étiquette globale (SDRAM_*, LCD_*, OSPI_*, RMII0_*, RS485_*, KEY*, LED_*…), reprise par les autres feuilles ; 42 ports libres en non-connecté (à mettre en sortie basse dans le FSP) ;
+- alimentation en **mode DCDC** (R01AN7087 §1.2) : 100 nF par bille VCC/VCC2/VCC_USB/VCC_USBHS + 10 µF ; VCC_DCDC 100 nF + 22 µF ; VLO → 2,2 µH (TDK SPM5020T-2R2M-LR, DCR ≤ 100 mΩ) → VCL, 47 µF ; 220 nF par bille VCL ;
+- analogique sur +3.3VA : AVCC0 2,2 µF + 100 nF, VREFH et VREFH0 100 nF ;
+- USB HS inutilisé : DP/DM/RREF ouverts, VCC_USBHS/AVCC_USBHS sur VCC (R01UH0995 tableau 19.3) ;
+- quartz 20 MHz (ABM8, 15 pF) et 32,768 kHz (27 pF), valeurs du kit EK-RA8D1 ;
+- VBATT : CR2032 (Keystone 3034) par diode Schottky BAT54WS (pile non rechargeable, R01UH0995 §11.1.3) ;
+- RES : 10 kΩ vers VCC, sans condensateur, bouton de reset ; MD : 10 kΩ vers VCC, pont à souder vers 0 V (démarrage SCI/USB), option 0 Ω non montée MD → SWCLK pour l'E2 Lite ;
+- J1 Cortex Debug 10 broches 1,27 mm (SWD + SWO + RESET#), LED d'état sur P404, 7 points de test.
+
+ERC (`kicad-cli sch erc`) : **0 erreur** ; 126 avertissements « étiquette isolée », normaux tant que les autres feuilles ne sont pas saisies.
+
+À vérifier : empreinte de l'inductance (L_Wuerth_MAPI-5020 provisoire, à remplacer par celle du SPM5020) ; capacité de charge du quartz 32,768 kHz retenu (27 pF repris du kit).
+
 ## Suite
 
-1. Ouvrir `cpu/ecu_cpu.kicad_pro`, contrôler le symbole et l'empreinte du RA8D1.
-2. Saisir les feuilles dans l'ordre ci-dessus ; ERC avec `kicad-cli sch erc`.
+Feuille 1 (Alimentation : 24 V → 5 V → 3,3 V, +3.3VA, TPS3431), puis 3 (Mémoires) et les suivantes.

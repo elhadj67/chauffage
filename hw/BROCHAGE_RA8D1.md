@@ -3,8 +3,8 @@
 Généré par `hw/calc/ra8d1_pinmux.py` à partir du tableau des broches de la datasheet R01DS0416, rév. 1.40. **Préliminaire** : à confirmer dans le FSP Configurator (groupes d'E/S, niveaux, compatibilité des fonctions alternatives, routage).
 
 - Ports disponibles : **175**
-- Ports attribués : **132**
-- Ports encore libres : **43** (réserve : 2ᵉ CAN FD, radio, M-Bus, carte SD…)
+- Ports attribués : **133**
+- Ports encore libres : **42** (réserve : 2ᵉ CAN FD, radio, M-Bus, carte SD…)
 
 ## Attribution par fonction
 
@@ -129,6 +129,7 @@ Généré par `hw/calc/ra8d1_pinmux.py` à partir du tableau des broches de la d
 | GPIO | Chien de garde TPS3431 : WDI | P204 | A12 |
 | GPIO | Coupure de la trame de vie | P208 | F8 |
 | GPIO | Identifiant de carte (entrée) | P200 | B8 |
+| GPIO | LED d'état (carte CPU) | P404 | L10 |
 | GPIO | PHY Ethernet : réinitialisation | P313 | B10 |
 | GPIO | Poussoir du codeur | P008 | R10 |
 | GPIO | Tactile : réinitialisation | P315 | C11 |
@@ -145,13 +146,13 @@ Généré par `hw/calc/ra8d1_pinmux.py` à partir du tableau des broches de la d
 
 ## Ports libres
 
-P404, P408, P409, P500, P501, P502, P503, P504, P505, P506, P507, P508, P509, P510, P514, P515, P600, P708, P710, P809, P810, P811, P812, P813, P900, P901, P907, PA01, PA04, PA06, PA07, PA11, PA12, PA13, PA14, PA15, PB00, PB01, PB02, PB03, PB04, PB05, PB06
+P408, P409, P500, P501, P502, P503, P504, P505, P506, P507, P508, P509, P510, P514, P515, P600, P708, P710, P809, P810, P811, P812, P813, P900, P901, P907, PA01, PA04, PA06, PA07, PA11, PA12, PA13, PA14, PA15, PB00, PB01, PB02, PB03, PB04, PB05, PB06
 
 ## Points à vérifier dans le FSP Configurator
 
 1. **Écran et SDRAM** : l'écran utilise le groupe _B (P902–P915, P711–P715, PB07, P805–P807, P513). La SDRAM utilise le groupe _A (P601–P615, PA00, PA08–PA10, P112–P115, P300–P312, P905, P906). Aucun port n'est commun.
 2. **USB** : P814 et P815 sont réservés à USB_DP et USB_DM. Le CAN FD 0 passe donc sur P202 et P203 (et non sur P814 et P815).
-3. **Contrôle avec la base du configurateur Renesas (fait)** : `ra8d1_pinmux_check_fsp.py` confronte ce brochage au fichier `PinCfgR7FA8D1AxxCBD.xml` du pack FSP v6.6.0 (`Renesas.RA_mcu_ra8d1`), c'est-à-dire aux données qu'utilise le FSP Configurator. **Résultat : 132 lignes conformes**. Chaque port propose la fonction attribuée, les billes du 224BGA sont exactes, aucun port n'est utilisé deux fois. Le configurateur accepte le mode de groupe « Mixed » pour l'écran, le CAN FD et les interruptions. **Validation par RASC (FSP 6.6.0)** : `ra8d1_pincfg_gen.py` écrit cette configuration dans un projet RASC pour R7FA8D1AHECBD. La génération en ligne de commande (`rasc --generate`) se termine sans erreur et produit les 132 broches avec la bonne fonction (résultat : `port/ra8d1/fsp_ra8d1/configuration.xml` et `pin_data.c`). Le débogage est en mode SWD (SWCLK P211, SWDIO P210, trace SWO P209 par TRACE), ce qui libère P208. **Validé aussi dans l'interface du FSP Smart Configurator (RASC 2026-07, FSP 6.6.0) le 28/10/2026 : aucune erreur sur les ports ni sur les périphériques.** Ce contrôle a corrigé une erreur : le « SDA1 » de P400 est le mode I²C simplifié de SCI1, pas le contrôleur IIC1, et l'I²C passe donc sur P512 / P511.
+3. **Contrôle avec la base du configurateur Renesas (fait)** : `ra8d1_pinmux_check_fsp.py` confronte ce brochage au fichier `PinCfgR7FA8D1AxxCBD.xml` du pack FSP v6.6.0 (`Renesas.RA_mcu_ra8d1`), c'est-à-dire aux données qu'utilise le FSP Configurator. **Résultat : 133 lignes conformes** (contrôle refait le 28/11/2026). Chaque port propose la fonction attribuée, les billes du 224BGA sont exactes, aucun port n'est utilisé deux fois. Le configurateur accepte le mode de groupe « Mixed » pour l'écran, le CAN FD et les interruptions. **Validation par RASC (FSP 6.6.0)** : `ra8d1_pincfg_gen.py` écrit cette configuration dans un projet RASC pour R7FA8D1AHECBD. La génération en ligne de commande (`rasc --generate`) se termine sans erreur et produit les 133 broches avec la bonne fonction (résultat : `port/ra8d1/fsp_ra8d1/configuration.xml` et `pin_data.c`). Le débogage est en mode SWD (SWCLK P211, SWDIO P210, trace SWO P209 par TRACE), ce qui libère P208. **Validé aussi dans l'interface du FSP Smart Configurator (RASC 2026-07, FSP 6.6.0) le 28/10/2026 : aucune erreur sur les ports ni sur les périphériques.** Ce contrôle a corrigé une erreur : le « SDA1 » de P400 est le mode I²C simplifié de SCI1, pas le contrôleur IIC1, et l'I²C passe donc sur P512 / P511.
 4. **Instances** : GPT0 sert au codeur (comptage de phase, A et B) et GPT1 au rétroéclairage. Les interruptions sont distinctes (IRQ0 sur P400 pour le tactile, IRQ1 sur P104 pour la coupure d'alimentation). SCI1 sert à la console, SCI2 et SCI4 aux deux RS-485.
 5. **Fonctions non vérifiées par ce script** : niveaux électriques, courant de sortie des voyants (prévoir un transistor si plus de 4 mA), contraintes de longueur des pistes (SDRAM, RGB, RMII, OSPI), et placement des billes pour la sortie des pistes du BGA (fan-out).
    - **P200 est une entrée seule** (NMI ; manuel matériel R01UH0995 rév. 1.40, tableau 19.3). Elle porte l'identifiant de carte (entrée de révision, résistance de tirage vers VCC ou VSS, lue au démarrage), jamais une sortie. Correction du 28/11/2026 : la réinitialisation du tactile, d'abord placée sur P200, passe sur P315.
