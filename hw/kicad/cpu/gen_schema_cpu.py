@@ -1,8 +1,8 @@
 """
-gen_sheet_mcu.py - Génère la feuille « MCU » de la carte CPU (KiCad 9/10) et la
-feuille racine du projet.
+gen_schema_cpu.py - Génère le schéma de la carte CPU (KiCad 9/10) : racine et feuilles.
 
-  ecu_cpu.kicad_sch : racine, avec la feuille hiérarchique MCU
+  ecu_cpu.kicad_sch : racine, avec les feuilles hiérarchiques
+  alim.kicad_sch    : alimentation (sheet_alim.py) : 24 V -> 5 V -> 3,3 V, +3.3VA, PWR_FAIL#, ADC, TPS3431
   mcu.kicad_sch     : RA8D1 (13 unités), découplage, quartz, VBATT, reset, MD,
                       connecteur SWD, LED d'état, points de test
 
@@ -14,7 +14,7 @@ Sources des valeurs :
 Brochage : hw/BROCHAGE_RA8D1.md. Les nets des ports deviennent des étiquettes globales,
 reprises par les autres feuilles (mémoires, écran, communications…).
 
-Usage : python gen_sheet_mcu.py            (depuis hw/kicad/cpu)
+Usage : python gen_schema_cpu.py           (depuis hw/kicad/cpu)
 """
 import os
 import re
@@ -27,14 +27,18 @@ PROJECT = "ecu_cpu"
 NS = uuid.UUID("6f1e2b9c-0d55-4c1e-9a77-ec0c0ffee001")   # uuid stables d'une génération à l'autre
 
 
+SALT = ""          # préfixe des uuid propre à la feuille en cours
+
+
 def uid(key):
-    return str(uuid.uuid5(NS, key))
+    return str(uuid.uuid5(NS, SALT + key))
 
 
-ROOT_UUID = uid("root")
-SHEET_UUID = uid("sheet-mcu")
-SHEET_FILE_UUID = uid("file-mcu")
-PATH = "/%s/%s" % (ROOT_UUID, SHEET_UUID)
+ROOT_UUID = str(uuid.uuid5(NS, "root"))
+# feuilles : (nom, fichier, uuid du symbole de feuille, uuid du fichier, préfixe, format)
+SHEETS = [("Alimentation", "alim.kicad_sch", str(uuid.uuid5(NS, "sheet-alim")), str(uuid.uuid5(NS, "file-alim")), "alim:", "A2"),
+          ("MCU", "mcu.kicad_sch", str(uuid.uuid5(NS, "sheet-mcu")), str(uuid.uuid5(NS, "file-mcu")), "", "A1")]
+PATH = ""
 
 # ---------------------------------------------------------------- lecture des bibliothèques
 def blocks(text, head):
@@ -77,7 +81,49 @@ def libsym(lib_id):
                 else os.path.join(KISYM, lib + ".kicad_sym"))
         LIBS[lib] = blocks(open(path, encoding="utf-8").read(), "symbol")
     body = LIBS[lib][name]
-    assert "(extends" not in body, lib_id + " : symbole dérivé non géré"
+    m = re.search(r'\(extends "([^"]+)"\)', body)
+    if m:
+        # symbole dérivé : corps graphique et broches du parent, propriétés de l'enfant
+        parent = libsym(lib + ":" + m.group(1))
+        pname = m.group(1)
+        props = re.findall(r'\(property "[^"]*" "[^"]*"', body)
+        child_props = {}
+        for pm in re.finditer(r'\(property "([^"]*)"', body):
+            depth, j = 0, pm.start()
+            while True:
+                if body[j] == "(":
+                    depth += 1
+                elif body[j] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            child_props[pm.group(1)] = body[pm.start():j + 1]
+        out, i = [], 0
+        for pm in re.finditer(r'\(property "([^"]*)"', parent):
+            if pm.start() < i:
+                continue
+            depth, j = 0, pm.start()
+            while True:
+                if parent[j] == "(":
+                    depth += 1
+                elif parent[j] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            out.append(parent[i:pm.start()])
+            out.append(child_props.pop(pm.group(1), parent[pm.start():j + 1]))
+            i = j + 1
+        out.append(parent[i:])
+        merged = "".join(out)
+        merged = merged.replace('(symbol "%s"' % pname, '(symbol "%s"' % name, 1)
+        merged = merged.replace('(symbol "%s_' % pname, '(symbol "%s_' % name)
+        if child_props:   # propriétés propres à l'enfant
+            k = merged.index("(property")
+            merged = merged[:k] + "\n".join(child_props.values()) + "\n" + merged[k:]
+        del props
+        body = merged
     return body
 
 
@@ -140,7 +186,10 @@ def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, d
         ref = next_ref(prefix)
     x, y = snap(x), snap(y)
     k = key or "%s-%s-%d" % (ref, lib_id, unit)
-    pins = {num: (x + px, y - py) for (u, num), (px, py) in pins_of(lib_id).items() if u in (0, unit)}
+    def _rot(px, py):                       # rotation trigonométrique (repère symbole, y vers le haut)
+        return {0: (px, py), 90: (-py, px), 180: (-px, -py), 270: (py, -px)}[rot % 360]
+    pins = {num: (x + _rot(px, py)[0], y - _rot(px, py)[1])
+            for (u, num), (px, py) in pins_of(lib_id).items() if u in (0, unit)}
     big = lib_id.startswith("ECU_CPU:")
     if big:                                    # textes au-dessus du corps du RA8D1
         top = min(py for _, py in pins.values()) - y
@@ -148,7 +197,9 @@ def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, d
     elif power:
         down = lib_id.endswith(":GND")
         rdy, vdy = 0, (5.08 if down else -3.81)
-        if rot:
+        if rot == 180:
+            rdy, vdy = 0, 5.08                 # symbole tourné vers le bas : texte dessous
+        elif rot:
             rdy, vdy = 0, 0
     else:
         rdy, vdy = -3.81, 3.81
@@ -160,7 +211,7 @@ def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, d
     s = ['  (symbol (lib_id "%s") (at %s %s %d) (unit %d) (exclude_from_sim no) (in_bom %s) (on_board %s) (dnp %s) (uuid "%s")\n'
          % (lib_id, g(x), g(y), rot, unit, "no" if power else "yes", "no" if power else "yes", "yes" if dnp else "no", uid(k))]
     for n, v, dy, hide in props:
-        fang = 90 if (power and rot == 90) else 0      # texte horizontal malgré la rotation
+        fang = 90 if (power and rot == 90) else 0           # texte lisible malgré la rotation
         s.append('    (property "%s" "%s" (at %s %s %d) (effects (font (size 1.27 1.27))%s))\n'
                  % (n, v, g(x + (2.54 if not power and not big and n in ("Reference", "Value") else
                               ((5.08 if lib_id.endswith(":GND") else -5.08) if power and rot == 90 else 0))), g(y + dy), fang,
@@ -212,7 +263,7 @@ def rail(pt, net):
     """Relie un point à un rail : symbole d'alimentation pour +3V3 / +3.3VA / GND, sinon étiquette locale."""
     if net == "GND":
         gnd(pt)
-    elif net in ("+3V3", "+3.3VA"):
+    elif net in ("+3V3", "+3.3VA", "+5V"):
         place("power:" + net, pt[0], pt[1], net)
     else:
         label(net, pt[0], pt[1], "up")
@@ -249,7 +300,7 @@ GPIO_NETS = {
     "Identifiant de carte (entrée)": "BOARD_ID", "Chien de garde TPS3431 : WDI": "WDT_WDI",
     "Coupure de la trame de vie": "HEARTBEAT_CUT", "PHY Ethernet : réinitialisation": "ETH_RST#",
     "Terminaison CAN commutable": "CAN_TERM_EN", "Tactile : réinitialisation": "TOUCH_RST#",
-    "LED d'état (carte CPU)": "LED_STATUS",
+    "LED d'état (carte CPU)": "LED_STATUS", "Chien de garde TPS3431 : activation (SET1)": "WDT_SET1",
 }
 SIG_NETS = {
     "CRX0": "CAN0_RX", "CTX0": "CAN0_TX", "TXD1": "CONSOLE_TX", "RXD1": "CONSOLE_RX",
@@ -317,7 +368,7 @@ def build():
         else:
             label(PWR[nm], x, y, "left", glob=(PWR[nm] == "RESET#"))
     # drapeaux d'alimentation : les régulateurs sont sur la feuille Alimentation (à venir)
-    for i, net in enumerate(("+3V3", "+3.3VA", "GND")):
+    for i, net in enumerate(("+3V3", "GND")):        # +3.3VA : piloté par le TPS7A20 (feuille Alimentation)
         fx, fy = 20 + 25 * i, 50
         place("power:" + net, fx, fy, net)
         wire(fx, fy, fx + 7.62, fy)
@@ -452,7 +503,7 @@ def build():
 
     r = res(200, y6, "1k", None, None)
     label("LED_STATUS", r["1"][0], r["1"][1], "up")
-    led = place("Device:LED", 200, y6 + 15, "vert", ref="D2", fp="LED_SMD:LED_0603_1608Metric")
+    led = place("Device:LED", 200, y6 + 15, "vert", fp="LED_SMD:LED_0603_1608Metric")
     label("LED_STATUS_A", led["2"][0], led["2"][1], "up")     # anode (broche 2)
     label("LED_STATUS_A", r["2"][0], r["2"][1], "down")
     gnd(led["1"])
@@ -461,7 +512,7 @@ def build():
     y7 = y6 + 40
     text("Points de test de mise en route (pas de carte de référence).", 20, y7 - 12, 1.5)
     for i, net in enumerate(("+3V3", "+3.3VA", "VCL", "VBATT", "RESET#", "SWO", "GND")):
-        tp = place("Connector:TestPoint", 20 + 15 * i, y7, net, ref="TP%d" % (i + 1), fp="TestPoint:TestPoint_Pad_D1.0mm")
+        tp = place("Connector:TestPoint", 20 + 15 * i, y7, net, ref=next_ref("TP"), fp="TestPoint:TestPoint_Pad_D1.0mm")
         pt = tp["1"]
         if net in ("GND", "+3V3", "+3.3VA"):
             rail(pt, net)
@@ -473,7 +524,7 @@ def build():
 def write_sheet(path, title, paper, items, libs, file_uuid):
     out = ['(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")\n',
            '  (uuid "%s")\n  (paper "%s")\n' % (file_uuid, paper),
-           '  (title_block (title "%s") (company "ECU Chaufferie") (rev "A") (comment 1 "Genere par hw/kicad/cpu/gen_sheet_mcu.py"))\n' % title,
+           '  (title_block (title "%s") (company "ECU Chaufferie") (rev "A") (comment 1 "Genere par hw/kicad/cpu/gen_schema_cpu.py, ne pas modifier a la main"))\n' % title,
            '  (lib_symbols\n']
     for l in libs:
         out.append("    " + embedded(l).replace("\n", "\n    ") + "\n")
@@ -487,19 +538,31 @@ def write_root():
     s = ['(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")\n',
          '  (uuid "%s")\n  (paper "A4")\n' % ROOT_UUID,
          '  (title_block (title "Carte CPU RA8D1") (company "ECU Chaufferie") (rev "A"))\n',
-         '  (lib_symbols)\n',
-         '  (sheet (at 30.48 30.48) (size 50.8 25.4) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)\n',
-         '    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "%s")\n' % SHEET_UUID,
-         '    (property "Sheetname" "MCU" (at 30.48 29.77 0) (effects (font (size 1.27 1.27)) (justify left bottom)))\n',
-         '    (property "Sheetfile" "mcu.kicad_sch" (at 30.48 56.47 0) (effects (font (size 1.27 1.27)) (justify left top)))\n',
-         '    (instances (project "%s" (path "/%s" (page "2"))))\n  )\n' % (PROJECT, ROOT_UUID),
-         '  (text "Feuilles a venir : 1 Alimentation, 3 Memoires, 4 Ecran, 5 Communications, 6 Facade et service, 7 Connecteurs (voir hw/kicad/README.md)" (exclude_from_sim no) (at 30.48 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "%s"))\n' % uid("root-txt"),
-         '  (sheet_instances (path "/" (page "1")))\n)\n']
+         '  (lib_symbols)\n']
+    for k, (name, fname, suid, fuid, salt, paper) in enumerate(SHEETS):
+        x = 30.48 + 63.5 * k
+        s += ['  (sheet (at %s 30.48) (size 50.8 25.4) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)\n' % g(x),
+              '    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "%s")\n' % suid,
+              '    (property "Sheetname" "%s" (at %s 29.77 0) (effects (font (size 1.27 1.27)) (justify left bottom)))\n'
+              % (name, g(x)),
+              '    (property "Sheetfile" "%s" (at %s 56.47 0) (effects (font (size 1.27 1.27)) (justify left top)))\n'
+              % (fname, g(x)),
+              '    (instances (project "%s" (path "/%s" (page "%d"))))\n  )\n' % (PROJECT, ROOT_UUID, k + 2)]
+    s += ['  (text "Feuilles a venir : Memoires, Ecran, Communications, Facade et service, Connecteurs '
+          '(voir hw/kicad/README.md)" (exclude_from_sim no) (at 30.48 76.2 0) (effects (font (size 1.27 1.27)) '
+          '(justify left bottom)) (uuid "%s"))\n' % str(uuid.uuid5(NS, "root-txt")),
+          '  (sheet_instances (path "/" (page "1")))\n)\n']
     open(os.path.join(HERE, "ecu_cpu.kicad_sch"), "w", encoding="utf-8", newline="\n").write("".join(s))
 
 
 if __name__ == "__main__":
-    nfree = build()
-    write_sheet(os.path.join(HERE, "mcu.kicad_sch"), "MCU RA8D1", "A1", ITEMS, USED_LIBS, SHEET_FILE_UUID)
+    exec(open(os.path.join(HERE, "sheet_alim.py"), encoding="utf-8").read())   # feuille 1
+    builders = {"Alimentation": build_power, "MCU": build}
+    for name, fname, suid, fuid, salt, paper in SHEETS:
+        SALT, PATH = salt, "/%s/%s" % (ROOT_UUID, suid)
+        ITEMS.clear()
+        USED_LIBS.clear()
+        r = builders[name]()
+        write_sheet(os.path.join(HERE, fname), name, paper, ITEMS, USED_LIBS, fuid)
+        print("feuille %s : %d objets, %d bibliotheques (%s)" % (name, len(ITEMS), len(USED_LIBS), r))
     write_root()
-    print("feuille MCU : %d objets, %d bibliotheques, %d ports libres" % (len(ITEMS), len(USED_LIBS), nfree))

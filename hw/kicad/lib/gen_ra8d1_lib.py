@@ -153,9 +153,29 @@ def write_symbol(balls, path):
     out[2:2] = [prop("Reference", "U", ytop + 5.08), prop("Value", "R7FA8D1AHECBD", ytop + 2.54)]
     for i, (l, r) in enumerate(units, start=1):
         out.append(unit_block(sym, i, l, r))
-    out.append("  )\n)\n")
+    out.append("  )\n")
+    out.append(tps3431())
+    out.append(")\n")
     open(path, "w", encoding="utf-8", newline="\n").write("".join(out))
     return len(units), sum(len(l) + len(r) for l, r in units)
+
+
+def tps3431():
+    """TPS3431 (TI SNVSB66A, tableau 5-1), boîtier DRB VSON-8 3 x 3 mm avec pastille thermique."""
+    name = "TPS3431xDRB"
+    left = [("VDD", "1", "power_in"), ("CWD", "2", "passive"), ("EN", "3", "input"),
+            ("SET1", "5", "input"), ("WDI", "6", "input")]
+    right = [("~{WDO}", "7", "open_collector"), ("ENOUT", "8", "open_collector"),
+             ("GND", "4", "power_in"), ("PAD", "9", "passive")]
+    s = '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % name
+    s += prop("Reference", "U", 10.16)
+    s += prop("Value", "TPS3431SDRB", 7.62)
+    s += prop("Footprint", "Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm", -10.16, True)
+    s += prop("Datasheet", "https://www.ti.com/lit/ds/symlink/tps3431.pdf", -12.7, True)
+    s += prop("Description", "Chien de garde programmable TI, 1,8 a 6,5 V, WDO a drain ouvert", -15.24, True)
+    s += prop("MPN", "TPS3431SDRBR", -17.78, True)
+    s += unit_block(name, 1, left, right, width=15.24)
+    return s + "  )\n"
 
 # ---------------------------------------------------------------- empreinte
 def write_footprint(balls, path):

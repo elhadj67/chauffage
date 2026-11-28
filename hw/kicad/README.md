@@ -10,7 +10,8 @@ Décision du 28/11/2026 : schémas et routage sous **KiCad** (installé : **10.0
 | `lib/ECU_CPU.kicad_sym` | Symbole `RA8D1_BGA224` : unité 1 = alimentations et système, unités 2 à 13 = groupes de ports P0 à PB. Noms de broches génériques (port + fonction système) |
 | `lib/ECU_CPU.pretty/` | Empreinte `BGA-224_13x13mm_P0.8mm` (224 pastilles, A1 absente = repère) |
 | `cpu/ecu_cpu.kicad_pro` | Projet de la carte CPU, avec les tables de bibliothèques locales |
-| `cpu/gen_sheet_mcu.py` | Génère la racine `ecu_cpu.kicad_sch` et la feuille `mcu.kicad_sch` (ne pas éditer ces deux fichiers à la main tant que la feuille est générée) |
+| `cpu/gen_schema_cpu.py` (+ `cpu/sheet_alim.py`) | Génère la racine `ecu_cpu.kicad_sch` et les feuilles `alim.kicad_sch` et `mcu.kicad_sch` (ne pas éditer ces fichiers à la main tant qu'ils sont générés) |
+| `cpu/ecu_cpu_schema.pdf` | Export PDF du schéma, régénéré à chaque feuille |
 
 Régénérer la bibliothèque (le texte de la datasheet n'est pas versionné) :
 ```
@@ -18,7 +19,7 @@ cd hw/kicad/lib
 python gen_ra8d1_lib.py ../../calc/ra8d1_ds_r140.txt
 ```
 Vérifications faites :
-- le symbole a été recoupé avec `hw/BROCHAGE_RA8D1.md` : les 133 affectations correspondent au port et à la bille ;
+- le symbole a été recoupé avec `hw/BROCHAGE_RA8D1.md` : les 134 affectations correspondent au port et à la bille ;
 - KiCad 10.0.8 charge le symbole (13 unités) et l'empreinte (224 pastilles) sans erreur (`kicad-cli sym export svg`, `kicad-cli fp upgrade`).
 
 **À vérifier avant routage** sur le dessin du boîtier PLBG0224GA-A : diamètre de bille et taille des pastilles (0,38 mm NSMD retenue), corps de 13 × 13 mm.
@@ -29,7 +30,7 @@ Carte 6 couches, 200 × 140 mm, au dos du capot-panneau (`hw/COFFRET_SPEC.md` §
 
 | Feuille | Contenu |
 |---|---|
-| 1. Alimentation | Entrée 24 V du faisceau de charnière (protection, filtre), buck 24 V → 5 V (LMR36015), 5 V → 3,3 V (TPS62A01), 3,3 V analogique (TPS7A20), surveillance par l'ADC, détection de coupure (IRQ1), points de test et résistances de 0 Ω par bloc |
+| 1. Alimentation | Entrée 24 V du faisceau de charnière (protection, filtre), buck 24 V → 5 V (LMR36510), 5 V → 3,3 V (TPS62A02), 3,3 V analogique (TPS7A2033), surveillance par l'ADC, détection de coupure (IRQ1), points de test et résistances de 0 Ω par bloc |
 | 2. MCU | RA8D1 : alimentations et découplage (VCC, VCC2, VCL, VCC_DCDC/VLO, AVCC0, VREF), quartz 20 MHz et 32,768 kHz, VBATT (CR2032), réinitialisation, MD, TPS3431, LED d'état |
 | 3. Mémoires | SDRAM IS42S16160J (16 bits, 120 MHz), Flash octale MX25LM51245G, FRAM MB85RS2MTA |
 | 4. Écran | Connecteur de l'écran Newhaven NHD-7.0-800480AF (RGB565, rétroéclairage PWM), tactile FT5426 sur I²C |
@@ -41,7 +42,7 @@ Aides à la mise en route (pas de carte de référence) : points de test sur cha
 
 ## Feuille 2 (MCU) : faite le 28/11/2026
 
-Générée par `cpu/gen_sheet_mcu.py` (`python gen_sheet_mcu.py` dans `hw/kicad/cpu`). Contenu :
+Générée par `cpu/gen_schema_cpu.py` (`python gen_schema_cpu.py` dans `hw/kicad/cpu`). Contenu :
 - RA8D1 complet (13 unités) ; chaque port de `hw/BROCHAGE_RA8D1.md` porte une étiquette globale (SDRAM_*, LCD_*, OSPI_*, RMII0_*, RS485_*, KEY*, LED_*…), reprise par les autres feuilles ; 42 ports libres en non-connecté (à mettre en sortie basse dans le FSP) ;
 - alimentation en **mode DCDC** (R01AN7087 §1.2) : 100 nF par bille VCC/VCC2/VCC_USB/VCC_USBHS + 10 µF ; VCC_DCDC 100 nF + 22 µF ; VLO → 2,2 µH (TDK SPM5020T-2R2M-LR, DCR ≤ 100 mΩ) → VCL, 47 µF ; 220 nF par bille VCL ;
 - analogique sur +3.3VA : AVCC0 2,2 µF + 100 nF, VREFH et VREFH0 100 nF ;
@@ -59,6 +60,26 @@ Pastilles de l'inductance **confirmées** par le « Recommended Land Pattern » 
 
 À vérifier : capacité de charge du quartz 32,768 kHz retenu (27 pF repris du kit).
 
+## Feuille 1 (Alimentation) : faite le 28/11/2026
+
+Valeurs tirées des datasheets TI (copies locales dans `hw/calc/ti/`, non versionnées) :
+- **entrée** +24V_IN : fusible réarmable 0,75 A (1812), TVS bidirectionnelle SMBJ33CA, diode SS26 anti-inversion, réservoir 100 µF / 50 V ;
+- **U2 LMR36510** 24 V → 5 V, 1 A (SNVSBD7B fig. 8-1, tabl. 8-3) : CIN 2 × 2,2 µF / 100 V + 220 nF, CBOOT 100 nF, CVCC 1 µF, L 22 µH, COUT 2 × 22 µF, RFBT 100 kΩ / RFBB 24,9 kΩ (5,02 V) ;
+- **U3 TPS62A02** 5 V → 3,3 V, 2 A (SLUSEG9E §8.2) : CIN 4,7 µF, L 1 µH (XAL4020), COUT 2 × 22 µF, 100 kΩ / 22,1 kΩ (3,31 V) ; démarre sur PG_5V ;
+- **U4 TPS7A2033** → +3.3VA (1 µF en entrée et en sortie) ;
+- **U5 TPS3808G01** : PWR_FAIL# quand +24V_P < 17,9 V (432 kΩ / 10 kΩ, seuil 0,405 V) ;
+- **ADC** : 24 V / 11, 5 V / 2, 3,3 V / 2, filtrés à 100 nF ; capteur **MCP9700A** sur ADC_TEMP ;
+- **U7 TPS3431** (SNVSB66A) : CWD ouvert, SET1 = 1 → 1,6 s (1,36 s mini), reset de 200 ms ; WDO sur RESET# ; **SET1 piloté par P408** avec rappel vers 0 V : désarmé au démarrage et en débogage ;
+- **mise en route** : 0 Ω entre 5V_U2 et +5V (1206) et entre 3V3_U3 et +3V3 (2512), points de test sur chaque rail.
+
+Corrections faites au passage :
+- firmware : `hal_watchdog_kick()` produit maintenant une impulsion complète sur WDI. Une simple bascule ne donnait qu'un front descendant toutes les 2 s, ce qui aurait déclenché le TPS3431 en boucle ;
+- brochage : P408 = SET1 du TPS3431 (134 broches).
+
+À vérifier : Isat de l'inductance 22 µH (Bourns SRN6045TA-220M, ≥ 1,5 A) ; tenue en tension du réservoir et de la TVS selon la tension maximale du faisceau.
+
+ERC : **0 erreur**.
+
 ## Suite
 
-Feuille 1 (Alimentation : 24 V → 5 V → 3,3 V, +3.3VA, TPS3431), puis 3 (Mémoires) et les suivantes.
+Feuille 3 (Mémoires : SDRAM IS42S16160J, Flash octale MX25LM51245G, FRAM MB85RS2MTA), puis les suivantes.

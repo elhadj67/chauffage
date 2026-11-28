@@ -867,6 +867,8 @@
       <configSetting altId="p003.adc1.an104" configurationId="p003"/>
       <configSetting altId="p204.gpio_mode.gpio_mode_out.low" configurationId="p204.gpio_mode"/>
       <configSetting altId="p204.output.low" configurationId="p204"/>
+      <configSetting altId="p408.gpio_mode.gpio_mode_out.low" configurationId="p408.gpio_mode"/>
+      <configSetting altId="p408.output.low" configurationId="p408"/>
       <configSetting altId="p208.gpio_mode.gpio_mode_out.low" configurationId="p208.gpio_mode"/>
       <configSetting altId="p208.output.low" configurationId="p208"/>
       <configSetting altId="p200.gpio_mode.gpio_mode_in" configurationId="p200.gpio_mode"/>

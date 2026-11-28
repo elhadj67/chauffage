@@ -6,7 +6,7 @@ Projet RASC / e2 studio, FSP 6.6.0. Ce dossier contient :
 - `apply_fsp_settings.py` puis `apply_fsp_settings_2.py` : scripts qui appliquent horloges, SDRAM et pilotes à un `configuration.xml` dont le brochage a déjà été posé par `hw/calc/ra8d1_pincfg_gen.py`.
 
 ## Brochage
-Voir `hw/BROCHAGE_RA8D1.md` : 133 broches, débogage en SWD (P210, P211) avec trace SWO (P209). Validé dans l'interface de RASC.
+Voir `hw/BROCHAGE_RA8D1.md` : 134 broches, débogage en SWD (P210, P211) avec trace SWO (P209). Validé dans l'interface de RASC.
 
 ## Horloges (quartz 20 MHz)
 

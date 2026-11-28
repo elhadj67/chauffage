@@ -8,7 +8,8 @@
 #include "hal_data.h"
 #include "io_hal.h"
 
-#define WDI_PIN BSP_IO_PORT_02_PIN_04
+#define WDI_PIN      BSP_IO_PORT_02_PIN_04   /* TPS3431 WDI  */
+#define WDT_SET1_PIN BSP_IO_PORT_04_PIN_08   /* TPS3431 SET1 : 0 = chien de garde désactivé (rappel 10 k vers 0 V) */
 
 /* Nombre de jours depuis le 1er janvier 2024 (lundi). */
 static uint32_t days_since_2024(const rtc_time_t *t)
@@ -34,10 +35,20 @@ void hal_get_time(ecu_time_t *t)
     t->sec = (uint8_t)now.tm_sec;
 }
 
+/*
+ * Appelée chaque seconde par ecu_step_1s(). Le TPS3431 (CWD non connecté, SET1 = 1)
+ * exige un front DESCENDANT sur WDI avant tWD(min) = 1,36 s (fiche SNVSB66A,
+ * tableau 8-1) : on émet donc une impulsion complète haut puis bas à chaque appel
+ * (largeur mini 50 ns). Une simple bascule ne donnerait qu'un front toutes les 2 s.
+ */
 void hal_watchdog_kick(void)
 {
-    static bsp_io_level_t level = BSP_IO_LEVEL_LOW;
+    /* Le TPS3431 n'est armé qu'au premier rafraîchissement (SET1 = 1) : le démarrage
+     * (SDRAM, écran…) et le débogage à l'arrêt ne le déclenchent pas. Après un reset,
+     * P408 repasse en entrée et le rappel vers 0 V le désarme. */
+    (void)R_IOPORT_PinWrite(&g_ioport_ctrl, WDT_SET1_PIN, BSP_IO_LEVEL_HIGH);
     (void)R_WDT_Refresh(&g_wdt_ctrl);
-    level = (level == BSP_IO_LEVEL_LOW) ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW;
-    (void)R_IOPORT_PinWrite(&g_ioport_ctrl, WDI_PIN, level);   /* TPS3431 */
+    (void)R_IOPORT_PinWrite(&g_ioport_ctrl, WDI_PIN, BSP_IO_LEVEL_HIGH);   /* TPS3431 */
+    R_BSP_SoftwareDelay(1u, BSP_DELAY_UNITS_MICROSECONDS);
+    (void)R_IOPORT_PinWrite(&g_ioport_ctrl, WDI_PIN, BSP_IO_LEVEL_LOW);
 }

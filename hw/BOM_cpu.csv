@@ -12,8 +12,8 @@ D1,D2;TVS RS485;Semtech;SM712;2;0.30;Non;
 U8;Emetteur-recepteur CAN FD 5 Mbit/s;Texas Instruments;TCAN1044AVDR;1;0.80;Non;Bus des modules
 U9;Element securise (identite, certificats);Infineon;OPTIGA Trust M;1;2.50;Oui;Alternative NXP SE050
 U10;Chien de garde externe;Texas Instruments;TPS3431SDRBR;1;0.70;Non;
-U11;Buck 24 V -> 5 V;Texas Instruments;LMR36015;1;1.80;Non;
-U12;Buck 5 V -> 3,3 V;Texas Instruments;TPS62A01;1;0.50;Non;
+U11;Buck 24 V -> 5 V;Texas Instruments;LMR36510ADDAR;1;1.60;Non;
+U12;Buck 5 V -> 3,3 V 2 A;Texas Instruments;TPS62A02DRLR;1;0.60;Non;
 U13;LDO faible bruit 3,3 V analogique;Texas Instruments;TPS7A2033;1;0.40;Non;
 D3;Pont redresseur entree 24 V AC/DC;-;Pont 2 A 100 V CMS;1;0.30;Non;
 D4;TVS entree;Littelfuse;SMBJ33A;1;0.25;Non;

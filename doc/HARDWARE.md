@@ -136,7 +136,7 @@ Le bus accepte jusqu'à 16 modules, soit 128 entrées universelles, 256 entrées
 ### 3.2 Affectation des périphériques du RA8D1
 
 L'affectation est figée et validée dans l'outil de configuration Renesas (RASC, FSP 6.6.0) :
-- brochage complet (133 broches) : `hw/BROCHAGE_RA8D1.md` ;
+- brochage complet (134 broches) : `hw/BROCHAGE_RA8D1.md` ;
 - horloges et pilotes (instances, débits, priorités) : `port/ra8d1/fsp_ra8d1/LISEZ_MOI.md`.
 
 | Périphérique | Usage |
@@ -162,9 +162,11 @@ L'affectation est figée et validée dans l'outil de configuration Renesas (RASC
 | Étage | Composant | Rôle |
 |---|---|---|
 | Entrée | Bornier **24 V AC/DC**, pont redresseur, SMBJ33A, fusible réarmable, filtre de mode commun | Alimentation courante en GTC. Le 230 V reste hors carte, sur une alimentation rail DIN du commerce (ex. Mean Well HDR-30-24) |
-| 24 V → 5 V | Buck TI **LMR36015** (60 V, 1,5 A) | Modules radio, USB |
-| 5 V → 3,3 V | Buck TI **TPS62A01** | Logique et microcontrôleur |
-| 3,3 V analogique | LDO faible bruit TI **TPS7A20** | Références ADC de la carte |
+| 24 V → 5 V | Buck synchrone TI **LMR36510** (65 V, 1 A, HSOIC-8) | 3,3 V, +3.3VA, CAN. Le LMR36015 n'existe qu'en VQFN-HR 2 × 3 mm, sans empreinte KiCad (décision du 28/11/2026) |
+| 5 V → 3,3 V | Buck TI **TPS62A02** (2 A, SOT-563, même brochage que le TPS62A01) | Logique, microcontrôleur, RS-485 isolées : jusqu'à 0,8 A, d'où 2 A au lieu de 1 A |
+| 3,3 V analogique | LDO faible bruit TI **TPS7A2033** | AVCC0 / VREFH du RA8D1, capteur de température |
+| Coupure 24 V | Superviseur TI **TPS3808G01**, seuil 17,9 V | PWR_FAIL# sur IRQ1 : sauvegarde FRAM pendant ~6 ms (réservoir 100 µF) |
+| Mise en route | Résistances de 0 Ω entre chaque régulateur et la carte | Contrôle de chaque rail avant d'alimenter le RA8D1 |
 | Distribution | 24 V vers le bus de rail DIN (fusible réarmable 2 A) | Alimente les modules |
 | Surveillance | Supervision de tension + mesure ADC + interruption de coupure secteur | Permet de sauver en FRAM avant extinction |
 
