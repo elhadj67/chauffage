@@ -31,3 +31,6 @@ hw/calc/ti/
 hw/calc/datasheets/
 hw/kicad/**/*.net
 hw/kicad/**/*.xml
+hw/kicad/**/*.dsn
+hw/kicad/**/*.ses
+hw/kicad/**/drc.rpt

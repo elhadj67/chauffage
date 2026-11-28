@@ -159,6 +159,24 @@ Générée par `cpu/sheet_conn.py` :
 
 Corrections faites pendant la saisie (firmware, FSP, brochage) : P200 en entrée seule, WDI du TPS3431 en impulsion et SET1 piloté (P408), LED d'état (P404), MLI du rétroéclairage à 500 Hz, adresse MDIO 1, reset du PHY relâché au démarrage.
 
+## Circuit imprimé de la carte CPU : premier jet du 28/11/2026
+
+Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Tools/kicad/bin/python.exe gen_pcb_cpu.py`) après l'export de la netlist (`kicad-cli sch export netlist --format kicadxml -o ecu_cpu.xml ecu_cpu.kicad_sch`) :
+- contour de 200 × 140 mm, 4 trous M3 à la masse, **6 couches** : F.Cu signaux, In1 plan de masse, In2 et In3 signaux, In4 plan +3V3, B.Cu masse et signaux ;
+- **règles** (`ecu_cpu.kicad_pro`) : piste et isolement de 0,1 mm, via de 0,4 mm percée à 0,2 mm, garde trou 0,15 mm. Classe Power : piste 0,4 mm, isolement 0,15 mm (imposé par l'éclatement du BGA) ;
+- 285 empreintes et 329 nets repris de la netlist, **liés au schéma** (identifiants de feuille et de symbole) : « Mettre à jour le PCB depuis le schéma » fonctionne ;
+- **placement par zones** : RA8D1 au centre, SDRAM à droite, Flash et FRAM dessous, Ethernet et RJ45 en haut à droite, USB-C à droite, RS-485, CAN et faisceau en bas à droite, alimentation en bas à gauche, écran en haut, façade à gauche. Chaque composant passif est rapproché du circuit auquel il est le plus lié ;
+- **éclatement du BGA** : 180 « dog-bones » (piste de 0,12 mm vers une via décalée de 0,4 × 0,4 mm vers l'extérieur) pour toutes les billes connectées.
+
+DRC (`kicad-cli pcb drc`) : **aucune erreur de règle** ; il reste les 499 liaisons à router et 4 remarques sur des liaisons thermiques.
+
+**Routage : non fait.** KiCad n'a pas de routeur automatique, et l'exécution de Java et de Freerouting a été refusée dans cette session. Pour un premier routage automatique, à reprendre ensuite :
+1. installer Java 21 et Freerouting (https://github.com/freerouting/freerouting/releases) ;
+2. exporter le fichier d'échange : dans KiCad, « Fichier > Exporter > Specctra DSN », ou relancer l'export (`ecu_cpu.dsn`, non versionné) ;
+3. `java -jar freerouting-2.6.0.jar -de ecu_cpu.dsn -do ecu_cpu.ses`, puis dans KiCad « Fichier > Importer > Session Specctra » (`ecu_cpu.ses`).
+
+À reprendre à la main dans tous les cas : bus SDRAM à 120 MHz (longueurs appariées sur DQ, adresses et horloge), OSPI à 100 MHz DTR, paires RMII, paires différentielles Ethernet (100 Ω) et USB (90 Ω), condensateurs de découplage du RA8D1 sous le BGA, côté B. La prise RJ45 et le faisceau J9 débordent du bord : position à figer avec la mécanique du coffret V7.
+
 ## Suite
 
 1. Relecture du schéma (revue de conception) : points « à vérifier » de chaque feuille ci-dessus ;
