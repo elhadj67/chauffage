@@ -41,7 +41,8 @@ SHEETS = [("Alimentation", "alim.kicad_sch", str(uuid.uuid5(NS, "sheet-alim")), 
           ("Mémoires", "memoires.kicad_sch", str(uuid.uuid5(NS, "sheet-mem")), str(uuid.uuid5(NS, "file-mem")), "mem:", "A2"),
           ("Écran", "ecran.kicad_sch", str(uuid.uuid5(NS, "sheet-lcd")), str(uuid.uuid5(NS, "file-lcd")), "lcd:", "A2"),
           ("Communications", "communications.kicad_sch", str(uuid.uuid5(NS, "sheet-com")), str(uuid.uuid5(NS, "file-com")), "com:", "A1"),
-          ("Façade et service", "facade_service.kicad_sch", str(uuid.uuid5(NS, "sheet-svc")), str(uuid.uuid5(NS, "file-svc")), "svc:", "A3")]
+          ("Façade et service", "facade_service.kicad_sch", str(uuid.uuid5(NS, "sheet-svc")), str(uuid.uuid5(NS, "file-svc")), "svc:", "A3"),
+          ("Connecteurs", "connecteurs.kicad_sch", str(uuid.uuid5(NS, "sheet-conn")), str(uuid.uuid5(NS, "file-conn")), "conn:", "A3")]
 PATH = ""
 
 # ---------------------------------------------------------------- lecture des bibliothèques
@@ -171,9 +172,17 @@ def snap(v):
     return round(v / 1.27) * 1.27
 
 
+USED_REFS = set()
+
+
 def next_ref(prefix):
-    REFS[prefix] = REFS.get(prefix, 0) + 1
-    return "%s%d" % (prefix, REFS[prefix])
+    """Prochain repère libre (les repères donnés explicitement sont réservés au fil des feuilles)."""
+    while True:
+        REFS[prefix] = REFS.get(prefix, 0) + 1
+        ref = "%s%d" % (prefix, REFS[prefix])
+        if ref not in USED_REFS:
+            USED_REFS.add(ref)
+            return ref
 
 
 def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, dnp=False, rot=0):
@@ -188,6 +197,8 @@ def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, d
         if power and "PWR_FLAG" in lib_id:
             prefix = "#FLG"
         ref = next_ref(prefix)
+    elif not lib_id.startswith("power:"):
+        USED_REFS.add(ref)
     x, y = snap(x), snap(y)
     k = key or "%s-%s-%d" % (ref, lib_id, unit)
     def _rot(px, py):                       # rotation trigonométrique (repère symbole, y vers le haut)
@@ -270,9 +281,10 @@ def rail(pt, net):
     elif net in ("+3V3", "+3.3VA", "+5V"):
         place("power:" + net, pt[0], pt[1], net)
     else:
-        label(net, pt[0], pt[1], "up")
+        label(net, pt[0], pt[1], "up", glob=net in GLOBAL_RAILS)
 
 
+GLOBAL_RAILS = {"VBATT"}       # rails non « power » partagés entre feuilles
 FP_C0402 = "Capacitor_SMD:C_0402_1005Metric"
 FP_R0402 = "Resistor_SMD:R_0402_1005Metric"
 
@@ -370,7 +382,7 @@ def build():
             wire(x, y, x - 5.08, y)
             place("power:" + PWR[nm], x - 5.08, y, PWR[nm], rot=90)
         else:
-            label(PWR[nm], x, y, "left", glob=(PWR[nm] == "RESET#"))
+            label(PWR[nm], x, y, "left", glob=PWR[nm] in ("RESET#", "VBATT"))
     # drapeaux d'alimentation : les régulateurs sont sur la feuille Alimentation (à venir)
     for i, net in enumerate(("+3V3", "GND")):        # +3.3VA : piloté par le TPS7A20 (feuille Alimentation)
         fx, fy = 20 + 25 * i, 50
@@ -442,14 +454,14 @@ def build():
     text("Sauvegarde RTC : pile CR2032 par diode Schottky à faible seuil (R01UH0995 §11.1.3).", 20, y4 - 12, 1.5)
     cap(20, y4, "100n", "VBATT", near="VBATT K14")
     d = place("Device:D_Schottky", 40, y4 - 5, "BAT54WS", fp="Diode_SMD:D_SOD-323", fields={"MPN": "BAT54WS"})
-    label("VBATT", d["1"][0], d["1"][1], "left")      # cathode
+    label("VBATT", d["1"][0], d["1"][1], "left", glob=True)      # cathode
     label("VBAT_CELL", d["2"][0], d["2"][1], "right")
     bt = place("Device:Battery_Cell", 60, y4, "CR2032", ref="BT1", fp="Battery:BatteryHolder_Keystone_3034_1x20mm",
                fields={"MPN": "Keystone 3034 + CR2032"})
     label("VBAT_CELL", bt["1"][0], bt["1"][1], "up")
     gnd(bt["2"])
     place("power:PWR_FLAG", 80, y4 + 2, "PWR_FLAG")
-    label("VBATT", 80, y4 + 2, "right")
+    label("VBATT", 80, y4 + 2, "right", glob=True)
 
     # quartz
     y5 = y4 + 30
@@ -521,7 +533,7 @@ def build():
         if net in ("GND", "+3V3", "+3.3VA"):
             rail(pt, net)
         else:
-            label(net, pt[0], pt[1], "down", glob=net in ("RESET#", "SWO"))
+            label(net, pt[0], pt[1], "down", glob=net in ("RESET#", "SWO", "VBATT"))
     return len(free)
 
 
@@ -544,16 +556,17 @@ def write_root():
          '  (title_block (title "Carte CPU RA8D1") (company "ECU Chaufferie") (rev "A"))\n',
          '  (lib_symbols)\n']
     for k, (name, fname, suid, fuid, salt, paper) in enumerate(SHEETS):
-        x = 30.48 + 63.5 * k
-        s += ['  (sheet (at %s 30.48) (size 50.8 25.4) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)\n' % g(x),
+        x = 30.48 + 63.5 * (k % 4)                       # 4 cadres par rangée (A4)
+        y = 30.48 + 45.72 * (k // 4)
+        s += ['  (sheet (at %s %s) (size 50.8 25.4) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)\n' % (g(x), g(y)),
               '    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "%s")\n' % suid,
-              '    (property "Sheetname" "%s" (at %s 29.77 0) (effects (font (size 1.27 1.27)) (justify left bottom)))\n'
-              % (name, g(x)),
-              '    (property "Sheetfile" "%s" (at %s 56.47 0) (effects (font (size 1.27 1.27)) (justify left top)))\n'
-              % (fname, g(x)),
+              '    (property "Sheetname" "%s" (at %s %s 0) (effects (font (size 1.27 1.27)) (justify left bottom)))\n'
+              % (name, g(x), g(y - 0.71)),
+              '    (property "Sheetfile" "%s" (at %s %s 0) (effects (font (size 1.27 1.27)) (justify left top)))\n'
+              % (fname, g(x), g(y + 25.99)),
               '    (instances (project "%s" (path "/%s" (page "%d"))))\n  )\n' % (PROJECT, ROOT_UUID, k + 2)]
-    s += ['  (text "Feuille a venir : Connecteurs '
-          '(voir hw/kicad/README.md)" (exclude_from_sim no) (at 30.48 76.2 0) (effects (font (size 1.27 1.27)) '
+    s += ['  (text "Schema de la carte CPU en 7 feuilles '
+          '(voir hw/kicad/README.md)" (exclude_from_sim no) (at 30.48 132 0) (effects (font (size 1.27 1.27)) '
           '(justify left bottom)) (uuid "%s"))\n' % str(uuid.uuid5(NS, "root-txt")),
           '  (sheet_instances (path "/" (page "1")))\n)\n']
     open(os.path.join(HERE, "ecu_cpu.kicad_sch"), "w", encoding="utf-8", newline="\n").write("".join(s))
@@ -565,8 +578,9 @@ if __name__ == "__main__":
     exec(open(os.path.join(HERE, "sheet_lcd.py"), encoding="utf-8").read())    # feuille 4
     exec(open(os.path.join(HERE, "sheet_com.py"), encoding="utf-8").read())    # feuille 5
     exec(open(os.path.join(HERE, "sheet_svc.py"), encoding="utf-8").read())    # feuille 6
+    exec(open(os.path.join(HERE, "sheet_conn.py"), encoding="utf-8").read())   # feuille 7
     builders = {"Alimentation": build_power, "MCU": build, "Mémoires": build_mem, "Écran": build_lcd,
-                "Communications": build_com, "Façade et service": build_svc}
+                "Communications": build_com, "Façade et service": build_svc, "Connecteurs": build_conn}
     for name, fname, suid, fuid, salt, paper in SHEETS:
         SALT, PATH = salt, "/%s/%s" % (ROOT_UUID, suid)
         ITEMS.clear()

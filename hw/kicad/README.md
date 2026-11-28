@@ -135,6 +135,32 @@ Modification de la feuille 5 : **STB du TCAN1044AV relié à HEARTBEAT_CUT (P208
 
 ERC : **0 erreur** ; il ne reste que +24V_IN et TAMPER, qui arrivent par le faisceau (feuille 7).
 
+## Feuille 7 (Connecteurs) : faite le 28/11/2026
+
+Générée par `cpu/sheet_conn.py` :
+- **J9 faisceau de charnière**, Molex Micro-Fit 3.0 2 × 8 (43045-1612, 5 A par contact, verrouillage ; numérotation 1-8 / 9-16) :
+
+  | Broche | Signal | Broche | Signal |
+  |---|---|---|---|
+  | 1, 2 | +24V_IN | 9 | 0 V (retour du contact d'ouverture) |
+  | 3, 4 | 0 V | 10, 11, 12 | RS-485 n°1 : A, B, masse isolée 1 |
+  | 5, 6 | CAN_H, CAN_L | 13 | libre (écart entre les deux domaines isolés) |
+  | 7 | RESET_EXT# (sortie, 1 kΩ série) | 14, 15, 16 | RS-485 n°2 : A, B, masse isolée 2 |
+  | 8 | contact d'ouverture du capot | | |
+
+- **TAMPER** (P403 = RTCIC1, détection d'intrusion du RTC) : rappel de 1 MΩ vers **VBATT** (étiquette rendue globale) pour détecter une ouverture même sur pile, 10 kΩ série, 100 nF et TVS ;
+- le bornier d'extension CAN FD est sur les cartes du fond (COFFRET_SPEC §6) ; Ethernet passe par un câble séparé (J5).
+
+## Bilan du schéma de la carte CPU
+
+- 7 feuilles, **285 composants (tous avec une empreinte), 329 nets** ;
+- **ERC KiCad 10 : 0 erreur, 0 avertissement**, aucune étiquette isolée ;
+- nomenclature exportée par KiCad : `cpu/ecu_cpu_bom.csv` (regroupée par valeur et empreinte, avec MPN et composants non montés) ; PDF : `cpu/ecu_cpu_schema.pdf`.
+
+Corrections faites pendant la saisie (firmware, FSP, brochage) : P200 en entrée seule, WDI du TPS3431 en impulsion et SET1 piloté (P408), LED d'état (P404), MLI du rétroéclairage à 500 Hz, adresse MDIO 1, reset du PHY relâché au démarrage.
+
 ## Suite
 
-Feuille 7 (Connecteurs) : faisceau de charnière 16 points (24 V, CAN FD, 2 × RS-485 isolées, contact d'ouverture TAMPER) et extension CAN FD 4 points. L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.
+1. Relecture du schéma (revue de conception) : points « à vérifier » de chaque feuille ci-dessus ;
+2. Placement et routage sous KiCad (carte 6 couches 200 × 140 mm) : BGA d'abord, puis SDRAM, OSPI, RMII ;
+3. Schémas des cartes TBTS, puissance et façade. L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.
