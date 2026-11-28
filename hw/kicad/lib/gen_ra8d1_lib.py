@@ -155,6 +155,7 @@ def write_symbol(balls, path):
         out.append(unit_block(sym, i, l, r))
     out.append("  )\n")
     out.append(tps3431())
+    out.append(mx25lm())
     out.append(")\n")
     open(path, "w", encoding="utf-8", newline="\n").write("".join(out))
     return len(units), sum(len(l) + len(r) for l, r in units)
@@ -175,6 +176,25 @@ def tps3431():
     s += prop("Description", "Chien de garde programmable TI, 1,8 a 6,5 V, WDO a drain ouvert", -15.24, True)
     s += prop("MPN", "TPS3431SDRBR", -17.78, True)
     s += unit_block(name, 1, left, right, width=15.24)
+    return s + "  )\n"
+
+
+def mx25lm():
+    """MX25LM51245G (Macronix PM2357 rév. 1.1, §3 : 16-PIN SOP 300 mil). Pas de broche ECS# en SOP."""
+    name = "MX25LM51245GMI"
+    left = [("VCC", "2", "power_in"), ("VCC", "11", "power_in"), ("~{CS}", "7", "input"), ("SCLK", "16", "input"),
+            ("~{RESET}", "3", "input"), ("DQS", "13", "output"), ("GND", "6", "power_in"), ("GND", "10", "power_in")]
+    right = [("SI/SIO0", "15", "bidirectional"), ("SO/SIO1", "8", "bidirectional"), ("SIO2", "9", "bidirectional"),
+             ("SIO3", "1", "bidirectional"), ("SIO4", "14", "bidirectional"), ("SIO5", "5", "bidirectional"),
+             ("SIO6", "12", "bidirectional"), ("SIO7", "4", "bidirectional")]
+    s = '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % name
+    s += prop("Reference", "U", 15.24)
+    s += prop("Value", "MX25LM51245GMI00", 12.7)
+    s += prop("Footprint", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm", -15.24, True)
+    s += prop("Datasheet", "https://www.macronix.com/Lists/Datasheet/Attachments/8729/MX25LM51245G,%203V,%20512Mb,%20v1.1.pdf", -17.78, True)
+    s += prop("Description", "Flash NOR octale 512 Mbit 3 V, OPI DTR 200 MHz, SOP-16 300 mil", -20.32, True)
+    s += prop("MPN", "MX25LM51245GMI00", -22.86, True)
+    s += unit_block(name, 1, left, right, width=17.78)
     return s + "  )\n"
 
 # ---------------------------------------------------------------- empreinte

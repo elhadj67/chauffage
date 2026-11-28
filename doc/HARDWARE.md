@@ -118,7 +118,7 @@ Le bus accepte jusqu'à 16 modules, soit 128 entrées universelles, 256 entrées
 | Microcontrôleur | **R7FA8D1AHECBD** (RA8D1, BGA-224, 13 × 13 mm, pas de 0,8 mm) | Quartz principal 20 MHz (PLL1 → 480 MHz), quartz RTC 32,768 kHz. Radiographie des soudures chez l'assembleur |
 | Mémoire vive externe | ISSI **IS42S16160J** (SDRAM 32 Mo, 16 bits) | Tampons d'image de l'écran, à 120 MHz |
 | Écran | Newhaven **NHD-7.0-800480AF-ASXP-CTP** (7", 800 × 480, tactile capacitif FT5426) | GLCDC RGB565 + accélérateur D/AVE 2D, IHM LVGL |
-| Flash externe | Macronix **MX25LM51245G** (512 Mbit, octal) | Images A/B chiffrées (DOTF : déchiffrement à la volée en exécution sur place), journaux |
+| Flash externe | Macronix **MX25LM51245GMI00** (512 Mbit, octal, SOP-16 300 mil : soudures contrôlables à l'œil, décision du 28/11/2026) | Images A/B chiffrées (DOTF : déchiffrement à la volée en exécution sur place), journaux |
 | Mémoire non volatile | Fujitsu **MB85RS2MTA** (FRAM 2 Mbit, SPI) | Configuration `g_inst`/`g_par`, modèles identifiés, compteurs, journal d'alarmes. Pas d'usure, écriture immédiate en cas de coupure |
 | Ethernet | Microchip **KSZ8091RNBIA** (RMII, pilote natif du FSP, −40 à +85 °C) + RJ45 à magnétiques intégrés | Diodes ESD TPD4E05U06 ; 2 LED |
 | RS485 ×2 | ADI **ADM2587E** (isolé, alimentation isolée intégrée) | Terminaison 120 Ω et polarisation par cavaliers ; TVS SM712 côté bus ; bornier à vis débrochable |

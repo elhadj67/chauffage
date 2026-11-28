@@ -80,6 +80,17 @@ Corrections faites au passage :
 
 ERC : **0 erreur**.
 
+## Feuille 3 (Mémoires) : faite le 28/11/2026
+
+Générée par `cpu/sheet_mem.py`. Brochages vérifiés sur les datasheets (copies locales dans `hw/calc/datasheets/`, non versionnées) :
+- **U8 SDRAM IS42S16160J-7TLI** (TSOP-II 54) : symbole KiCad `MT48LC16M16A2TG` recoupé broche par broche (54/54) avec le tableau ISSI. Bus dédié, sans les commutateurs 74CBTLV3245 du kit. 33 Ω en série sur A0-A12 et BA0-BA1 (4 réseaux 4 × 0402), au plus près du RA8D1 ; découplage 7 × 100 nF + 10 µF. Ports identiques à ceux du kit EK-RA8D1 (page 16) ;
+- **U9 Flash MX25LM51245GMI00** en **SOP-16 300 mil** au lieu du BGA-24 (soudures visibles, pas de radiographie) ; symbole d'après Macronix PM2357 §3. 33 Ω en série sur SCLK et SIO0-7, rappels de 10 kΩ sur CS#, RESET# et DQS (comme le kit, page 14) ; 2 × 100 nF + 1 µF ;
+- **U10 FRAM MB85RS2MTA** (SOIC-8) : CS#, WP# et HOLD# rappelés à +3V3, 100 nF.
+
+Tous les signaux mémoire du RA8D1 sont reliés. ERC : **0 erreur** ; il reste 66 étiquettes isolées, qui appartiennent aux feuilles à venir.
+
+À vérifier au routage : longueurs appariées sur le bus SDRAM (horloge 120 MHz) et sur l'OSPI (100 MHz DTR), à simuler si possible.
+
 ## Suite
 
-Feuille 3 (Mémoires : SDRAM IS42S16160J, Flash octale MX25LM51245G, FRAM MB85RS2MTA), puis les suivantes.
+Feuille 4 (Écran Newhaven 7" : connecteur RGB, rétroéclairage, tactile FT5426), puis Communications, Façade et service, Connecteurs. L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.

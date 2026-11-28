@@ -2,7 +2,7 @@ Repere;Fonction;Fabricant;Reference;Qte;Prix_unitaire_estime_EUR;Option;Remarque
 U1;Microcontroleur Cortex-M85 480 MHz, 2 Mo Flash, 1 Mo RAM, TrustZone, PSA L3;Renesas;R7FA8M1AHECFC;1;12.00;Non;LQFP176, prix a confirmer par devis
 Y1;Quartz principal;-;24 MHz CMS 3225;1;0.40;Non;Frequence a confirmer selon la PLL
 Y2;Quartz RTC;-;32.768 kHz CMS;1;0.30;Non;
-U2;Flash octale 512 Mbit (images A/B chiffrees, journaux);Macronix;MX25LM51245GXDI00;1;5.50;Non;
+U2;Flash octale 512 Mbit (images A/B chiffrees, journaux);Macronix;MX25LM51245GMI00;1;5.50;Non;
 U3;FRAM 2 Mbit SPI (configuration, compteurs, journal);Fujitsu;MB85RS2MTAPNF;1;6.00;Non;
 U4;PHY Ethernet 10/100 RMII (pilote natif FSP, -40..+85 C);Microchip;KSZ8091RNBIA;1;1.60;Non;
 J1;RJ45 a magnetiques integres;-;RJ45 MagJack 10/100;1;2.00;Non;

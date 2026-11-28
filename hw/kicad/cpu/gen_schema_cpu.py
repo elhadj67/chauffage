@@ -37,7 +37,8 @@ def uid(key):
 ROOT_UUID = str(uuid.uuid5(NS, "root"))
 # feuilles : (nom, fichier, uuid du symbole de feuille, uuid du fichier, préfixe, format)
 SHEETS = [("Alimentation", "alim.kicad_sch", str(uuid.uuid5(NS, "sheet-alim")), str(uuid.uuid5(NS, "file-alim")), "alim:", "A2"),
-          ("MCU", "mcu.kicad_sch", str(uuid.uuid5(NS, "sheet-mcu")), str(uuid.uuid5(NS, "file-mcu")), "", "A1")]
+          ("MCU", "mcu.kicad_sch", str(uuid.uuid5(NS, "sheet-mcu")), str(uuid.uuid5(NS, "file-mcu")), "", "A1"),
+          ("Mémoires", "memoires.kicad_sch", str(uuid.uuid5(NS, "sheet-mem")), str(uuid.uuid5(NS, "file-mem")), "mem:", "A2")]
 PATH = ""
 
 # ---------------------------------------------------------------- lecture des bibliothèques
@@ -548,7 +549,7 @@ def write_root():
               '    (property "Sheetfile" "%s" (at %s 56.47 0) (effects (font (size 1.27 1.27)) (justify left top)))\n'
               % (fname, g(x)),
               '    (instances (project "%s" (path "/%s" (page "%d"))))\n  )\n' % (PROJECT, ROOT_UUID, k + 2)]
-    s += ['  (text "Feuilles a venir : Memoires, Ecran, Communications, Facade et service, Connecteurs '
+    s += ['  (text "Feuilles a venir : Ecran, Communications, Facade et service, Connecteurs '
           '(voir hw/kicad/README.md)" (exclude_from_sim no) (at 30.48 76.2 0) (effects (font (size 1.27 1.27)) '
           '(justify left bottom)) (uuid "%s"))\n' % str(uuid.uuid5(NS, "root-txt")),
           '  (sheet_instances (path "/" (page "1")))\n)\n']
@@ -557,7 +558,8 @@ def write_root():
 
 if __name__ == "__main__":
     exec(open(os.path.join(HERE, "sheet_alim.py"), encoding="utf-8").read())   # feuille 1
-    builders = {"Alimentation": build_power, "MCU": build}
+    exec(open(os.path.join(HERE, "sheet_mem.py"), encoding="utf-8").read())    # feuille 3
+    builders = {"Alimentation": build_power, "MCU": build, "Mémoires": build_mem}
     for name, fname, suid, fuid, salt, paper in SHEETS:
         SALT, PATH = salt, "/%s/%s" % (ROOT_UUID, suid)
         ITEMS.clear()
