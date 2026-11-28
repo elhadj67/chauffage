@@ -559,13 +559,13 @@
     <module id="module.driver.ether_phy_on_ether_phy.0">
       <property id="module.driver.ether_phy.name" value="g_ether_phy0"/>
       <property id="module.driver.ether_phy.channel" value="0"/>
-      <property id="module.driver.ether_phy.phy_lsi_address" value="0"/>
+      <property id="module.driver.ether_phy.phy_lsi_address" value="1"/>
       <property id="module.driver.ether_phy.phy_lsi_type" value="module.driver.ether_phy.phy_lsi_type.ksz8091rnb"/>
       <property id="module.driver.ether_phy.mii_type" value="module.driver.ether_phy.mii_type.rmii"/>
     </module>
     <module id="module.driver.ether_phy_lsi_on_ether_phy.0">
       <property id="module.driver.ether_phy_lsi.name" value="g_ether_phy_lsi0"/>
-      <property id="module.driver.ether_phy_lsi.phy_lsi_address" value="0"/>
+      <property id="module.driver.ether_phy_lsi.phy_lsi_address" value="1"/>
       <property id="module.driver.ether_phy_lsi.phy_lsi_type" value="module.driver.ether_phy_lsi.phy_lsi_type.ksz8091rnb"/>
     </module>
     <module id="module.driver.pcdc_on_usb.0">

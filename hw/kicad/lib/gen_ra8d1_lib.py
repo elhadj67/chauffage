@@ -156,6 +156,8 @@ def write_symbol(balls, path):
     out.append("  )\n")
     out.append(tps3431())
     out.append(mx25lm())
+    out.append(ksz8091rnb())
+    out.append(we_rj45())
     out.append(")\n")
     open(path, "w", encoding="utf-8", newline="\n").write("".join(out))
     return len(units), sum(len(l) + len(r) for l, r in units)
@@ -176,6 +178,51 @@ def tps3431():
     s += prop("Description", "Chien de garde programmable TI, 1,8 a 6,5 V, WDO a drain ouvert", -15.24, True)
     s += prop("MPN", "TPS3431SDRBR", -17.78, True)
     s += unit_block(name, 1, left, right, width=15.24)
+    return s + "  )\n"
+
+
+def ksz8091rnb():
+    """KSZ8091RNB (Microchip DS00002275C, tableau 2-3), VQFN-32 5 x 5 mm, pastille thermique 3,1 x 3,1 mm."""
+    name = "KSZ8091RNB"
+    left = [("VDDA_3.3", "3", "power_in"), ("VDDIO", "17", "power_in"), ("VDD_1.2", "2", "power_out"),
+            ("XI", "9", "input"), ("XO", "8", "output"), ("REXT", "10", "passive"), ("~{RST}", "32", "input"),
+            ("MDC", "12", "input"), ("MDIO", "11", "bidirectional"), ("TXEN", "23", "input"), ("TXD0", "24", "input"),
+            ("TXD1", "25", "input"), ("RXD0/DUPLEX", "16", "bidirectional"), ("RXD1/PHYAD2", "15", "bidirectional"),
+            ("CRS_DV/CONFIG2", "18", "bidirectional"), ("RXER/ISO", "20", "bidirectional"),
+            ("REF_CLK/B-CAST_OFF", "19", "bidirectional")]
+    right = [("TXP", "7", "bidirectional"), ("TXM", "6", "bidirectional"), ("RXP", "5", "bidirectional"),
+             ("RXM", "4", "bidirectional"), ("LED0/NWAYEN", "30", "bidirectional"), ("LED1/SPEED", "31", "bidirectional"),
+             ("~{INTRP}/NAND_TREE", "21", "bidirectional"), ("PHYAD0", "13", "bidirectional"),
+             ("PHYAD1", "14", "bidirectional"), ("PME_EN", "22", "bidirectional"), ("CONFIG0", "28", "bidirectional"),
+             ("CONFIG1", "29", "bidirectional"), ("NC", "26", "no_connect"), ("NC", "27", "no_connect"),
+             ("GND", "1", "power_in"), ("PAD", "33", "power_in")]
+    s = '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % name
+    s += prop("Reference", "U", 27.94)
+    s += prop("Value", "KSZ8091RNB", 25.4)
+    s += prop("Footprint", "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm", -27.94, True)
+    s += prop("Datasheet", "https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/KSZ8091MNX-RNB-Data-Sheet-DS00002275.pdf", -30.48, True)
+    s += prop("Description", "PHY Ethernet 10/100 RMII, Microchip, VQFN-32 5x5", -33.02, True)
+    s += prop("MPN", "KSZ8091RNBIA-TR", -35.56, True)
+    s += unit_block(name, 1, left, right, width=30.48)
+    return s + "  )\n"
+
+
+def we_rj45():
+    """Würth WE-RJ45LAN 7499010211A (fiche rév. 003.000, « Schematic ») : transformateurs 1:1, points milieux
+    CTD (4) et CRD (5) séparés, terminaison Bob Smith interne sur la broche 8, LED verte 9(+)/10, jaune 12(+)/11."""
+    name = "WE_7499010211A"
+    left = [("TD+", "1", "passive"), ("TD-", "2", "passive"), ("CTD", "4", "passive"), ("RD+", "3", "passive"),
+            ("RD-", "6", "passive"), ("CRD", "5", "passive"), ("NC", "7", "no_connect")]
+    right = [("LED_G+", "9", "passive"), ("LED_G-", "10", "passive"), ("LED_Y+", "12", "passive"),
+             ("LED_Y-", "11", "passive"), ("GND_CH", "8", "passive"), ("SHIELD", "SH", "passive")]
+    s = '  (symbol "%s" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n' % name
+    s += prop("Reference", "J", 12.7)
+    s += prop("Value", "7499010211A", 10.16)
+    s += prop("Footprint", "Connector_RJ:RJ45_Wuerth_7499010211A_Horizontal", -12.7, True)
+    s += prop("Datasheet", "https://www.we-online.com/catalog/datasheet/7499010211A.pdf", -15.24, True)
+    s += prop("Description", "RJ45 10/100Base-TX avec transformateurs et LED, Wurth WE-RJ45LAN", -17.78, True)
+    s += prop("MPN", "7499010211A", -20.32, True)
+    s += unit_block(name, 1, left, right, width=17.78)
     return s + "  )\n"
 
 

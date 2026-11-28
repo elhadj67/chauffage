@@ -5,11 +5,11 @@ Y2;Quartz RTC;-;32.768 kHz CMS;1;0.30;Non;
 U2;Flash octale 512 Mbit (images A/B chiffrees, journaux);Macronix;MX25LM51245GMI00;1;5.50;Non;
 U3;FRAM 2 Mbit SPI (configuration, compteurs, journal);Fujitsu;MB85RS2MTAPNF;1;6.00;Non;
 U4;PHY Ethernet 10/100 RMII (pilote natif FSP, -40..+85 C);Microchip;KSZ8091RNBIA;1;1.60;Non;
-J1;RJ45 a magnetiques integres;-;RJ45 MagJack 10/100;1;2.00;Non;
+J1;RJ45 a magnetiques integres, points milieux separes;Wurth Elektronik;7499010211A;1;3.00;Non;Cristal 25 MHz CL 16 pF pour le PHY
 U5;Protection ESD Ethernet;Texas Instruments;TPD4E05U06;2;0.30;Non;
 U6,U7;Emetteur-recepteur RS485 isole avec alimentation isolee;Analog Devices;ADM2587EBRWZ;2;7.50;Non;GTB + terrain
-D1,D2;TVS RS485;Semtech;SM712;2;0.30;Non;
-U8;Emetteur-recepteur CAN FD 5 Mbit/s;Texas Instruments;TCAN1044AVDR;1;0.80;Non;Bus des modules
+D1,D2;TVS RS485 (2 par port);Littelfuse;SMAJ12CA;4;0.20;Non;
+U8;Emetteur-recepteur CAN FD 5 Mbit/s;Texas Instruments;TCAN1044AVDRQ1;1;0.80;Non;Bus des modules ; protection NUP2105L
 U9;Element securise (identite, certificats);Infineon;OPTIGA Trust M;1;2.50;Oui;Alternative NXP SE050
 U10;Chien de garde externe;Texas Instruments;TPS3431SDRBR;1;0.70;Non;
 U11;Buck 24 V -> 5 V;Texas Instruments;LMR36510ADDAR;1;1.60;Non;
@@ -20,7 +20,7 @@ D4;TVS entree;Littelfuse;SMBJ33A;1;0.25;Non;
 F1,F2;Fusibles rearmables entree / bus 24 V;-;PTC 2 A;2;0.30;Non;
 L1;Filtre de mode commun entree;-;Self de mode commun;1;0.80;Non;
 BT1;Pile RTC + porte-pile;-;CR2032;1;0.80;Non;Ou supercondensateur 0,47 F
-J2;USB-C maintenance + protection;-;USB-C 16 broches + TPD2E2U06;1;1.20;Non;
+J2;USB-C maintenance + protection;GCT / ST;USB4105-GF-A + USBLC6-2SC6;1;1.20;Non;
 J3;Connecteur de debogage SWD 10 broches;-;2x5 1,27 mm;1;0.60;Non;Non monte en serie
 SW1;Contact d'ouverture du capot;-;Microrupteur;1;0.50;Non;Detection d'intrusion
 -;LED + bouton de service + borniers debrochables;-;Divers;1;6.00;Non;

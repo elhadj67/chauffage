@@ -93,7 +93,7 @@ const usb_instance_t g_basic0 =
 
 const ether_phy_lsi_cfg_t g_ether_phy_lsi0 =
 {
-    .address           = 0,
+    .address           = 1,
     .type              = ETHER_PHY_LSI_TYPE_KSZ8091RNB,
 };
 ether_phy_instance_ctrl_t g_ether_phy0_ctrl;
@@ -115,7 +115,7 @@ const ether_phy_cfg_t g_ether_phy0_cfg =
 {
 
     .channel                   = 0,
-    .phy_lsi_address           = 0,
+    .phy_lsi_address           = 1,
     .phy_reset_wait_time       = 0x00020000,
     .mii_bit_access_wait_time  = 8,
     .phy_lsi_type              = ETHER_PHY_LSI_TYPE_KSZ8091RNB,

@@ -47,6 +47,12 @@ void ecu_main_thread(void *arg)
     (void)R_RTC_Open(&g_rtc_ctrl, &g_rtc_cfg);
     (void)R_WDT_Open(&g_wdt_ctrl, &g_wdt_cfg);
 
+    /* PHY Ethernet KSZ8091RNB : RST# (P313, sortie basse à la mise sous tension, rappel 10k vers 0 V)
+     * relâché au moins 10 ms après la stabilisation de VDDIO / VDDA_3.3 (tSR, DS00002275C tableau 7-10).
+     * Les broches de configuration (CONFIG0 = 1 : RMII, PHYAD = 1) sont lues à ce front montant. */
+    vTaskDelay(pdMS_TO_TICKS(20));
+    (void)R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_03_PIN_13, BSP_IO_LEVEL_HIGH);
+
     /* Configuration de l'installation, avant le démarrage du bus */
     hal_init();
     {

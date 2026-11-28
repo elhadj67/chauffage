@@ -47,7 +47,7 @@ PLL2 = 20 MHz ÷ 2 × 80 = 800 MHz.
 | `g_display` | r_glcdc | 800 × 480 RGB565, 2 tampons d'image en `.sdram_noinit`, sortie RGB565 16 bits, diviseur 3 |
 | `d2_handle0` | r_drw + TES D/AVE 2D | Accélérateur 2D pour LVGL |
 | `g_ospi_flash` | r_ospi_b, CS0 (P107) | MX25LM51245G : mode initial SPI 1S-1S-1S, puis OPI DTR 8D-8D-8D ; commandes Macronix 0xEE11 (lecture, 20 cycles d'attente), 0x12ED, 0x06F9, 0x05FA, 0x21DE, 0xDC23, 0x609F, à vérifier sur la fiche |
-| `g_ether0` / `g_ether_phy0` / `g_ether_phy_lsi0` | r_ether + r_ether_phy | RMII, PHY Microchip KSZ8091RNB avec pilote natif du FSP (type « KSZ8091RNB »), adresse MDIO 0 ; MAC provisoire 02:00:00:EC:00:01 |
+| `g_ether0` / `g_ether_phy0` / `g_ether_phy_lsi0` | r_ether + r_ether_phy | RMII, PHY Microchip KSZ8091RNB avec pilote natif du FSP (type « KSZ8091RNB »), adresse MDIO 1 (valeur par défaut des rappels internes PHYAD[2:0] = 001, DS00002275C) ; MAC provisoire 02:00:00:EC:00:01 |
 | `g_pcdc0` / `g_basic0` | r_usb_pcdc + r_usb_basic | USB Full Speed périphérique, CDC-ACM (console de service) ; descripteurs : `port/ra8d1/usb_descriptor_ra8d1.c` |
 | Heap 4 FreeRTOS | module.freertos.heap.4 | Tas FreeRTOS de 64 Ko : allocation dynamique exigée par la pile USB |
 

@@ -107,6 +107,20 @@ Modifications FSP et firmware : MLI du rétroéclairage (GPT1) à 500 Hz au lieu
 
 ERC : **0 erreur** ; 40 étiquettes isolées pour les feuilles à venir.
 
+## Feuille 5 (Communications) : faite le 28/11/2026
+
+Générée par `cpu/sheet_com.py` :
+- **U12 KSZ8091RNBIA** (Microchip DS00002275C) : symbole créé d'après le tableau 2-3, VQFN-32 avec pastille de 3,1 mm.
+  - RMII par CONFIG0 = 1 ; cristal 25 MHz (CL 16 pF, ±50 ppm) : le PHY fournit le 50 MHz sur REF_CLK vers REF50CK0 ;
+  - adresse MDIO 1 (rappels internes ; FSP passé de 0 à 1) ; REXT 6,49 kΩ, MDIO 1 kΩ ; RST# rappelé à 0, relâché par le firmware 20 ms après le démarrage (tSR ≥ 10 ms) ;
+  - 33 Ω série sur les 9 signaux RMII (comme le kit) ; VDDA par ferrite, 22 µF + 100 nF ; VDD_1.2 2,2 µF + 100 nF ;
+- **J5 Würth 7499010211A** : points milieux CTD et CRD **séparés**, 100 nF chacun (émetteurs en mode tension, §11) ; masse châssis par 1 nF / 2 kV (0 Ω en option) ;
+- **U13, U14 ADM2587E** (ADI rév. H) : alimentés en 3,3 V, semi-duplex (DE = RE#, rappel à 0 = réception), ferrites VISOOUT → VISOIN et GND2 → masse isolée, découplage du tableau 10, terminaison 120 Ω et polarisation 680 Ω par ponts à souder, TVS SMAJ12CA. Masses isolées GND_ISO1 et GND_ISO2 vers les connecteurs ;
+- **U15 TCAN1044AVDRQ1** (TI SLLSFJ3D) : VCC 5 V, VIO 3,3 V, STB à 0 V, terminaison scindée 2 × 60,4 Ω + 4,7 nF par pont fermé d'origine, NUP2105L. CAN_TERM_EN (P314) réservé sur un point de test ;
+- **J6 USB-C** (GCT USB4105) : CC 5,1 kΩ, 33 Ω série, USBLC6-2SC6, VBUS 15 kΩ / 50 kΩ + 1 µF vers P407 (tolérante 5 V).
+
+ERC : **0 erreur** ; 17 étiquettes isolées pour les feuilles Façade et service, et Connecteurs.
+
 ## Suite
 
-Feuille 5 (Communications : Ethernet KSZ8091RNB, 2 × RS-485 isolées ADM2587E en 3,3 V, CAN FD TCAN1044A, USB-C), puis Façade et service, Connecteurs. L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.
+Feuille 6 (Façade et service : connecteur carte-à-carte, console série, élément sécurisé, BOARD_ID, TAMPER), puis feuille 7 (Connecteurs : faisceau de charnière, extension CAN FD). L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.

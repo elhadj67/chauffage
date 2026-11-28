@@ -39,7 +39,8 @@ ROOT_UUID = str(uuid.uuid5(NS, "root"))
 SHEETS = [("Alimentation", "alim.kicad_sch", str(uuid.uuid5(NS, "sheet-alim")), str(uuid.uuid5(NS, "file-alim")), "alim:", "A2"),
           ("MCU", "mcu.kicad_sch", str(uuid.uuid5(NS, "sheet-mcu")), str(uuid.uuid5(NS, "file-mcu")), "", "A1"),
           ("Mémoires", "memoires.kicad_sch", str(uuid.uuid5(NS, "sheet-mem")), str(uuid.uuid5(NS, "file-mem")), "mem:", "A2"),
-          ("Écran", "ecran.kicad_sch", str(uuid.uuid5(NS, "sheet-lcd")), str(uuid.uuid5(NS, "file-lcd")), "lcd:", "A2")]
+          ("Écran", "ecran.kicad_sch", str(uuid.uuid5(NS, "sheet-lcd")), str(uuid.uuid5(NS, "file-lcd")), "lcd:", "A2"),
+          ("Communications", "communications.kicad_sch", str(uuid.uuid5(NS, "sheet-com")), str(uuid.uuid5(NS, "file-com")), "com:", "A1")]
 PATH = ""
 
 # ---------------------------------------------------------------- lecture des bibliothèques
@@ -181,7 +182,7 @@ def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, d
     power = lib_id.startswith("power:")
     if ref is None:
         nm = lib_id.split(":")[1]
-        prefix = "#PWR" if power else ("D" if nm.startswith(("D_", "LED")) else
+        prefix = "#PWR" if power else ("FB" if nm.startswith("Ferrite") else "D" if (nm.startswith(("D_", "LED")) or lib_id.startswith("Power_Protection:")) else
                                        {"C": "C", "R": "R", "L": "L"}.get(nm[:1], "X"))
         if power and "PWR_FLAG" in lib_id:
             prefix = "#FLG"
@@ -550,7 +551,7 @@ def write_root():
               '    (property "Sheetfile" "%s" (at %s 56.47 0) (effects (font (size 1.27 1.27)) (justify left top)))\n'
               % (fname, g(x)),
               '    (instances (project "%s" (path "/%s" (page "%d"))))\n  )\n' % (PROJECT, ROOT_UUID, k + 2)]
-    s += ['  (text "Feuilles a venir : Communications, Facade et service, Connecteurs '
+    s += ['  (text "Feuilles a venir : Facade et service, Connecteurs '
           '(voir hw/kicad/README.md)" (exclude_from_sim no) (at 30.48 76.2 0) (effects (font (size 1.27 1.27)) '
           '(justify left bottom)) (uuid "%s"))\n' % str(uuid.uuid5(NS, "root-txt")),
           '  (sheet_instances (path "/" (page "1")))\n)\n']
@@ -561,7 +562,9 @@ if __name__ == "__main__":
     exec(open(os.path.join(HERE, "sheet_alim.py"), encoding="utf-8").read())   # feuille 1
     exec(open(os.path.join(HERE, "sheet_mem.py"), encoding="utf-8").read())    # feuille 3
     exec(open(os.path.join(HERE, "sheet_lcd.py"), encoding="utf-8").read())    # feuille 4
-    builders = {"Alimentation": build_power, "MCU": build, "Mémoires": build_mem, "Écran": build_lcd}
+    exec(open(os.path.join(HERE, "sheet_com.py"), encoding="utf-8").read())    # feuille 5
+    builders = {"Alimentation": build_power, "MCU": build, "Mémoires": build_mem, "Écran": build_lcd,
+                "Communications": build_com}
     for name, fname, suid, fuid, salt, paper in SHEETS:
         SALT, PATH = salt, "/%s/%s" % (ROOT_UUID, suid)
         ITEMS.clear()

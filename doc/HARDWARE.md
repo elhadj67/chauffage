@@ -120,13 +120,13 @@ Le bus accepte jusqu'à 16 modules, soit 128 entrées universelles, 256 entrées
 | Écran | Newhaven **NHD-7.0-800480AF-ASXP-CTP** (7", 800 × 480, tactile capacitif FT5426) | GLCDC RGB565 + accélérateur D/AVE 2D, IHM LVGL |
 | Flash externe | Macronix **MX25LM51245GMI00** (512 Mbit, octal, SOP-16 300 mil : soudures contrôlables à l'œil, décision du 28/11/2026) | Images A/B chiffrées (DOTF : déchiffrement à la volée en exécution sur place), journaux |
 | Mémoire non volatile | Fujitsu **MB85RS2MTA** (FRAM 2 Mbit, SPI) | Configuration `g_inst`/`g_par`, modèles identifiés, compteurs, journal d'alarmes. Pas d'usure, écriture immédiate en cas de coupure |
-| Ethernet | Microchip **KSZ8091RNBIA** (RMII, pilote natif du FSP, −40 à +85 °C) + RJ45 à magnétiques intégrés | Diodes ESD TPD4E05U06 ; 2 LED |
-| RS485 ×2 | ADI **ADM2587E** (isolé, alimentation isolée intégrée) | Terminaison 120 Ω et polarisation par cavaliers ; TVS SM712 côté bus ; bornier à vis débrochable |
-| CAN FD | TI **TCAN1044A** | Vers le bus de rail DIN ; terminaison commutable |
+| Ethernet | Microchip **KSZ8091RNBIA** (RMII, pilote natif du FSP, −40 à +85 °C) + RJ45 Würth **7499010211A** à magnétiques intégrés | Cristal 25 MHz (le PHY fournit le 50 MHz RMII) ; points milieux séparés, 100 nF chacun (émetteurs en mode tension) ; adresse MDIO 1 ; 2 LED |
+| RS485 ×2 | ADI **ADM2587E** (isolé, alimentation isolée intégrée) | Alimentés en 3,3 V. Terminaison 120 Ω et polarisation 680 Ω par ponts à souder ; TVS SMAJ12CA côté bus ; ferrites sur VISO et GND2 (ADI) |
+| CAN FD | TI **TCAN1044AV** (VIO 3,3 V) | Vers le bus interne et l'extension ; terminaison 2 × 60,4 Ω + 4,7 nF par pont à souder (fermé d'origine) ; NUP2105L |
 | Élément sécurisé (option) | Infineon **OPTIGA Trust M** ou NXP **SE050** (I²C) | Identité d'usine et certificats X.509 (BACnet/SC, TLS mutuel), injectés chez le fabricant |
 | RTC | RTC interne du RA8D1 + **CR2032** (porte-pile à verrou) ou supercondensateur 0,47 F | Horodatage des alarmes et des journaux de sécurité |
 | Chien de garde externe | TI **TPS3431** | Indépendant du micro : reset et arrêt de la trame de vie, d'où le repli des modules |
-| Maintenance | USB-C (device, full-speed) + TPD2E2U06 | Mise à jour signée locale, console de service authentifiée |
+| Maintenance | USB-C (device, full-speed) + USBLC6-2SC6, 33 Ω série | Mise à jour signée locale, console de service authentifiée |
 | Interface homme-machine | Écran 7" tactile, codeur, touches F1 à F4, 4 LED en façade (marche, alarme, bus, défaut), USB-C de service | Carte de façade ; interface web HTTPS par Ethernet en plus |
 | Radio (option) | Emplacement module UART : LTE-M (Quectel BG95) ou Wi-Fi/BLE | Module pré-certifié RED ; voir §8 pour la directive RED déléguée (EN 18031) |
 | M-Bus (option) | Convertisseur de niveau M-Bus maître du commerce, sur UART | Lecture des compteurs d'énergie (débit des circuits, §3.6 du dossier d'architecture) |
