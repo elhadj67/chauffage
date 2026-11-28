@@ -2,8 +2,9 @@
 # après sheet_com.py dont elle réutilise hook, pull, capn).
 #
 #   - J7 : connecteur carte-à-carte vers la carte de façade (hw/COFFRET_SPEC.md §4.1 : 2 x 10 contacts, hauteur 5 mm) :
-#     4 touches, codeur rotatif (A, B, poussoir), 4 voyants. Les voyants et leurs résistances sont sur la carte de façade,
-#     commandés à 0 par le RA8D1 (courant de sortie à vérifier sur le manuel R01UH0995, chapitre 60).
+#     4 touches, codeur rotatif (A, B, poussoir), 4 voyants. Les voyants sont commandés par des MOSFET sur la carte de
+#     façade (niveau 1 = allumé) : P009-P011 et P014 sont des ports du domaine AVCC0, limités à 2 mA (R01UH0995
+#     tableau 60.6) et alimentés par la référence analogique +3.3VA : ils ne doivent pas fournir le courant des LED.
 #   - J8 : console série 3,3 V (SCI1) pour la mise en route, au format de l'adaptateur CP2102 de la commande S1.
 #   - BOARD_ID (P200, entrée seule) : codage de la révision par une résistance de tirage.
 #   - U16 : élément sécurisé I2C, option non montée (ATECC608B ; dossier : OPTIGA Trust M ou SE050).
@@ -20,7 +21,7 @@ def build_svc():
 
     # --- carte de façade
     text("J7 : carte de façade, 2 x 10 au pas de 1,27 mm (hauteur d'empilage 5 mm à valider avec l'embase de la carte de façade). "
-         "Touches et poussoir actifs à 0 ; codeur en quadrature sur GPT0 ; voyants commandés à 0 (LED et résistances sur la façade).",
+         "Touches et poussoir actifs à 0 ; codeur en quadrature sur GPT0 ; voyants : grilles des MOSFET de la façade (1 = allumé, aucun courant pris au RA8D1 : ports AVCC0 limités à 2 mA).",
          20, 40, 1.5)
     j = place("Connector_Generic:Conn_02x10_Odd_Even", 100, 90, "FACADE", ref="J7",
               fp="Connector_PinSocket_1.27mm:PinSocket_2x10_P1.27mm_Vertical_SMD",

@@ -1667,7 +1667,7 @@
     	)
   )
   (text "Façade et service : liaison vers la carte de façade, console série, codage de révision, élément sécurisé (option)." (exclude_from_sim no) (at 20.32 20.32 0) (effects (font (size 2 2)) (justify left bottom)) (uuid "505e2e97-d23f-54c7-8976-83d64b21ada3"))
-  (text "J7 : carte de façade, 2 x 10 au pas de 1,27 mm (hauteur d'empilage 5 mm à valider avec l'embase de la carte de façade). Touches et poussoir actifs à 0 ; codeur en quadrature sur GPT0 ; voyants commandés à 0 (LED et résistances sur la façade)." (exclude_from_sim no) (at 20.32 39.37 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "d7e5378a-6817-52cd-9869-1be91834bfeb"))
+  (text "J7 : carte de façade, 2 x 10 au pas de 1,27 mm (hauteur d'empilage 5 mm à valider avec l'embase de la carte de façade). Touches et poussoir actifs à 0 ; codeur en quadrature sur GPT0 ; voyants : grilles des MOSFET de la façade (1 = allumé, aucun courant pris au RA8D1 : ports AVCC0 limités à 2 mA)." (exclude_from_sim no) (at 20.32 39.37 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "d7e5378a-6817-52cd-9869-1be91834bfeb"))
   (symbol (lib_id "Connector_Generic:Conn_02x10_Odd_Even") (at 100.33 90.17 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5b7de78a-6a19-55a6-8063-84440159e6aa")
     (property "Reference" "J7" (at 102.87 86.36 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "FACADE" (at 102.87 93.98 0) (effects (font (size 1.27 1.27)) (justify left)))

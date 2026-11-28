@@ -124,7 +124,7 @@ ERC : **0 erreur** ; 17 étiquettes isolées pour les feuilles Façade et servic
 ## Feuille 6 (Façade et service) : faite le 28/11/2026
 
 Générée par `cpu/sheet_svc.py` :
-- **J7** vers la carte de façade, 2 × 10 au pas de 1,27 mm : 4 touches, codeur (A, B, poussoir), 4 voyants commandés à 0. Rappels de 10 kΩ et filtres 1 kΩ / 10 nF sur les 7 entrées, au plus près de J7. Les LED et leurs résistances sont sur la carte de façade ;
+- **J7** vers la carte de façade, 2 × 10 au pas de 1,27 mm : 4 touches, codeur (A, B, poussoir), 4 voyants. Rappels de 10 kΩ et filtres 1 kΩ / 10 nF sur les 7 entrées, au plus près de J7. Voyants : MOSFET sur la carte de façade, niveau 1 = allumé (ports AVCC0 limités à 2 mA, voir `cpu/REVUE_SCHEMA_CPU.md`) ;
 - **J8** console série SCI1, 3 points (0 V, RXD, TXD), 100 Ω en série ;
 - **BOARD_ID** (P200) : rappel 10 kΩ vers 0 V pour la révision A, emplacement vers +3V3 non monté ;
 - **U16 ATECC608B** (élément sécurisé I²C) : option non montée.
