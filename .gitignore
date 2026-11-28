@@ -12,3 +12,9 @@ __pycache__/
 fwd/
 fwd.zip
 hw/calc/ra8d1_ds_r140.txt
+
+# Documents Renesas (manuels, notes, design package du kit) : non redistribuables
+hw/calc/*.pdf
+hw/calc/*.zip
+hw/calc/ek-ra8d1/
+hw/calc/txt/

@@ -2,13 +2,13 @@
  * hal_platform_ra8d1.c - Heure et chien de garde de l'ECU sur la carte CPU RA8D1.
  *
  * Instances FSP : g_rtc (r_rtc) et g_wdt (r_wdt). Le chien de garde externe
- * TPS3431 de la carte est rafraîchi en plus par sa broche WDI (P200, voir
+ * TPS3431 de la carte est rafraîchi en plus par sa broche WDI (P204, voir
  * hw/BROCHAGE_RA8D1.md).
  */
 #include "hal_data.h"
 #include "io_hal.h"
 
-#define WDI_PIN BSP_IO_PORT_02_PIN_00
+#define WDI_PIN BSP_IO_PORT_02_PIN_04
 
 /* Nombre de jours depuis le 1er janvier 2024 (lundi). */
 static uint32_t days_since_2024(const rtc_time_t *t)

@@ -227,12 +227,17 @@ for label, r in solution.items():
         take(p, label, s)
 
 # GPIO simples (sans fonction particulière requise)
+# P200 (NMI) est une ENTRÉE SEULE (manuel matériel R01UH0995 rév. 1.40, tableau 19.3 et
+# chapitre I/O Ports) : la fonction qui y tombe doit être une entrée. L'ordre ci-dessous y place
+# « Identifiant de carte » (entrée de révision, résistance de tirage lue au démarrage).
 GPIO = ["Touche 1", "Touche 2", "Touche 3", "Touche 4", "Poussoir du codeur", "Voyant Marche", "Voyant Alarme",
-        "Voyant Bus", "Voyant Défaut", "Écran : validation (DISP)", "Tactile : réinitialisation",
+        "Voyant Bus", "Voyant Défaut", "Écran : validation (DISP)", "Identifiant de carte (entrée)",
         "Chien de garde TPS3431 : WDI", "Coupure de la trame de vie", "PHY Ethernet : réinitialisation",
-        "Terminaison CAN commutable", "Identifiant de carte"]
+        "Terminaison CAN commutable", "Tactile : réinitialisation"]
+INPUT_ONLY = {"P200"}
 free_gpio = [p for p in sorted(PORTS) if p not in used]
 for name, p in zip(GPIO, free_gpio):
+    assert p not in INPUT_ONLY or "(entrée)" in name, (p, name)
     take(p, "GPIO", name)
 
 # ---------------------------------------------------------------- sortie Markdown
@@ -262,6 +267,7 @@ print("""
 3. **Contrôle avec la base du configurateur Renesas (fait)** : `ra8d1_pinmux_check_fsp.py` confronte ce brochage au fichier `PinCfgR7FA8D1AxxCBD.xml` du pack FSP v6.6.0 (`Renesas.RA_mcu_ra8d1`), c'est-à-dire aux données qu'utilise le FSP Configurator. **Résultat : 132 lignes conformes**. Chaque port propose la fonction attribuée, les billes du 224BGA sont exactes, aucun port n'est utilisé deux fois. Le configurateur accepte le mode de groupe « Mixed » pour l'écran, le CAN FD et les interruptions. **Validation par RASC (FSP 6.6.0)** : `ra8d1_pincfg_gen.py` écrit cette configuration dans un projet RASC pour R7FA8D1AHECBD. La génération en ligne de commande (`rasc --generate`) se termine sans erreur et produit les 132 broches avec la bonne fonction (résultat : `port/ra8d1/fsp_ra8d1/configuration.xml` et `pin_data.c`). Le débogage est en mode SWD (SWCLK P211, SWDIO P210, trace SWO P209 par TRACE), ce qui libère P208. **Validé aussi dans l'interface du FSP Smart Configurator (RASC 2026-07, FSP 6.6.0) le 28/10/2026 : aucune erreur sur les ports ni sur les périphériques.** Ce contrôle a corrigé une erreur : le « SDA1 » de P400 est le mode I²C simplifié de SCI1, pas le contrôleur IIC1, et l'I²C passe donc sur P512 / P511.
 4. **Instances** : GPT0 sert au codeur (comptage de phase, A et B) et GPT1 au rétroéclairage. Les interruptions sont distinctes (IRQ0 sur P400 pour le tactile, IRQ1 sur P104 pour la coupure d'alimentation). SCI1 sert à la console, SCI2 et SCI4 aux deux RS-485.
 5. **Fonctions non vérifiées par ce script** : niveaux électriques, courant de sortie des voyants (prévoir un transistor si plus de 4 mA), contraintes de longueur des pistes (SDRAM, RGB, RMII, OSPI), et placement des billes pour la sortie des pistes du BGA (fan-out).
+   - **P200 est une entrée seule** (NMI ; manuel matériel R01UH0995 rév. 1.40, tableau 19.3). Elle porte l'identifiant de carte (entrée de révision, résistance de tirage vers VCC ou VSS, lue au démarrage), jamais une sortie. Correction du 28/11/2026 : la réinitialisation du tactile, d'abord placée sur P200, passe sur P315.
 6. **Réserve** : 43 ports libres, notamment pour le 2ᵉ CAN FD, un module radio, le M-Bus, la carte SD et des GPIO de plus.
 7. **Trace ETM parallèle impossible avec la SDRAM** :
    - Les broches de trace sont fixes (fiche technique R01DS0416 rév. 1.40, tableau 1.16) : TCLK sur P308, TDATA0 à TDATA3 sur P307 à P304.
