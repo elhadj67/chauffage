@@ -29,3 +29,4 @@ M1;Module LTE-M / NB-IoT pre-certifie;Quectel;BG95-M3;1;18.00;Oui;RED + EN 18031
 M2;Convertisseur M-Bus maitre du commerce;-;A selectionner;1;40.00;Oui;Lecture des compteurs d'energie
 PCB;Circuit imprime 4 couches;-;~100 x 90 mm;1;6.00;Non;
 BOX;Boitier rail DIN 9 modules;Phoenix Contact / CamdenBoss;A selectionner;1;12.00;Non;
+U11b;Pilote de retroeclairage (buck courant constant 180 mA, depuis 24 V);Diodes Inc.;AL8860WT-7;1;0.50;Non;RS 0,56 ohm, 68 uH, SS16, 2N7002 de gradation

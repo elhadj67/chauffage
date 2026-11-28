@@ -467,7 +467,7 @@ const gpt_extended_pwm_cfg_t g_timer_retroeclairage_pwm_extend =
 const gpt_extended_cfg_t g_timer_retroeclairage_extend =
 {
     .gtioca = { .output_enabled = true,
-                .stop_level     = GPT_PIN_LEVEL_LOW
+                .stop_level     = GPT_PIN_LEVEL_HIGH
               },
     .gtiocb = { .output_enabled = false,
                 .stop_level     = GPT_PIN_LEVEL_LOW
@@ -525,7 +525,7 @@ const gpt_extended_cfg_t g_timer_retroeclairage_extend =
 #endif
 #if 0
     .gtior_setting.gtior_b.gtioa  = (0U << 4U) | (0U << 2U) | (0U << 0U),
-    .gtior_setting.gtior_b.oadflt = (uint32_t) GPT_PIN_LEVEL_LOW,
+    .gtior_setting.gtior_b.oadflt = (uint32_t) GPT_PIN_LEVEL_HIGH,
     .gtior_setting.gtior_b.oahld  = 0U,
     .gtior_setting.gtior_b.oae    = (uint32_t) true,
     .gtior_setting.gtior_b.oadf   = (uint32_t) GPT_GTIOC_DISABLE_PROHIBITED,
@@ -549,7 +549,7 @@ const gpt_extended_cfg_t g_timer_retroeclairage_extend =
 const timer_cfg_t g_timer_retroeclairage_cfg =
 {
     .mode                = TIMER_MODE_PWM,
-    /* Actual period: 0.00005 seconds. Actual duty: 50%. */ .period_counts = (uint32_t) 0x1770, .duty_cycle_counts = 0xbb8, .source_div = (timer_source_div_t)0,
+    /* Actual period: 0.002 seconds. Actual duty: 50%. */ .period_counts = (uint32_t) 0x3a980, .duty_cycle_counts = 0x1d4c0, .source_div = (timer_source_div_t)0,
     .channel             = 1,
     .p_callback          = NULL,
     /** If NULL then do not add & */

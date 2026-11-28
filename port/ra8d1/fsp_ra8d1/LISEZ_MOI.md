@@ -41,7 +41,7 @@ PLL2 = 20 MHz ÷ 2 × 80 = 800 MHz.
 | `g_irq_coupure` | r_icu, IRQ1 (P104) | Front descendant, filtre, **priorité 2** (sauvegarde FRAM sur coupure) |
 | `g_adc1` | r_adc, unité 1 | AN100 à AN103 : 24 V, 5 V, 3,3 V, température (masque de canaux à régler dans RASC ou à l'exécution) |
 | `g_timer_codeur` | r_gpt, GPT0 | Broches GTIOC0A/B ; comptage de phase à configurer (sources de comptage) |
-| `g_timer_retroeclairage` | r_gpt, GPT1 | PWM 20 kHz, 50 %, sortie GTIOC1A (P105) |
+| `g_timer_retroeclairage` | r_gpt, GPT1 | PWM **500 Hz**, 50 %, sortie GTIOC1A (P105), niveau haut à l'arrêt. **Logique inversée** : P105 = 1 éteint le rétroéclairage (Q1 à drain ouvert sur CTRL du AL8860, qui conseille < 500 Hz) ; luminosité = 1 − rapport cyclique |
 | `g_rtc` | r_rtc | Horodatage |
 | `g_wdt` | r_wdt | Chien de garde interne (le TPS3431 externe reste en plus) |
 | `g_display` | r_glcdc | 800 × 480 RGB565, 2 tampons d'image en `.sdram_noinit`, sortie RGB565 16 bits, diviseur 3 |

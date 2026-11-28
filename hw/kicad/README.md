@@ -91,6 +91,22 @@ Tous les signaux mémoire du RA8D1 sont reliés. ERC : **0 erreur** ; il reste 6
 
 À vérifier au routage : longueurs appariées sur le bus SDRAM (horloge 120 MHz) et sur l'OSPI (100 MHz DTR), à simuler si possible.
 
+## Feuille 4 (Écran) : faite le 28/11/2026
+
+Générée par `cpu/sheet_lcd.py`, d'après la fiche Newhaven NHD-7.0-800480AF-ASXP-CTP et le manuel du RA8D1 :
+- **J2** TFT, FFC 40 broches au pas de 0,5 mm (Hirose FH12-40S-0.5SH ; Newhaven conseille le Molex 54104-4031, contact dessus) :
+  - RGB565 selon le tableau 56.5 du manuel (RGB little endian) : LCD_DATA15-11 → R7-R3, LCD_DATA10-5 → G7-G2, LCD_DATA4-0 → B7-B3 ; bits de poids faible à 0 V ;
+  - mode SYNC-DE : VSYNC = TCON0, HSYNC = TCON1, DE = TCON2 (configuration FSP) ;
+  - 33 Ω en série sur DCLK ; DISP rappelé à 0 V (veille pendant le reset) ; BIST_EN à 0 V ;
+- **rétroéclairage** : U11 **AL8860** (buck à courant constant) alimenté par +24V_P, RS 0,56 Ω → 179 mA (180 mA typ. / 225 mA max selon Newhaven), 68 µH, SS16. Gradation par Q1 2N7002 à drain ouvert sur CTRL. **La chaîne de LED est flottante : LED-K ne doit pas être reliée à 0 V**, à vérifier à l'ohmmètre sur l'écran reçu ;
+- **J3** tactile FT5426, FFC 6 broches au pas de 1,0 mm : rappels I²C de 4,7 kΩ (les seuls du bus), INT# et RST# rappelés à +3V3.
+
+Modifications FSP et firmware : MLI du rétroéclairage (GPT1) à 500 Hz au lieu de 20 kHz, niveau haut à l'arrêt, logique inversée (`LISEZ_MOI.md`). RASC régénéré, compilation sans avertissement.
+
+À valider : côté contact des deux connecteurs FFC selon le pliage des câbles ; Isat de l'inductance 68 µH ; front d'échantillonnage DCLK (Newhaven : front descendant ; FSP : `sync_edge` descendant), au premier affichage.
+
+ERC : **0 erreur** ; 40 étiquettes isolées pour les feuilles à venir.
+
 ## Suite
 
-Feuille 4 (Écran Newhaven 7" : connecteur RGB, rétroéclairage, tactile FT5426), puis Communications, Façade et service, Connecteurs. L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.
+Feuille 5 (Communications : Ethernet KSZ8091RNB, 2 × RS-485 isolées ADM2587E en 3,3 V, CAN FD TCAN1044A, USB-C), puis Façade et service, Connecteurs. L'entrée `BOARD_ID` (P200) attend sa résistance de codage, prévue sur la feuille Façade et service.
