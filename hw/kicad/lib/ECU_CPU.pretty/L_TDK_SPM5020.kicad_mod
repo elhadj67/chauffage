@@ -1,6 +1,6 @@
 (footprint "L_TDK_SPM5020" (version 20241229) (generator "ecu_manuel") (generator_version "9.0")
   (layer "F.Cu")
-  (descr "TDK SPM5020-LR, inductance de puissance blindee 5,4 x 5,1 x 2,0 mm. Pastilles 1,4 x 2,8 mm, entraxe 4,4 mm (espace 3,0 mm), d'apres le modele STEP TDK (bornes 1,2 x 2,5 mm) et le dessin de pastilles 1,4 / 3,0 / 1,4 de la fiche. Longueur de pastille 2,8 mm a confirmer sur la fiche TDK")
+  (descr "TDK SPM5020-LR, inductance de puissance blindee 5,4 x 5,1 x 2,0 mm. Pastilles 1,4 x 2,8 mm, entraxe 4,4 mm (espace 3,0 mm), conformes au Recommended Land Pattern de la fiche TDK SPM5020-LR (1,4 / 3,0 / 1,4 x 2,8 mm) ; bornes du modele STEP TDK 1,2 x 2,5 mm")
   (tags "inductor TDK SPM5020")
   (property "Reference" "REF**" (at 0 -3.9 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "L_TDK_SPM5020" (at 0 3.9 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))

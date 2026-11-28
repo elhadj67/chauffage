@@ -55,7 +55,9 @@ ERC (`kicad-cli sch erc`) : **0 erreur** ; 126 avertissements « étiquette isol
 
 Inductance DCDC : empreinte `ECU_CPU:L_TDK_SPM5020` (pastilles 1,4 × 2,8 mm, entraxe 4,4 mm, espace 3,0 mm). Les bornes viennent du modèle STEP TDK (1,2 × 2,5 mm, corps 5,4 × 5,1 × 2,0 mm), et l'alignement est contrôlé au rendu 3D. Le modèle 3D est à placer dans `lib/ECU_CPU.3dshapes/SPM5020-LR.step` : c'est un fichier TDK, non versionné, à télécharger sur product.tdk.com.
 
-À vérifier : longueur de pastille de l'inductance (2,8 mm retenus) sur le dessin « Recommended land pattern » de la fiche TDK ; capacité de charge du quartz 32,768 kHz retenu (27 pF repris du kit).
+Pastilles de l'inductance **confirmées** par le « Recommended Land Pattern » de la fiche TDK SPM5020-LR (1,4 / 3,0 / 1,4 mm × 2,8 mm).
+
+À vérifier : capacité de charge du quartz 32,768 kHz retenu (27 pF repris du kit).
 
 ## Suite
 
