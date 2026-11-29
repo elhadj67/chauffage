@@ -168,12 +168,13 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 - **placement par zones** : RA8D1 au centre, SDRAM à droite, Flash et FRAM dessous, Ethernet et RJ45 en haut à droite, USB-C à droite, RS-485, CAN et faisceau en bas à droite, alimentation en bas à gauche, écran en haut, façade à gauche. Chaque composant passif est rapproché du circuit auquel il est le plus lié ;
 - **éclatement du BGA** : 180 « dog-bones » (piste de 0,12 mm vers une via décalée de 0,4 × 0,4 mm vers l'extérieur) pour toutes les billes connectées.
 
-DRC (`kicad-cli pcb drc`) : **aucune erreur de règle** ; il reste les 499 liaisons à router et 4 remarques sur des liaisons thermiques.
+**Routage : fait (premier jet automatique, 29/11/2026).**
+1. Freerouting 2.6.0 (Java 25 ; Java 21 est trop ancien) : `java -jar freerouting-2.6.0.jar -de ecu_cpu.dsn -do ecu_cpu.ses -mp 20`, importé par « Fichier > Importer > Session Specctra ». Résultat : 757 liaisons sur 758, 984 vias, 14,6 m de pistes, aucune violation.
+2. Corrections : vias de puissance ramenés à 0,4/0,2 mm (anneau 0,1 mm) ; plans In1 (GND), In4 (+3V3) et B.Cu (GND) à 0,1 mm d'isolement et de largeur mini pour passer entre les vias du BGA.
+3. Fin à la main (routeur par grille) : SDRAM_A0 ; deux îlots +3V3 sous le BGA (bille H13 reliée au plan, FRAM_CS# retirée de In4 et rerouté sur les couches de signaux).
+4. Règle propre à la carte (`ecu_cpu.kicad_dru`) : isolement de 0,1 mm dans l'empreinte du RA8D1 (0,15 mm pour la classe Power ailleurs), sinon aucun canal entre les vias au pas de 0,8 mm.
 
-**Routage : non fait.** KiCad n'a pas de routeur automatique, et l'exécution de Java et de Freerouting a été refusée dans cette session. Pour un premier routage automatique, à reprendre ensuite :
-1. installer Java 21 et Freerouting (https://github.com/freerouting/freerouting/releases) ;
-2. exporter le fichier d'échange : dans KiCad, « Fichier > Exporter > Specctra DSN », ou relancer l'export (`ecu_cpu.dsn`, non versionné) ;
-3. `java -jar freerouting-2.6.0.jar -de ecu_cpu.dsn -do ecu_cpu.ses`, puis dans KiCad « Fichier > Importer > Session Specctra » (`ecu_cpu.ses`).
+DRC (`kicad-cli pcb drc`) : **0 erreur, 0 liaison manquante**. Restent des avertissements : sérigraphie (environ 190, à reprendre à la mise au propre), 28 bouts de piste et 3 vias inutiles (nettoyage des pistes de KiCad), 4 liaisons thermiques à un seul rayon.
 
 À reprendre à la main dans tous les cas : bus SDRAM à 120 MHz (longueurs appariées sur DQ, adresses et horloge), OSPI à 100 MHz DTR, paires RMII, paires différentielles Ethernet (100 Ω) et USB (90 Ω), condensateurs de découplage du RA8D1 sous le BGA, côté B. La prise RJ45 et le faisceau J9 débordent du bord : position à figer avec la mécanique du coffret V7.
 

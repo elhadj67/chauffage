@@ -1,0 +1,6 @@
+(version 1)
+# Sous le BGA RA8D1 (pas 0,8 mm), l'isolement de la classe Power (0,15 mm) ne laisse aucun canal
+# entre les vias de sortie : on y applique l'isolement de base de la carte (0,1 mm).
+(rule "BGA U1 isolement"
+  (condition "A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1')")
+  (constraint clearance (min 0.1mm)))
