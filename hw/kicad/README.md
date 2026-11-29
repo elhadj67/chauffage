@@ -174,6 +174,17 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 3. Fin à la main (routeur par grille) : SDRAM_A0 ; deux îlots +3V3 sous le BGA (bille H13 reliée au plan, FRAM_CS# retirée de In4 et rerouté sur les couches de signaux).
 4. Règle propre à la carte (`ecu_cpu.kicad_dru`) : isolement de 0,1 mm dans l'empreinte du RA8D1 (0,15 mm pour la classe Power ailleurs), sinon aucun canal entre les vias au pas de 0,8 mm.
 
+**Égalisation des longueurs (29/11/2026)**, script [cpu/tune_lengths.py](cpu/tune_lengths.py) (`report` pour mesurer, `tune` pour insérer les serpentins ; longueur = trajet broche à broche du RA8D1 à la mémoire, résistance série comprise, dérivations exclues ; bras à 0,5 mm, 0,35 mm sur quelques lignes coincées ; `tune_excl.json` : zone interdite près de C55 où un serpentin isolait le plan +3V3) :
+
+| Groupe | Avant | Après | Cible |
+|---|---|---|---|
+| OSPI SIO0-7 + DQS | 35,8 à 64,0 mm (écart 28,2) | 63,6 à 64,0 mm (écart **0,4**) | ±1,27 mm autour de DQS (guide RA8 R01AN7087) : **tenue** |
+| SDRAM octet 0 (DQ0-7, DQM0) | écart 25,6 mm | écart 15,5 mm | 10 mm : DQ2 (45,2) et DQ5 (48,1) trop courts |
+| SDRAM octet 1 (DQ8-15, DQM1) | écart 32,5 mm | écart 18,0 mm | 10 mm : DQM1 (53,3) trop court |
+| SDRAM adresses, commandes, SDCLK | écart 40,1 mm | écart 31,4 mm | 25,4 mm : A5, A7, A9, A11 (58,7 à 60,0) trop courts face à A1 (90,1) |
+
+Restes : les lignes trop courtes courent dans des bus serrés (pas de 0,55 mm) sans place latérale ; il faut écarter le bus à la main dans KiCad (ou raccourcir A1/A2). À 120 MHz l'écart restant de la SDRAM (31 mm ≈ 0,2 ns sur une période de 8,3 ns) reste faible devant les marges d'établissement et de maintien ; à confirmer par le bilan de temps avec les valeurs AC du RA8D1 et de l'IS42S16160J. OSPI : l'horloge (30,8 mm) est plus courte que DQS (63,6 mm) alors que le guide demande DQS ≈ SCLK et une longueur totale < 50,8 mm ; pas de serpentin permis sur l'horloge : rapprocher la Flash du RA8D1 au prochain placement, sinon compter sur le réglage d'échantillonnage DQS de l'OSPI.
+
 DRC (`kicad-cli pcb drc`) : **0 erreur, 0 liaison manquante**. Restent des avertissements : sérigraphie (environ 190, à reprendre à la mise au propre), 28 bouts de piste et 3 vias inutiles (nettoyage des pistes de KiCad), 4 liaisons thermiques à un seul rayon.
 
 À reprendre à la main dans tous les cas : bus SDRAM à 120 MHz (longueurs appariées sur DQ, adresses et horloge), OSPI à 100 MHz DTR, paires RMII, paires différentielles Ethernet (100 Ω) et USB (90 Ω), condensateurs de découplage du RA8D1 sous le BGA, côté B. La prise RJ45 et le faisceau J9 débordent du bord : position à figer avec la mécanique du coffret V7.
