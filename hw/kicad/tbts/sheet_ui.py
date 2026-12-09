@@ -92,7 +92,9 @@ def _ui(f, ch0):
         rr(x + 25, y + 45, "3.32k 0.1%", net("DIV"), "GND_DIV%d_%s" % (k, f), "Resistor_SMD:R_0805_2012Metric", "3,32 kohm 0,1 % 25 ppm")
         g1 = place("Device:R", x + 25, y + 70, "0", fp=FP_R0402); label("GND_DIV%d_%s" % (k, f), g1["1"][0], g1["1"][1], "up"); gnd(g1["2"])
         for j, n in enumerate((net("FRC"), "AIN%d_%s" % (k, f))):
-            dd = place("Diode:BAT54S", x + 10 + 20 * j, y + 95, "BAT54S", fp="Package_TO_SOT_SMD:SOT-23", fields={"MPN": "BAT54S"})
+            # repères fixes D41 à D72 (après les TVS et diodes D1-D40) : la numérotation des autres diodes ne bouge pas
+            dd = place("Diode:BAT54S", x + 10 + 20 * j, y + 95, "BAT54S", ref="D%d" % (41 + (16 if f == "B" else 0) + 2 * k + j),
+                       fp="Package_TO_SOT_SMD:SOT-23", fields={"MPN": "BAT54S"})
             gnd(dd["1"]); rail(dd["2"], "+5V"); label(n, dd["3"][0], dd["3"][1], "right")
         q = place("Transistor_FET:2N7002", x + 50, y + 95, "MOSFET 60V", fp="Package_TO_SOT_SMD:SOT-23",
                   fields={"MPN": "MOSFET N 60 V, Rds(on) <= 60 mohm a Vgs 4,5 V (a choisir)"})

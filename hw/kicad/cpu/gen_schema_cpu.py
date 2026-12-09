@@ -192,7 +192,9 @@ def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, d
     power = lib_id.startswith("power:")
     if ref is None:
         nm = lib_id.split(":")[1]
-        prefix = "#PWR" if power else ("FB" if nm.startswith("Ferrite") else "D" if (nm.startswith(("D_", "LED")) or lib_id.startswith("Power_Protection:")) else "F" if nm in ("Polyfuse", "Fuse") else
+        prefix = "#PWR" if power else ("FB" if nm.startswith("Ferrite") else "RV" if nm == "Varistor" else
+                                       "D" if (nm == "D" or nm.startswith(("D_", "LED")) or lib_id.startswith(("Power_Protection:", "Diode:"))) else
+                                       "F" if nm in ("Polyfuse", "Fuse") else
                                        "TP" if nm == "TestPoint" else "Q" if lib_id.startswith("Transistor_FET:") else
                                        {"C": "C", "R": "R", "L": "L"}.get(nm[:1], "X"))
         if power and "PWR_FLAG" in lib_id:
