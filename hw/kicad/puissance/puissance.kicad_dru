@@ -1,0 +1,9 @@
+(version 1)
+# Isolement renforcé 230 V / TBTS (EN 62368-1, 250 V, degré de pollution 2) : 6 mm dans l'air et en surface
+(rule "isolement 230V TBTS"
+  (condition "A.NetClass == 'HV' && B.NetClass != 'HV' && B.Type != 'Zone'")
+  (constraint clearance (min 6mm))
+  (constraint creepage (min 6mm)))
+(rule "isolement 230V zones"
+  (condition "A.NetClass == 'HV' && B.Type == 'Zone' && B.NetClass != 'HV'")
+  (constraint clearance (min 6mm)))

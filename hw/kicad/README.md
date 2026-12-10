@@ -232,6 +232,23 @@ Il faut d'abord reprendre la sortie de la broche voisine, en droit puis en via, 
 
 **Mécanique** : deux rangées de borniers à 1 niveau trop proches ne se branchent pas. Il faut des borniers à 2 niveaux (Phoenix MCD) ou écarter les rangées.
 
+### Circuit imprimé de la carte de puissance (10/12/2026)
+
+Généré par `puissance/gen_pcb_puissance.py` (Python de KiCad, après l'export de `puissance.xml`) :
+- 145 × 215 mm, **2 couches** (cuivre de 70 µm prévu), trou PE H1 relié à la terre, 2 trous M3 non métallisés ;
+- **règles** (`puissance.kicad_pro`) : Default 0,25/0,2 mm, Power 0,6/0,2 mm, **HV** (secteur, contacts, RC, repos des relais) : piste 2 mm (1,5 mm au secteur), isolement fonctionnel de 1,5 mm entre nets 230 V. Piste mini 0,15 mm : rétrécissements de Freerouting au LQFP ;
+- **isolement 230 V / TBTS** : règle de 6 mm (`puissance.kicad_dru`). Pendant le routage automatique, des zones interdites (retirées ensuite) couvrent la partie 230 V. Le plan de masse ne couvre que la partie TBTS.
+
+**Implantation, différente de COFFRET_SPEC §4.3** (spec à mettre à jour) :
+- 12 embases MSTBA 2 points font 146 mm, plus que la carte. Une seconde rangée de relais câblée vers le seul bord bas croiserait en outre les bobines de la première, sans pouvoir tenir 6 mm d'isolement ;
+- **K1-K6 en bas, borniers J11-J16 au bord bas** ; **K7-K12 tournés de 180°, borniers J17-J22 au bord haut**. Les bobines sont face à face dans une bande TBTS au milieu : commutateurs de forçage, diodes, relecture des bobines, TPL7407L ;
+- à droite : IRM-60 tourné de 90° (entrée 230 V en bas), filtre secteur (F1, L1, C1, RV1) et J1 en bas ; co-processeur, alimentation basse tension et liaison J2 en haut ;
+- dans le coffret : amener des fils 230 V en haut de la carte (23 mm de jeu à droite dans la zone 230 V).
+
+**Routage** : les pistes 230 V sont tracées par le script, puis verrouillées. Pour COM, la piste sort entre les deux pattes du contact NO. NO passe en B.Cu, et le RC se place entre le relais et le bornier. La partie TBTS est routée par Freerouting 2.6.0, puis 5 retours de masse par `../route_finish.py`. Résultat : 244 vias, 7,3 m de pistes. DRC : **0 erreur**, 0 écart avec le schéma, avertissements de sérigraphie et de freins thermiques seulement. **8 liaisons à finir à la main** :
+- RLY5, RLY7, RLY8, RLY10, RLY11 : du RA4E2 (broches 44, 42, 41, 37, 38, côté droit) vers U6/U7 ou leur résistance de rappel. Les autres lignes RLY bouchent la sortie : passer en via juste à côté des broches, puis en B.Cu sous l'IRM-60 ;
+- masse : U5.2, U1.57 et un îlot de plan, à relier au plan par une via.
+
 ### À vérifier sur ces cartes
 
 - **RA4E2** : valeur du condensateur VCL (4,7 µF provisoire, à prendre dans le manuel matériel RA4E2) ; affectation des broches à valider dans le FSP Configurator, comme pour la CPU.
