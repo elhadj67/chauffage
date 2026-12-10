@@ -214,6 +214,24 @@ Chaque dossier contient le schéma, son PDF et sa nomenclature (`*_bom.csv`).
 
 Symboles créés d'après les datasheets : ADS124S08 (TI SBAS660C), TCA6424A (SCPS193D), TMUX1511 (SCDS390B), TPIC6B595 (non utilisé finalement), RA4E2.
 
+### Circuit imprimé de la carte TBTS (10/12/2026)
+
+Généré par `tbts/gen_pcb_tbts.py` (Python de KiCad, après l'export de `tbts.xml`) :
+- 185 × 215 mm, 4 trous M3, **4 couches** : F.Cu signaux, In1 plan GND, In2 plan +3V3, B.Cu signaux et masse ;
+- **règles** (`tbts.kicad_pro`) : piste 0,2 mm, isolement 0,15 mm, via 0,6/0,3 mm ; classe Power (+24V*, +5V, +5V6, +3V3, GND) : piste 0,4 mm, isolement 0,2 mm ; mini acceptés : piste 0,1 mm (sorties de broches de Freerouting), perçage 0,2 mm (vias thermiques de U29) ;
+- **placement** : borniers sur deux rangées au bord bas (y = 205,5 et 193), RA4E2 en haut au centre, alimentation à gauche, frontaux UI-8 au milieu, ISO1212 près de leurs borniers ;
+- **routage** : Freerouting 2.6.0 en deux passes, puis via du pad thermique de U16 déplacé (court-circuit avec SHG7_B sur In1). **602 liaisons sur 605**.
+- Parité schéma/PCB : `../fix_parity.py tbts.kicad_pcb tbts.xml` (bibliothèque des empreintes, champs, chemins des symboles multi-unités, trous de fixation « carte seule ») : **0 écart**.
+
+DRC : **0 erreur**, avertissements de sérigraphie seulement (environ 250, à reprendre à la mise au propre). **3 liaisons à tirer à la main** dans KiCad. Les broches voisines au pas fin les bloquent : leur piste passe en biais devant la broche.
+- SPU2_B : U16.7 → U18.1 (broche 6 SHG1_B devant) ;
+- SPU7_B : U16.22 → U20.10 (broche 21 SHG6_B devant) ;
+- MUXB_A1 : U1.43 → U15.16 (broche 42 MUXB_A2 devant).
+
+Il faut d'abord reprendre la sortie de la broche voisine, en droit puis en via, et ensuite tirer la liaison. `../route_finish.py` (routeur par grille avec arrachage) n'a pas convergé sur ces trois cas.
+
+**Mécanique** : deux rangées de borniers à 1 niveau trop proches ne se branchent pas. Il faut des borniers à 2 niveaux (Phoenix MCD) ou écarter les rangées.
+
 ### À vérifier sur ces cartes
 
 - **RA4E2** : valeur du condensateur VCL (4,7 µF provisoire, à prendre dans le manuel matériel RA4E2) ; affectation des broches à valider dans le FSP Configurator, comme pour la CPU.
