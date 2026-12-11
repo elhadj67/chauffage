@@ -249,6 +249,18 @@ Généré par `puissance/gen_pcb_puissance.py` (Python de KiCad, après l'export
 - RLY5, RLY7, RLY8, RLY10, RLY11 : du RA4E2 (broches 44, 42, 41, 37, 38, côté droit) vers U6/U7 ou leur résistance de rappel. Les autres lignes RLY bouchent la sortie : passer en via juste à côté des broches, puis en B.Cu sous l'IRM-60 ;
 - masse : U5.2, U1.57 et un îlot de plan, à relier au plan par une via.
 
+### Circuit imprimé de la carte de façade (11/12/2026)
+
+Généré par `facade/gen_pcb_facade.py`. Toutes les cotes viennent de la CAO du coffret (`hw/cao/build_v7.py`). Repère vu de face : X = x_CAO + 125, Y = 95 − y_CAO.
+- **2 couches en L** : bande basse de 255 × 55 mm (touches, codeur) et colonne droite de 80 × 125 mm (voyants). Plan de masse sur les deux faces ;
+- touches TL3342 aux centres des capuchons, codeur EC11E (axe sur la découpe du panneau), LED sous les guides de lumière ; tout est sur la face avant, côté panneau ;
+- **J1 (2 × 10, 1,27 mm) sur la face arrière**, à la place du connecteur carte-à-carte de la CAO (x −40, y −37,5), dans la bande qui recouvre le bas de la CPU ;
+- 4 trous M2,5 vers les bossages du panneau, 2 trous M3 pour les entretoises CPU / façade.
+
+Routage Freerouting, complet : 30 vias, 1,9 m de pistes. DRC : **0 violation, 0 liaison manquante, 0 écart avec le schéma**.
+
+**À reprendre sur la carte CPU** : J7 est aujourd'hui au milieu du bord gauche, sur la face composants (F.Cu). Il doit passer côté panneau (B.Cu), dans la bande basse de 15 mm que recouvre la façade, en face de J1 (x −40, y −37,5 de la CAO). Il faut aussi vérifier que la broche 1 tombe en face de la broche 1 une fois les deux cartes en regard. Cela demande de reprendre le placement et le routage de ce coin de la CPU.
+
 ### À vérifier sur ces cartes
 
 - **RA4E2** : valeur du condensateur VCL (4,7 µF provisoire, à prendre dans le manuel matériel RA4E2) ; affectation des broches à valider dans le FSP Configurator, comme pour la CPU.
