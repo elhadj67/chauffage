@@ -6,7 +6,8 @@ Repère : vue de face (côté panneau = F.Cu), X = x_CAO + 125, Y = 95 - y_CAO.
   - bande basse 255 x 55 mm (touches, codeur) + colonne droite 80 x 125 mm (voyants) ;
   - touches, codeur et LED sur la face avant (vers le panneau) ; connecteur J1 vers la CPU sur la face arrière,
     dans la bande qui recouvre le bas de la carte CPU (Y 125-140) ;
-  - 4 trous M2,5 vers les bossages du panneau, 2 trous M3 pour les entretoises CPU / façade.
+  - 4 trous M2,5 vers les bossages du panneau, 2 trous M3 pour les entretoises CPU / façade (en face de H5 et H3
+    de la carte CPU ; J1 en face de J7, broche à broche).
 
 À lancer avec le Python de KiCad, après l'export de la netlist :
     kicad-cli sch export netlist --format kicadxml -o facade.xml facade.kicad_sch
@@ -71,7 +72,7 @@ def load_fp(fpid):
 
 # trous : bossages du panneau (M2,5) et entretoises CPU / façade (M3)
 HOLES = [(cad(*p), "MountingHole:MountingHole_2.7mm_M2.5") for p in ((-120, -80), (125, -80), (125, 90), (55, 90))] + \
-        [(cad(x, -37.5), "MountingHole:MountingHole_3.2mm_M3") for x in (-115, 35)]
+        [(cad(*p), "MountingHole:MountingHole_3.2mm_M3") for p in ((-100, -37.5), (46, -41))]   # en face de H5 et H3 de la CPU
 for k, ((x, y), fpid) in enumerate(HOLES):
     mh = load_fp(fpid); mh.SetReference("H%d" % (k + 1)); mh.SetValue(fpid.split("_")[-1]); mh.SetPosition(P(x, y))
     board.Add(mh)
@@ -127,6 +128,15 @@ def zone(layer):
 
 zone(pcbnew.F_Cu)
 zone(pcbnew.B_Cu)
+# bandes interdites aux pistes le long des bords rentrants du L (Freerouting n'y respecte pas l'écart au contour)
+for (x1, y1, x2, y2) in ((0, 125, 175.7, 125.7), (175, 0, 175.7, 125.7)):
+    k = pcbnew.ZONE(board); k.SetIsRuleArea(True); k.SetZoneName("BORD_L")
+    k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowZoneFills(False)
+    k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False); k.SetLayerSet(pcbnew.LSET.AllCuMask())
+    ol = k.Outline(); ol.NewOutline()
+    for x, y in ((x1, y1), (x2, y1), (x2, y2), (x1, y2)):
+        ol.Append(MM(x), MM(y))
+    board.Add(k)
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 out = os.path.join(HERE, "facade.kicad_pcb")
 board.Save(out)

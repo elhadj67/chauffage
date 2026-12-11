@@ -185,7 +185,7 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 
 Restes : les lignes trop courtes courent dans des bus serrés (pas de 0,55 mm) sans place latérale ; il faut écarter le bus à la main dans KiCad (ou raccourcir A1/A2). À 120 MHz l'écart restant de la SDRAM (31 mm ≈ 0,2 ns sur une période de 8,3 ns) reste faible devant les marges d'établissement et de maintien ; à confirmer par le bilan de temps avec les valeurs AC du RA8D1 et de l'IS42S16160J. OSPI : l'horloge (30,8 mm) est plus courte que DQS (63,6 mm) alors que le guide demande DQS ≈ SCLK et une longueur totale < 50,8 mm ; pas de serpentin permis sur l'horloge : rapprocher la Flash du RA8D1 au prochain placement, sinon compter sur le réglage d'échantillonnage DQS de l'OSPI.
 
-DRC (`kicad-cli pcb drc`) : **0 erreur, 0 liaison manquante**. Restent des avertissements : sérigraphie (environ 190, à reprendre à la mise au propre), 28 bouts de piste et 3 vias inutiles (nettoyage des pistes de KiCad), 4 liaisons thermiques à un seul rayon.
+DRC (`kicad-cli pcb drc --schematic-parity`) : **0 erreur, 0 liaison manquante, 0 écart avec le schéma** (parité corrigée par `../fix_parity.py` le 11/12/2026). J7 déplacé vers la façade le 11/12/2026 : les 11 signaux de la façade ont été reroutés par Freerouting, le reste de la carte étant verrouillé, longueurs égalisées comprises. Pour remplir de nouveau les plans en Python, il faut `ecu_cpu.kicad_dru` à côté de la carte ; sans lui, le plan +3V3 se coupe sous le BGA. Restent des avertissements : sérigraphie (environ 190, à reprendre à la mise au propre), 37 bouts de piste et 3 vias inutiles (nettoyage des pistes de KiCad).
 
 À reprendre à la main dans tous les cas : bus SDRAM à 120 MHz (longueurs appariées sur DQ, adresses et horloge), OSPI à 100 MHz DTR, paires RMII, paires différentielles Ethernet (100 Ω) et USB (90 Ω), condensateurs de découplage du RA8D1 sous le BGA, côté B. La prise RJ45 et le faisceau J9 débordent du bord : position à figer avec la mécanique du coffret V7.
 
@@ -259,7 +259,7 @@ Généré par `facade/gen_pcb_facade.py`. Toutes les cotes viennent de la CAO du
 
 Routage Freerouting, complet : 30 vias, 1,9 m de pistes. DRC : **0 violation, 0 liaison manquante, 0 écart avec le schéma**.
 
-**À reprendre sur la carte CPU** : J7 est aujourd'hui au milieu du bord gauche, sur la face composants (F.Cu). Il doit passer côté panneau (B.Cu), dans la bande basse de 15 mm que recouvre la façade, en face de J1 (x −40, y −37,5 de la CAO). Il faut aussi vérifier que la broche 1 tombe en face de la broche 1 une fois les deux cartes en regard. Cela demande de reprendre le placement et le routage de ce coin de la CPU.
+**Liaison avec la CPU (11/12/2026)** : sur la CPU, J7 est passé sur la face B (côté panneau) en (90 ; 132,5), tourné de 270°. Chaque broche tombe en face de la même broche de J1 (écart ≤ 0,15 mm). Repère de la CPU vu de sa face F (arrière, composants) : x_CAO = 50 − X, y_CAO = 95 − Y. Entretoises CPU / façade : le trou H3 existant de la CPU (4 ; 136) et un nouveau trou H5 (150 ; 132,5) ; trous M3 de la façade en face ; CAO (`build_v7.py`) mise à jour.
 
 ### À vérifier sur ces cartes
 

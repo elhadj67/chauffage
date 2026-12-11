@@ -309,8 +309,8 @@ add("E011", "PCB_FACADE_2C_L", facade, "panel", "pcb", "Electronique",
     "Touches, codeur, voyants ; recouvre la CPU sur y -45..-30 (connecteur carte-à-carte)")
 add("E012", "CONNECTEUR_CARTE_A_CARTE_5mm", box(30, 6, ZF0 - ZB, -40, -37.5, (ZB + ZF0) / 2), "panel", "black",
     "Electronique", "2 x 10 contacts, hauteur 5 mm (ex. Samtec, Hirose ; référence à choisir)")
-for i, x in enumerate((-115, 35), 1):
-    add(f"E013{i}", "ENTRETOISE_CPU_FACADE_5mm", cyl_z(3, ZB, ZF0, x, -37.5), "panel", "metal", "Fixation",
+for i, (x, y) in enumerate(((-100, -37.5), (46, -41)), 1):      # trous H5 et H3 de la CPU (circuits du 11/12/2026)
+    add(f"E013{i}", "ENTRETOISE_CPU_FACADE_5mm", cyl_z(3, ZB, ZF0, x, y), "panel", "metal", "Fixation",
         "Tient le bas de la CPU sous la carte de façade")
 for i, (x, y) in enumerate(BTN, 1):
     add(f"B{i:02d}", "TOUCHE_CAPUCHON_13x13", box(13, 13, 15, x, y, 120.5), "panel", "black", "Interface",

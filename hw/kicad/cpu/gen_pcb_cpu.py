@@ -85,7 +85,8 @@ def load_fp(fpid):
     return fp
 
 
-for k, (x, y) in enumerate(((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4))):
+# H1-H4 aux coins ; H5 : entretoise CPU / façade (avec H3, sous la bande basse recouverte par la façade)
+for k, (x, y) in enumerate(((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4), (150, 132.5))):
     mh = load_fp("MountingHole:MountingHole_3.2mm_M3_Pad_Via")
     mh.SetReference("H%d" % (k + 1)); mh.SetValue("M3"); mh.SetPosition(P(x, y))
     for pad in mh.Pads():
@@ -176,15 +177,24 @@ ANCHORS = {
     "U13": (150, 112, 0), "U14": (175, 112, 0), "U15": (130, 125, 0), "J9": (165, 133, 0),
     "J2": (100, 8, 0), "J3": (60, 8, 0), "U11": (30, 20, 0),
     "U2": (25, 112, 0), "U3": (50, 112, 0), "U4": (40, 95, 0), "U5": (60, 125, 0), "U7": (75, 92, 0), "U6": (60, 95, 0),
-    "J7": (8, 60, 90), "J8": (8, 35, 90), "J1": (75, 55, 0), "U16": (30, 60, 0),
+    "J8": (8, 35, 90), "J1": (75, 55, 0), "U16": (30, 60, 0),
     "BT1": (25, 80, 0), "Y1": (88, 60, 0), "Y2": (88, 85, 0), "F1": (8, 125, 90), "C1": (12, 105, 0),
 }
 # réserve autour du BGA (éclatement) et des trous de fixation
 mark((100 - 9.5, 72 - 9.5, 100 + 9.5, 72 + 9.5))
-for (hx, hy) in ((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4)):
+for (hx, hy) in ((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4), (150, 132.5)):
     mark((hx - 4, hy - 4, hx + 4, hy + 4))
 for ref, (x, y, r) in ANCHORS.items():
     put(ref, x, y, r, margin=0.5, search=(ref != "U1"))
+# J7 (vers la façade) sur la face B, côté panneau, en face de J1 de la façade (CAO x -40, y -37,5) ;
+# repère de la carte vu de la face F (arrière) : x_CAO = 50 - X, y_CAO = 95 - Y. Tourné de 270° : broche n sur broche n.
+fps["J7"].SetPosition(P(90, 132.5))
+fps["J7"].Flip(fps["J7"].GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+fps["J7"].SetOrientationDegrees(270)
+for ref, nums in (("J7", None), ("U2", ("9",))):           # masses de J7 et pad thermique du LMR36510 : plein au plan
+    for pad in fps[ref].Pads():
+        if pad.GetNetname() == "GND" and (nums is None or pad.GetNumber() in nums):
+            pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 
 def owner(ref):
