@@ -240,13 +240,20 @@ Généré par `puissance/gen_pcb_puissance.py` (Python de KiCad, après l'export
 
 **Implantation, différente de COFFRET_SPEC §4.3** (spec à mettre à jour) :
 - 12 embases MSTBA 2 points font 146 mm, plus que la carte. Une seconde rangée de relais câblée vers le seul bord bas croiserait en outre les bobines de la première, sans pouvoir tenir 6 mm d'isolement ;
-- **K1-K6 en bas, borniers J11-J16 au bord bas** ; **K7-K12 tournés de 180°, borniers J17-J22 au bord haut**. Les bobines sont face à face dans une bande TBTS au milieu : commutateurs de forçage, diodes, relecture des bobines, TPL7407L ;
-- à droite : IRM-60 tourné de 90° (entrée 230 V en bas), filtre secteur (F1, L1, C1, RV1) et J1 en bas ; co-processeur, alimentation basse tension et liaison J2 en haut ;
+- **K1-K6 en bas, borniers J11-J16 au bord bas** ; **K7-K12 tournés de 180°, borniers J17-J22 au bord haut**. Les bobines sont face à face dans une bande TBTS au milieu : commutateurs de forçage, diodes, relecture des bobines, pilotes TPL7407L (U6 à gauche, U7 à droite) et **co-processeur U1 entre les deux** (déplacé le 13/12/2026) ;
+- à droite : IRM-60 tourné de 90° (entrée 230 V en bas), filtre secteur (F1, L1, C1, RV1) et J1 en bas ; alimentation basse tension, CAN et liaison J2 en haut ;
 - dans le coffret : amener des fils 230 V en haut de la carte (23 mm de jeu à droite dans la zone 230 V).
 
-**Routage** : les pistes 230 V sont tracées par le script, puis verrouillées. Pour COM, la piste sort entre les deux pattes du contact NO. NO passe en B.Cu, et le RC se place entre le relais et le bornier. La partie TBTS est routée par Freerouting 2.6.0, puis 5 retours de masse par `../route_finish.py`. Résultat : 244 vias, 7,3 m de pistes. DRC : **0 erreur**, 0 écart avec le schéma, avertissements de sérigraphie et de freins thermiques seulement. **8 liaisons à finir à la main** :
-- RLY5, RLY7, RLY8, RLY10, RLY11 : du RA4E2 (broches 44, 42, 41, 37, 38, côté droit) vers U6/U7 ou leur résistance de rappel. Les autres lignes RLY bouchent la sortie : passer en via juste à côté des broches, puis en B.Cu sous l'IRM-60 ;
-- masse : U5.2, U1.57 et un îlot de plan, à relier au plan par une via.
+**Routage** : les pistes 230 V sont tracées par le script, puis verrouillées. Pour COM, la piste sort entre les deux pattes du contact NO. NO passe en B.Cu, et le RC se place entre le relais et le bornier. La partie TBTS est routée par Freerouting 2.6.0, puis les dernières masses et +3V3 de U1 par `../route_island.py` (relie une pastille isolée au cuivre principal de son net) et à la main. **Routage complet** : 119 vias, 5,0 m de pistes. DRC : **0 erreur, 0 liaison manquante, 0 écart avec le schéma** ; 57 avertissements de sérigraphie.
+
+**Co-processeur rapproché des pilotes (13/12/2026)** : U1 était en haut à droite, à environ 100 mm de U6/U7, et 8 liaisons restaient impossibles à router. En plus du déplacement, les broches RLY et FB sont réattribuées dans l'ordre des pilotes pour éviter les croisements (`sheet_copro_pw.py`, à reprendre dans le firmware du co-processeur) :
+
+| Voie | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RLY (broche de U1) | 22 | 21 | 16 | 15 | 14 | 13 | 12 | 45 | 44 | 43 | 42 | 41 |
+| FB (broche de U1) | 62 | 63 | 64 | 49 | 50 | 51 | 61 | 60 | 55 | 54 | 53 | 52 |
+
+**Freins thermiques** : 1 rayon minimum au lieu de 2 (`puissance.kicad_pro`), suffisant pour des résistances de rappel, des condensateurs et des broches de signal ; liaison pleine au plan pour les masses de D1 (TVS) et de U3 (CAN).
 
 ### Circuit imprimé de la carte de façade (11/12/2026)
 

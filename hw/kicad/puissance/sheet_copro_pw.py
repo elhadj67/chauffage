@@ -1,12 +1,13 @@
 # Carte de puissance, feuille 2 « Co-processeur » : RA4E2 (co-processeur n°2), alimentation locale, CAN FD.
 # Affectation des broches LQFP-64 (ports d'E/S générales, R01DS0438 tableau 1.15) :
-#   RLY1..RLY12 (commandes des relais, sorties)  : P100 P101 P102 P103 P104 P105 P106 P107 P111 P112 P113 P304
-#   FB1..FB12 (état réel des bobines, entrées)   : P000 P001 P002 P003 P004 P005 P006 P008 P013 P014 P015 P500
+# RLY1-7 sortent à gauche vers U6, RLY8-12 à droite vers U7, FB en haut (toutes sur des broches analogiques) : ordre choisi
+# pour que les liaisons ne se croisent pas sur le circuit imprimé.
+# RLY1..RLY12 = commandes des relais (sorties) ; FB1..FB12 = état réel des bobines (entrées).
 #   COP_WDI P400, COP_WDT_SET1 P401, COP_LED P402 ; CAN FD sur P109/P110 ; SWD sur P300/P108.
 exec(open(os.path.join(HERE, "..", "copro_ra4e2.py"), encoding="utf-8").read())   # HERE = hw/kicad/cpu
 
-RLY_PINS = ("48", "47", "46", "45", "44", "43", "42", "41", "36", "37", "38", "28")
-FB_PINS = ("64", "63", "62", "55", "61", "60", "51", "50", "54", "53", "52", "49")
+RLY_PINS = ("22", "21", "16", "15", "14", "13", "12", "45", "44", "43", "42", "41")
+FB_PINS = ("62", "63", "64", "49", "50", "51", "61", "60", "55", "54", "53", "52")
 
 
 def build_copro_pw():

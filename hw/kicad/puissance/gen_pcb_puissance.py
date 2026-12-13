@@ -6,10 +6,11 @@ pistes 230 V tracées par le script (verrouillées), zones interdites pour le ro
 Implantation (origine en haut à gauche) :
   - 12 relais en 2 rangées de 6, bobines face à face au centre. Rangée du bas K1-K6 avec borniers J11-J16 au bord bas,
     rangée du haut K7-K12 tournée de 180° avec borniers J17-J22 au bord haut ;
-  - bande TBTS au milieu, entre les deux rangées de bobines : commutateurs de forçage, diodes, pilotes TPL7407L,
-    co-processeur ;
+  - bande TBTS au milieu, entre les deux rangées de bobines : commutateurs de forçage, diodes, pilotes TPL7407L (U6 à
+    gauche, U7 à droite) et, entre les deux, le co-processeur U1 (broches RLY / FB dans l'ordre des pilotes, sans
+    croisement : sheet_copro_pw.py) avec son connecteur SWD J3 ;
   - colonne de droite : AC/DC IRM-60 (entrée 230 V en bas), filtre secteur et bornier J1 en bas à droite, trou PE ;
-    alimentation basse tension, liaison J2 et SWD en haut à droite (TBTS).
+    alimentation basse tension, CAN et liaison J2 en haut à droite (TBTS).
 Raisons : 12 embases MSTBA 2 points font 12 x 12,16 = 146 mm, plus que la carte, et une seconde rangée de relais
 câblée vers le seul bord bas croiserait les bobines de la première sans pouvoir tenir les 6 mm d'isolement.
 
@@ -242,16 +243,22 @@ for row in (0, 1):
             put(ref, *T(ax + 9.5, 121.0 + 3.5 * j), 90 if row == 0 else 270, margin=0.2)
 
 ANCHORS = {
-    # pilotes au centre de la bande TBTS, entre les deux rangées de commutateurs
-    "U6": (30, 113, 90), "U7": (60, 113, 90),
-    # co-processeur et alimentation basse tension en haut à droite (place libre, liaisons sous l'IRM-60)
-    "U1": (112, 30, 0), "Y1": (99, 22, 0), "U2": (99, 38, 0), "J3": (100, 8, 0), "U3": (134, 30, 0),
-    "J2": (125, 8, 0), "D1": (140, 18, 0), "F2": (112, 8, 0),
-    "U4": (120, 47, 0), "L2": (108, 48, 0), "C2": (136, 44, 0), "U5": (99, 48, 0),
+    # co-processeur au centre de la bande TBTS, entre les deux pilotes dont les entrées sont tournées vers lui
+    "U1": (47, 107, 0), "U6": (17, 107, 180), "U7": (67, 107, 0),
+    "C4": (39.2, 108.2, 180), "C5": (55.2, 107.5, 90), "C6": (44.75, 115.2, 270), "C7": (48.0, 98.6, 90), "C8": (45.0, 98.6, 90),
+    "C10": (38.0, 102.6, 180), "Y1": (36.2, 106.0, 0), "C12": (36.0, 103.4, 0), "C11": (33.0, 107.5, 0), "R1": (34.0, 103.4, 0),
+    "C9": (51.5, 115.6, 0), "R3": (48.0, 115.4, 90), "U2": (31.0, 99.0, 0), "C13": (27.5, 98.0, 90), "R4": (35.0, 98.0, 0),
+    "R2": (35.0, 100.0, 0), "R5": (40.0, 99.0, 0), "D2": (40.0, 97.0, 0), "J3": (83, 106, 0),
+    "C24": (13.5, 115.0, 0), "C25": (71.0, 115.0, 0),
+    # alimentation basse tension, CAN et liaison J2 en haut à droite
+    "U3": (134, 30, 0), "C14": (129, 30.5, 90), "C15": (139, 32, 90), "J2": (125, 8, 0), "D1": (140, 18, 0), "F2": (112, 8, 0),
+    "U4": (120, 47, 0), "L2": (108, 48, 0), "C2": (136, 44, 0), "U5": (99, 48, 0), "C22": (95.5, 48, 90), "C23": (102.5, 48, 90),
 }
+ANCHORS.update({"R%d" % (7 + k): (23.4, 111.445 - 1.27 * (k - 1), 0) for k in range(1, 8)})      # rappels des entrées de U6
+ANCHORS.update({"R%d" % (14 + k): (60.6, 102.555 + 1.27 * (k - 1), 180) for k in range(1, 6)})   # et de U7
 POWER_LV = {"C16", "C17", "C18", "C19", "C20", "C21", "R6", "R7"}       # autour du LMR36510
 for ref, (x, y, r) in ANCHORS.items():
-    put(ref, x, y, r, margin=0.5)
+    put(ref, x, y, r, margin=0.5 if ref[0] in "UJLYFD" else 0.1)
 
 PLACED = set(ANCHORS) | {r for r in comps if r[0] in "KJ" or r in ("PS1", "F1", "L1", "C1", "RV1", "H1")} | \
     {"SW%d" % i for i in range(1, 13)} | {"D%d" % i for i in range(3, 15)} | \
@@ -319,6 +326,13 @@ for (x1, y1, x2, y2) in HV_KEEPOUT:
 SELV = [(0.5, 67.5), (92.5, 67.5), (92.5, 0.5), (W - 0.5, 0.5), (W - 0.5, 127.5), (88.5, 127.5), (88.5, 147.5), (0.5, 147.5)]
 poly_zone(pcbnew.B_Cu, "GND", SELV)
 poly_zone(pcbnew.F_Cu, "GND", SELV)
+
+# masse de la TVS et du transceiver CAN en liaison pleine (courants de choc) ; ailleurs un seul rayon suffit
+# (min_resolved_spokes = 1 dans puissance.kicad_pro)
+for ref, pins in (("D1", "3"), ("U3", "28")):
+    for pad in fps[ref].Pads():
+        if pad.GetNumber() in pins:
+            pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 out = os.path.join(HERE, "puissance.kicad_pcb")
 board.Save(out)
