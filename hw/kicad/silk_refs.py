@@ -2,12 +2,13 @@
 silk_refs.py - Place les repères (R1, C1...) sur la sérigraphie sans toucher les pastilles, les autres dessins, le bord
 de la carte ni les autres repères. Chaque repère reste à côté de son composant, à 0 ou 90°. Ne modifie rien d'autre.
 
-Usage :  python silk_refs.py carte.kicad_pcb [--sizes 1.0,0.8] [--max 4.0]
+Usage :  python silk_refs.py carte.kicad_pcb [--sizes 1.0,0.8] [--max 4.0] [--keep "X.*"]
 Les repères sans place libre sont listés et gardent leur position. Lancer ensuite le DRC.
 """
 import argparse
 import math
 import random
+import re
 
 import pcbnew
 
@@ -16,6 +17,7 @@ ap.add_argument("pcb")
 ap.add_argument("--sizes", default="1.0,0.8", help="hauteurs de texte essayées, de la préférée à la plus petite (mm)")
 ap.add_argument("--max", type=float, default=4.0, help="distance maxi entre le repère et son composant (mm)")
 ap.add_argument("--gap", type=float, default=0.15, help="jeu autour des textes (mm)")
+ap.add_argument("--keep", default="", help="expression régulière des repères à laisser en place")
 A = ap.parse_args()
 SIZES = [float(s) for s in A.sizes.split(",")]
 MM, TO = pcbnew.FromMM, pcbnew.ToMM
@@ -106,6 +108,11 @@ for f in fps:
             body[side].add(r, f.GetReference())
         elif f.GetCourtyard(crt).OutlineCount():
             body[side].add(box(f.GetCourtyard(crt).BBox()), f.GetReference())
+fixed = {f.GetReference() for f in fps if A.keep and re.fullmatch(A.keep, f.GetReference())}
+for f in fps:
+    if f.GetReference() in fixed and f.Reference().IsVisible():
+        n += 1
+        graphic(f.Reference().GetLayer() == pcbnew.B_SilkS, f.Reference(), n)
 for d in b.GetDrawings():
     for side, (silk, _, _) in SIDES.items():
         if d.GetLayer() == silk:
@@ -116,7 +123,8 @@ for t in b.GetTracks():
         n += 1
         vias.add(box(t.GetBoundingBox()), n)
 
-todo = [f for f in fps if f.Reference().IsVisible() and f.Reference().GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)]
+todo = [f for f in fps if f.Reference().IsVisible() and f.Reference().GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)
+        and f.GetReference() not in fixed]
 cands = {}
 for f in todo:
     ref, side, t = f.GetReference(), f.IsFlipped(), f.Reference()

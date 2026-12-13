@@ -223,7 +223,7 @@ Généré par `tbts/gen_pcb_tbts.py` (Python de KiCad, après l'export de `tbts.
 - **routage** : Freerouting 2.6.0 en deux passes, puis via du pad thermique de U16 déplacé (court-circuit avec SHG7_B sur In1). Les 3 dernières liaisons (SPU2_B U16.7 → U18.1, SPU7_B U16.22 → U20.10, MUXB_A1 U1.43 → U15.16), bloquées par les broches voisines au pas fin, sont reprises le 13/12/2026 par un reroutage local : pistes arrachées autour de U16 et du côté droit de U1 (avec les nets voisins SHG1_B, SHG6_B, MUXB_A2), reste de la carte verrouillé, Freerouting, puis MUXB_A2 dans une fenêtre réduite. Ensuite, via de masse remise dans le pad thermique de U16, et liaison +3V3 R14 → C23 par `../route_finish.py`. **Routage complet** : 1395 vias, 25,0 m de pistes.
 - Parité schéma/PCB : `../fix_parity.py tbts.kicad_pcb tbts.xml` (bibliothèque des empreintes, champs, chemins des symboles multi-unités, trous de fixation « carte seule ») : **0 écart**.
 
-DRC : **0 erreur, 0 liaison manquante, 0 écart avec le schéma**. Aucun avertissement : repères de sérigraphie placés par `../silk_refs.py` le 13/12/2026.
+DRC : **0 erreur, 0 liaison manquante, 0 écart avec le schéma**. Aucun avertissement. Sérigraphie du 13/12/2026 : `marquage_tbts.py` (nom de chaque borne, tiré de son net), puis `../silk_refs.py tbts.kicad_pcb --keep "X.*"`.
 
 Nettoyage des pistes en l'air laissées par les reroutages : 43 pistes et 2 vias au départ. Pour chaque objet signalé, je l'ai retiré, puis j'ai vérifié par la connectivité de KiCad qu'aucune liaison n'était coupée ; si une liaison était coupée, l'objet était remis. Une piste qui passe par une jonction en T puis continue dans le vide est raccourcie jusqu'à cette jonction. Deux pièges :
 - le point indiqué par le DRC est souvent la jonction, pas le bout libre ;
@@ -246,7 +246,9 @@ Généré par `puissance/gen_pcb_puissance.py` (Python de KiCad, après l'export
 
 **Routage** : les pistes 230 V sont tracées par le script, puis verrouillées. Pour COM, la piste sort entre les deux pattes du contact NO. NO passe en B.Cu, et le RC se place entre le relais et le bornier. La partie TBTS est routée par Freerouting 2.6.0, puis les dernières masses et +3V3 de U1 par `../route_island.py` (relie une pastille isolée au cuivre principal de son net) et à la main. **Routage complet** : 119 vias, 5,0 m de pistes. DRC : **0 erreur, 0 liaison manquante, 0 écart avec le schéma**, aucun avertissement. Sérigraphie : `marquage_puissance.py` (danger 230 V, limite 230 V / TBTS, borniers Q1-Q12 et secteur, fusible, positions des commutateurs, version), puis repères placés par `../silk_refs.py` ; les relancer dans cet ordre après tout déplacement de composant.
 
-**Sens des commutateurs de forçage** (fiche NKK série G) : le contact fermé est à l'opposé du levier. Levier vers la broche 1 = marche forcée « 1 » (2-3), centre = 0, levier vers la broche 3 = « AUTO » (2-1). SW1-SW6 : 1 en haut ; SW7-SW12, tournés de 180° : 1 en bas.
+**Commutateurs de forçage** : E-Switch **200MSP3T1B1M2QE** (ON-OFF-ON, 3 A sous 28 V DC, contacts argent ; plan ST212002), à la place du NKK série G limité à 0,4 VA. Empreinte `ECU_CPU:SW_E-Switch_200MSP3_SPDT_M2_P2.54mm` (mêmes positions de broches, trous de 1,09 mm). Hauteur du levier : 23,6 mm au-dessus de la carte.
+
+**Sens des commutateurs** : le contact fermé est à l'opposé du levier. Levier vers la broche 1 = marche forcée « 1 » (2-3), centre = 0, levier vers la broche 3 = « AUTO » (2-1). SW1-SW6 : 1 en haut ; SW7-SW12, tournés de 180° : 1 en bas.
 
 **Co-processeur rapproché des pilotes (13/12/2026)** : U1 était en haut à droite, à environ 100 mm de U6/U7, et 8 liaisons restaient impossibles à router. En plus du déplacement, les broches RLY et FB sont réattribuées dans l'ordre des pilotes pour éviter les croisements (`sheet_copro_pw.py`, à reprendre dans le firmware du co-processeur) :
 
@@ -274,5 +276,5 @@ Routage Freerouting, complet : 30 vias, 1,9 m de pistes. DRC : **0 violation, 0 
 - **RA4E2** : valeur du condensateur VCL (4,7 µF provisoire, à prendre dans le manuel matériel RA4E2) ; affectation des broches à valider dans le FSP Configurator, comme pour la CPU.
 - **DAC80504** et **OPA2197** : symboles KiCad repris tels quels ; brochage et réglages (GAIN, RSTSEL, REFDIV, LDAC) à recouper avec les fiches TI.
 - **ISO1212** : position de C_IN (entre IN et FGND) à recouper avec la figure 8-2 de la fiche.
-- **Puissance** : self de mode commun et isolement 230 V / TBTS (≥ 6 mm, fente) à dimensionner au routage ; commutateurs de forçage ON-OFF-ON (référence et empreinte) : **la série NKK G est limitée à 0,4 VA sous 28 V**, soit tout juste la bobine d'un G2RL (0,4 W), sans marge : choisir un modèle de puissance, et vérifier son sens (contact opposé au levier) avant de garder la sérigraphie ; relais G2RL-1-E (inverseur) au lieu du G2RL-1A-E de la commande S1.
+- **Puissance** : self de mode commun et isolement 230 V / TBTS (≥ 6 mm, fente) à dimensionner au routage ; commutateurs de forçage E-Switch 200MSP3T1B1M2QE : disponibilité à vérifier avant commande ; relais G2RL-1-E (inverseur) au lieu du G2RL-1A-E de la commande S1.
 - **TBTS** : MOSFET des shunts 4-20 mA (60 V, ≤ 60 mΩ) à choisir ; R_SH 1 W à valider par essai (tenue au 24 V AC) ; deux groupes RS-485 au lieu d'un dans COFFRET_SPEC §6.

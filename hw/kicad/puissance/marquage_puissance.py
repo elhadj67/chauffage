@@ -5,37 +5,18 @@ Remplace ses propres marquages à chaque lancement : tous les dessins de carte e
 
 Usage :  python marquage_puissance.py puissance.kicad_pcb   puis   python ../silk_refs.py puissance.kicad_pcb
 
-Commutateurs SW1-SW12 (NKK série G, fiche « Poles & circuits » et vue « Straight PC ») : levier vers la broche 1 ->
+Commutateurs SW1-SW12 (E-Switch 200MSP3T1B1M2QE, plan ST212002) : levier vers la broche 1 ->
 contact 2-3 fermé -> bobine à 0 V -> marche forcée « 1 » ; levier vers la broche 3 -> contact 2-1 -> « AUTO ».
 Les deux rangées sont tournées de 180° l'une par rapport à l'autre, d'où un sens opposé : les repères suivent la broche 1.
 """
+import os
 import sys
 
-import pcbnew
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from marquage import ouvrir                                  # noqa: E402
 
-MM, TO = pcbnew.FromMM, pcbnew.ToMM
-b = pcbnew.LoadBoard(sys.argv[1])
-for d in [d for d in b.GetDrawings() if d.GetLayer() == pcbnew.F_SilkS]:
-    b.Delete(d)
-
-
-def V(x, y):
-    return pcbnew.VECTOR2I(MM(x), MM(y))
-
-
-def text(s, x, y, h=1.0, ang=0, bold=False):
-    t = pcbnew.PCB_TEXT(b)
-    t.SetText(s); t.SetLayer(pcbnew.F_SilkS); t.SetPosition(V(x, y))
-    t.SetTextSize(pcbnew.VECTOR2I(MM(h), MM(h))); t.SetTextThickness(MM(h * (0.2 if bold else 0.15)))
-    t.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
-    t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
-    b.Add(t)
-
-
-def line(x1, y1, x2, y2, w=0.2):
-    s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_SEGMENT)
-    s.SetStart(V(x1, y1)); s.SetEnd(V(x2, y2)); s.SetWidth(MM(w)); s.SetLayer(pcbnew.F_SilkS)
-    b.Add(s)
+m = ouvrir(sys.argv[1])
+b, text, line, pads, net = m.b, m.text, m.line, m.pads, m.net
 
 
 def dashes(x1, y1, x2, y2, on=2.0, off=1.0):
@@ -59,10 +40,6 @@ def danger(x, y, a):
         line(x - 0.03 * a, y + 0.86 * h, x + u * a, y + v * h, w=0.3)
 
 
-pads = lambda ref: {p.GetNumber(): (TO(p.GetPosition().x), TO(p.GetPosition().y))
-                    for p in b.FindFootprintByReference(ref).Pads() if p.GetNumber()}
-net = lambda ref, n: next(p.GetNetname() for p in b.FindFootprintByReference(ref).Pads() if p.GetNumber() == n)
-
 # borniers des relais : J11-J16 au bord bas, J17-J22 au bord haut
 for k in range(1, 13):
     p = pads("J%d" % (10 + k))
@@ -76,10 +53,10 @@ for k in range(1, 13):
 for k in range(1, 13):
     r = "SW%d" % k
     assert net(r, "3") == "GND" and net(r, "1").endswith("DRV%d" % k) and net(r, "2").endswith("COIL%d" % k)
-    p = pads(r); cx = (p["1"][0] + p["4"][0]) / 2
+    p = pads(r); cx = p["1"][0]
     s = 1 if p["1"][1] < p["3"][1] else -1              # +1 : broche 1 en haut
-    text("1", cx, p["1"][1] - s * 2.35, 1.2, bold=True)
-    text("AUTO", cx, p["3"][1] + s * 2.3, 1.0)
+    text("1", cx, p["1"][1] - s * 2.65, 1.2, bold=True)
+    text("AUTO", cx, p["3"][1] + s * 2.55, 1.0)
     text("0", cx - s * 3.45, p["2"][1], 1.0)
 
 # secteur
@@ -116,5 +93,4 @@ text("ECU CHAUFFERIE", 106, 18, 1.8, bold=True)
 text("CARTE DE PUISSANCE", 106, 21.2, 1.3)
 text("Rév. A  -  12/2026", 106, 23.8, 1.2)
 text("N° :", 99.2, 27, 1.2); line(101.5, 27.8, 114, 27.8)
-b.Save(sys.argv[1])
-print("marquages posés")
+m.enregistrer()
