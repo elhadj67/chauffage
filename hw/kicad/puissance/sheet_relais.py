@@ -7,6 +7,8 @@
 # Par voie k :
 #   +24V -> bobine (A1, A2) -> COILk -> commutateur de forçage SWk (commun) :
 #       position Auto : vers la sortie k du TPL7407L ; position 0 (centre) : bobine ouverte ; position 1 : vers 0 V.
+#       Le contact ferme est a l'oppose du levier (fiche NKK serie G) : levier vers la broche 3 = Auto (2-1),
+#       levier vers la broche 1 = marche forcee (2-3).
 #   Diode de roue libre sur la bobine. Relecture : COILk -> 100k / 12k -> FBk (2,57 V bobine au repos, ~0 V bobine excitée),
 #   quelle que soit la position du commutateur : le co-processeur compare commande et état réel (hal_do_override).
 #   Contacts : commun (11) et travail (14) vers le bornier Qk (2 bornes) ; repos (12) libre. RC d'antiparasitage non monté.
@@ -50,7 +52,7 @@ def build_relais():
         label("+24V", dd["1"][0], dd["1"][1], "up", glob=True)       # cathode
         label("COIL%d" % k, dd["2"][0], dd["2"][1], "down")          # anode
         sw = place("Switch:SW_SPDT", x + 10, y + 45, "AUTO/0/1", ref="SW%d" % k, fp="Button_Switch_THT:SW_NKK_G1xJP",
-                   fields={"MPN": "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"})
+                   fields={"MPN": "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"})
         label("COIL%d" % k, sw["2"][0], sw["2"][1], "left")
         label("DRV%d" % k, sw["1"][0], sw["1"][1], "right")
         gnd(sw["3"])

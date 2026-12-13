@@ -1335,7 +1335,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C22"
-			(at -0.045181 -2.131904 0)
+			(at 2.07482 0.000001 0)
 			(layer "F.SilkS")
 			(uuid "fee89575-a27a-4d99-8a27-be2fcb5306a3")
 			(effects
@@ -1482,7 +1482,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW7"
-			(at 1.293809 7.384819 0)
+			(at -3.203333 4.244819 0)
 			(layer "F.SilkS")
 			(uuid "efa267df-c75f-4979-b793-d94272e598a6")
 			(effects
@@ -1529,7 +1529,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2530,7 +2530,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J14"
-			(at 2.545 -3.094819 0)
+			(at 7.795 -3.094819 0)
 			(layer "F.SilkS")
 			(uuid "2f76a0b9-6335-4e24-a5b7-9d5986ca2286")
 			(effects
@@ -8095,7 +8095,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW8"
-			(at 1.27 7.384819 0)
+			(at -3.203333 4.244819 0)
 			(layer "F.SilkS")
 			(uuid "8f9cecc1-bcd2-4463-a782-382f415fc7c8")
 			(effects
@@ -8142,7 +8142,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10149,7 +10149,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW11"
-			(at 1.27 7.384819 0)
+			(at 4.86482 2.539999 90)
 			(layer "F.SilkS")
 			(uuid "acee8a6f-36f1-4702-bf16-fb3b35050b75")
 			(effects
@@ -10196,7 +10196,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11791,7 +11791,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW5"
-			(at 1.27 -2.304819 0)
+			(at -3.203333 4.335181 0)
 			(layer "F.SilkS")
 			(uuid "2352387e-6300-404a-8079-d337917f47d3")
 			(effects
@@ -11838,7 +11838,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13198,7 +13198,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW10"
-			(at 1.269999 7.384819 0)
+			(at -1.730001 -2.395181 0)
 			(layer "F.SilkS")
 			(uuid "2e9d8b28-150d-42ce-b118-e1c8206340f6")
 			(effects
@@ -13245,7 +13245,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13462,7 +13462,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW6"
-			(at -3.203333 2.585181 0)
+			(at -3.203333 4.335181 0)
 			(layer "F.SilkS")
 			(uuid "2a1170e6-afdb-430f-8b2e-bbc7dbca0f10")
 			(effects
@@ -13509,7 +13509,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14630,7 +14630,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW12"
-			(at -3.679524 2.494819 0)
+			(at -3.679524 0.744819 0)
 			(layer "F.SilkS")
 			(uuid "919ee0b8-262b-44f4-b89a-efb6b419027e")
 			(effects
@@ -14677,7 +14677,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15265,7 +15265,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW9"
-			(at 1.27 7.384819 0)
+			(at -3.203333 4.244819 0)
 			(layer "F.SilkS")
 			(uuid "41dcd46a-3088-4e4b-83d8-04686d0f0998")
 			(effects
@@ -15312,7 +15312,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22910,7 +22910,7 @@
 		(descr "Varistor, diameter 12mm, width 4.2mm, pitch 7.5mm")
 		(tags "varistor SIOV")
 		(property "Reference" "RV1"
-			(at -3.854285 0.865181 0)
+			(at 11.306667 0.865181 0)
 			(layer "F.SilkS")
 			(uuid "8e6ff2ca-c42f-46b8-922b-fdbe50db4bc0")
 			(effects
@@ -23810,7 +23810,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW2"
-			(at 1.269999 -2.304819 0)
+			(at -3.203333 4.335181 0)
 			(layer "F.SilkS")
 			(uuid "4b921406-7c8a-4628-a686-265ed13e7280")
 			(effects
@@ -23857,7 +23857,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24243,7 +24243,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J15"
-			(at 2.568809 -3.094819 0)
+			(at 7.81881 -3.094819 0)
 			(layer "F.SilkS")
 			(uuid "c88713a3-6144-4668-a628-ed44ddc99342")
 			(effects
@@ -24729,7 +24729,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J18"
-			(at 2.52119 -3.18518 0)
+			(at 7.77119 -3.18518 0)
 			(layer "F.SilkS")
 			(uuid "f58fb56a-2991-4332-a029-dfe5459653e9")
 			(effects
@@ -25170,7 +25170,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J13"
-			(at 2.56881 -3.094819 0)
+			(at 7.81881 -3.094819 0)
 			(layer "F.SilkS")
 			(uuid "04deb064-447a-4469-8a96-545a1bd51d45")
 			(effects
@@ -26738,7 +26738,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW3"
-			(at 1.27 -2.304819 0)
+			(at -3.203334 4.335181 0)
 			(layer "F.SilkS")
 			(uuid "f2f84246-93a1-4857-8a6b-a692bfadd28f")
 			(effects
@@ -26785,7 +26785,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27952,7 +27952,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW4"
-			(at 1.246191 -2.304819 0)
+			(at -3.250952 4.358991 0)
 			(layer "F.SilkS")
 			(uuid "be525194-fccf-4f9b-85b6-e874dd0fe98f")
 			(effects
@@ -27999,7 +27999,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28216,7 +28216,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J21"
-			(at 2.52119 -3.18518 0)
+			(at 7.77119 -3.18518 0)
 			(layer "F.SilkS")
 			(uuid "6dadd261-5b6d-42a3-b74d-04d00027b067")
 			(effects
@@ -28510,7 +28510,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J12"
-			(at 2.56881 -3.094819 0)
+			(at 7.81881 -3.094819 0)
 			(layer "F.SilkS")
 			(uuid "4d42821a-1b98-494b-865c-d067dd43a1b4")
 			(effects
@@ -30116,7 +30116,7 @@
 		(descr "Molex Micro-Fit 3.0 Connector System, 43045-0412 (compatible alternatives: 43045-0413, 43045-0414), 2 Pins per row (http://www.molex.com/pdm_docs/sd/430450212_sd.pdf)")
 		(tags "connector Molex Micro-Fit_3.0 vertical")
 		(property "Reference" "J2"
-			(at -4.886666 1.965181 0)
+			(at 1.52381 7.495181 0)
 			(layer "F.SilkS")
 			(uuid "1cf5e678-4adb-4f46-a079-ca87d3127a46")
 			(effects
@@ -30558,7 +30558,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J20"
-			(at 2.521191 -3.18518 0)
+			(at 7.771191 -3.18518 0)
 			(layer "F.SilkS")
 			(uuid "2c98f7be-f955-42de-acca-69dac88782dd")
 			(effects
@@ -31981,7 +31981,7 @@
 		(descr "Switch NKK G1xJP http://www.nkkswitches.com/pdf/gwillum.pdf")
 		(tags "SWITCH TOGGLE ILLUM SPDT NKK")
 		(property "Reference" "SW1"
-			(at 1.27 -2.304819 0)
+			(at -3.203333 0.835181 0)
 			(layer "F.SilkS")
 			(uuid "f507c3f1-0567-4411-9c6c-d156e1ae92fe")
 			(effects
@@ -32028,7 +32028,7 @@
 				)
 			)
 		)
-		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JP) : haut = Auto, centre = 0, bas = 1"
+		(property "MPN" "inverseur a levier ON-OFF-ON (ex. NKK G13JPCF) : vers broche 3 = Auto, centre = 0, vers broche 1 = 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -36059,7 +36059,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J19"
-			(at 2.52119 -3.18518 0)
+			(at 7.77119 -3.18518 0)
 			(layer "F.SilkS")
 			(uuid "5540ac50-8751-494f-8106-657b37e921b6")
 			(effects
@@ -38537,7 +38537,7 @@
 		(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Angled || order number: 1757242 12A || order number: 1923869 16A (HC)")
 		(tags "phoenix_contact connector MSTBA_01x02_G_5.08mm")
 		(property "Reference" "J17"
-			(at 2.545 -3.18518 0)
+			(at 9.724819 3.999999 90)
 			(layer "F.SilkS")
 			(uuid "de64e28b-a27a-45c0-8f8d-328da74f70bd")
 			(effects
@@ -38825,6 +38825,386 @@
 		)
 	)
 	(gr_line
+		(start 1 67)
+		(end 3 67)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "8f1cd2b8-5e69-456d-89dd-2dad73797f71")
+	)
+	(gr_line
+		(start 1 148)
+		(end 3 148)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b54c9b32-a713-49c0-90d8-ea4daba67eb3")
+	)
+	(gr_line
+		(start 85.5 148)
+		(end 87.5 148)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "345689bb-118d-42c0-8cfe-431dbb935437")
+	)
+	(gr_line
+		(start 88.5 148)
+		(end 89 148)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d62e7f98-25f2-4622-b47b-c8cd68fb82a6")
+	)
+	(gr_line
+		(start 89 129)
+		(end 89 131)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "46a0c7de-9b9b-4ac2-98b4-5a3aceccb920")
+	)
+	(gr_line
+		(start 89 132)
+		(end 89 134)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "445c0a48-a8e8-43a6-bc58-ba1363f4fbae")
+	)
+	(gr_line
+		(start 89 135)
+		(end 89 137)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d23df70d-a78d-4c64-9d06-af91d8151655")
+	)
+	(gr_line
+		(start 89 138)
+		(end 89 140)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6d0b3324-91a0-4bfc-88a8-c3e3acfe6d1c")
+	)
+	(gr_line
+		(start 89 141)
+		(end 89 143)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "ada416f3-e43f-48c2-902f-0b388c148d22")
+	)
+	(gr_line
+		(start 89 144)
+		(end 89 146)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "3571b475-b377-4131-aab1-5c10a4ff77d0")
+	)
+	(gr_line
+		(start 89 147)
+		(end 89 147.5)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "5e823852-af86-4068-8ef2-f4e8f16df5c6")
+	)
+	(gr_line
+		(start 92 0.8)
+		(end 92 2.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "ce5d5258-519b-46e2-8e9f-aefeb32ea4b9")
+	)
+	(gr_line
+		(start 92 3.8)
+		(end 92 5.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "5afb914f-553e-4913-a40d-9e514f6df404")
+	)
+	(gr_line
+		(start 92 6.8)
+		(end 92 8.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b2f152d5-8f29-4443-b659-78b1877959f1")
+	)
+	(gr_line
+		(start 92 9.8)
+		(end 92 11.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "fe13cbc8-5370-4a65-9540-d9814178cac0")
+	)
+	(gr_line
+		(start 92 12.8)
+		(end 92 14.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "19f89945-59bc-40a1-996e-046f58ec15ab")
+	)
+	(gr_line
+		(start 92 15.8)
+		(end 92 17.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "31af582d-7a98-4862-a906-be1f88943dd4")
+	)
+	(gr_line
+		(start 92 18.8)
+		(end 92 20.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d90f8ee5-301a-496a-bf05-fd975a36a145")
+	)
+	(gr_line
+		(start 92 21.8)
+		(end 92 23.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d5e0f092-0be4-44da-93ce-9a59af84e731")
+	)
+	(gr_line
+		(start 92 24.8)
+		(end 92 26.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "cc264654-9bef-409e-ae15-d4f80f5b833f")
+	)
+	(gr_line
+		(start 92 27.8)
+		(end 92 29.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a4d30379-b4e3-4e71-ad52-528626b87be0")
+	)
+	(gr_line
+		(start 92 30.8)
+		(end 92 32.799999)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "aee957ea-4f84-4c73-a3d3-c04be69ea79e")
+	)
+	(gr_line
+		(start 92 33.8)
+		(end 92 35.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "2e1a2dcc-61a7-40c9-9d1f-ef8a0586294d")
+	)
+	(gr_line
+		(start 92 36.8)
+		(end 92 38.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "008f0c4d-59f6-4592-be8f-1a9f02f21443")
+	)
+	(gr_line
+		(start 92 39.8)
+		(end 92 41.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a5510106-fc69-4ffe-9f58-e2f71f9adfb5")
+	)
+	(gr_line
+		(start 92 42.8)
+		(end 92 44.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "56eab668-a96e-456c-ab7e-e2c9d68907e7")
+	)
+	(gr_line
+		(start 92 45.8)
+		(end 92 47.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "5e3c2c1c-b3e3-4f18-84d2-045fc1c5465c")
+	)
+	(gr_line
+		(start 92 48.8)
+		(end 92 50.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "883d704f-65a9-4136-bac2-12af77cb43fd")
+	)
+	(gr_line
+		(start 92 51.8)
+		(end 92 53.4)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6c7a595f-b6ee-4082-bc76-f1f7e0494f04")
+	)
+	(gr_line
+		(start 101.5 27.8)
+		(end 114 27.8)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "7d4e4f09-5821-4c77-8379-aaa143ab2b1f")
+	)
+	(gr_line
+		(start 127 160.392)
+		(end 133 150)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b5ea31a4-42f1-422e-9274-d1624a94499b")
+	)
+	(gr_line
+		(start 131.919999 156.2352)
+		(end 133.72 155.81952)
+		(stroke
+			(width 0.35)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "02590452-f41b-4698-84b5-e7ea06a8fe90")
+	)
+	(gr_line
+		(start 132.639999 158.93712)
+		(end 131.8 157.69008)
+		(stroke
+			(width 0.3)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "65173f32-873a-4e0a-8e95-be33cb31c95d")
+	)
+	(gr_line
+		(start 132.639999 158.93712)
+		(end 133.72 157.794)
+		(stroke
+			(width 0.3)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f915c2ba-7ff4-494e-a593-b15da5d33bd1")
+	)
+	(gr_line
+		(start 133 150)
+		(end 139 160.392)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d87c215e-9803-4f73-b7af-9d2174d3bb92")
+	)
+	(gr_line
+		(start 133.72 152.90976)
+		(end 131.919999 156.2352)
+		(stroke
+			(width 0.35)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "bb13a1ba-bebf-40e1-acf8-34299c79cf2b")
+	)
+	(gr_line
+		(start 133.72 155.81952)
+		(end 132.639999 158.93712)
+		(stroke
+			(width 0.35)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d87a3449-b829-4dc9-8b85-0a86aef0036e")
+	)
+	(gr_line
+		(start 139 160.392)
+		(end 127 160.392)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "bbff0159-869e-42cb-aed6-663deb0a8fde")
+	)
+	(gr_line
 		(start 0 0)
 		(end 145 0)
 		(stroke
@@ -38863,6 +39243,1084 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "8343e32e-3a0e-498e-b782-9da26e6d09ad")
+	)
+	(gr_text "0"
+		(at 6.819999 127.04 0)
+		(layer "F.SilkS")
+		(uuid "e375d699-2872-4c4e-ad11-03ee751b53bc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 6.92 14.2 0)
+		(layer "F.SilkS")
+		(uuid "895b8039-d50a-4ff9-80fd-5aacf704254f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 8.5 200.9 0)
+		(layer "F.SilkS")
+		(uuid "7d3889d5-ba86-475c-9ef2-5cd3fa0fa9e0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 10.23 83.12 0)
+		(layer "F.SilkS")
+		(uuid "d29ee0f8-b145-4366-bd35-d4ebd6686002")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 10.27 131.88 0)
+		(layer "F.SilkS")
+		(uuid "9e412e14-66e1-4bf9-973e-fa36d38f9399")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 12 14.2 0)
+		(layer "F.SilkS")
+		(uuid "627ae7db-b3ce-4d44-a74f-05bf2f90d4aa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 13.58 200.9 0)
+		(layer "F.SilkS")
+		(uuid "ba7ba284-0f8d-4d94-b7ac-0577f468b52e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 13.68 87.96 0)
+		(layer "F.SilkS")
+		(uuid "c65eb4ef-b9ec-4f1e-a65d-12e02a69a97f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 20.42 127.04 0)
+		(layer "F.SilkS")
+		(uuid "be9194de-cba3-4eb7-9bde-d2b80a65f9b2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 20.52 14.2 0)
+		(layer "F.SilkS")
+		(uuid "ec6375ac-ec4c-4564-8444-ecbd088d2de6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 22.1 200.9 0)
+		(layer "F.SilkS")
+		(uuid "f105b700-4058-40da-9bae-2db247982a65")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 23.83 83.12 0)
+		(layer "F.SilkS")
+		(uuid "1041e52f-9c22-4dec-bae3-fb32845cc42a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 23.87 131.88 0)
+		(layer "F.SilkS")
+		(uuid "fb81cb25-bd1f-4f61-8edc-96474f5da91f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 25.6 14.2 0)
+		(layer "F.SilkS")
+		(uuid "9d26a815-04fe-43f7-8507-2f8924b00165")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 27.18 200.9 0)
+		(layer "F.SilkS")
+		(uuid "5ebb38a7-8b34-4686-9b53-b778b990e7c2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 27.279999 87.96 0)
+		(layer "F.SilkS")
+		(uuid "f3a601fc-10d8-4236-954c-d9839a22b46e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 34.019999 127.04 0)
+		(layer "F.SilkS")
+		(uuid "22ab13c0-f9c1-45b5-9306-11f596844a85")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 34.12 14.2 0)
+		(layer "F.SilkS")
+		(uuid "e1deaccb-aeee-49ce-aca3-97dba141eba8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 35.7 200.9 0)
+		(layer "F.SilkS")
+		(uuid "dbeeae89-5906-4149-b0a1-1c08ed4188d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 37.43 83.12 0)
+		(layer "F.SilkS")
+		(uuid "98fee4f4-7e18-47a5-94eb-abecd1feacd8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 37.47 131.88 0)
+		(layer "F.SilkS")
+		(uuid "94b434fb-e20f-4a59-a6e7-cbe1348a4983")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 39.2 14.2 0)
+		(layer "F.SilkS")
+		(uuid "3c7506af-c601-43c3-b848-4945ab9d56d4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 40.78 200.9 0)
+		(layer "F.SilkS")
+		(uuid "e8567fef-2cb3-4274-b0ac-e068b3ea6725")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 40.88 87.96 0)
+		(layer "F.SilkS")
+		(uuid "b32c5665-615e-4ad2-898d-5d602d2131a6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 47.62 127.04 0)
+		(layer "F.SilkS")
+		(uuid "43f7bb42-3e40-4758-a982-c544803b2910")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 47.72 14.2 0)
+		(layer "F.SilkS")
+		(uuid "387cca52-6473-403f-b5bc-2ee51ea3492a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 49.3 200.9 0)
+		(layer "F.SilkS")
+		(uuid "a7a0544c-3966-4349-975b-dd13643036fb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 51.03 83.12 0)
+		(layer "F.SilkS")
+		(uuid "c647fa95-cc89-4d49-be6f-1fcf587c158a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 51.07 131.88 0)
+		(layer "F.SilkS")
+		(uuid "1c403ca0-1b85-4982-8178-914c9dd41e7c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 52.8 14.2 0)
+		(layer "F.SilkS")
+		(uuid "49fcd0e7-3a5d-48f5-93b2-472a3fa350b8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 54.38 200.9 0)
+		(layer "F.SilkS")
+		(uuid "8f2bca3b-d4f0-459a-b6de-0c7d60d39e13")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 54.48 87.96 0)
+		(layer "F.SilkS")
+		(uuid "abebdd16-c4e6-4862-9884-03f86e0f8f29")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 61.22 127.04 0)
+		(layer "F.SilkS")
+		(uuid "fd9f1da3-7240-4717-87cd-abcdab1108cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 61.32 14.2 0)
+		(layer "F.SilkS")
+		(uuid "e7526d4e-e6c7-4a13-b371-100d56e67ffd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 62.9 200.9 0)
+		(layer "F.SilkS")
+		(uuid "162c86ba-5913-4283-94fa-58602fbbce90")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 64.629999 83.12 0)
+		(layer "F.SilkS")
+		(uuid "85a884cc-47ec-449d-9d9c-12a9e0e37619")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 64.67 131.88 0)
+		(layer "F.SilkS")
+		(uuid "520bd955-caff-43c5-9d7f-150ad7917df7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 66.4 14.2 0)
+		(layer "F.SilkS")
+		(uuid "eb3d23c6-5920-4a55-b879-554e94f87627")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 67.98 200.9 0)
+		(layer "F.SilkS")
+		(uuid "aa6f1a84-6464-494a-82c8-2c66568162c9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 68.08 87.96 0)
+		(layer "F.SilkS")
+		(uuid "96262a83-5e41-475a-bb20-dea92836eb09")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 74.82 127.04 0)
+		(layer "F.SilkS")
+		(uuid "d0723559-7243-4068-b3b0-f72b2c796b72")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 74.92 14.2 0)
+		(layer "F.SilkS")
+		(uuid "b2e3ceec-02c7-426a-a1b2-ff9ffdd39010")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 76.5 200.9 0)
+		(layer "F.SilkS")
+		(uuid "64d5db14-4922-4595-8ae4-d92579ddec3b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 78.229999 83.12 0)
+		(layer "F.SilkS")
+		(uuid "9481ae18-147f-4c30-a28f-825977616577")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AUTO"
+		(at 78.27 131.88 0)
+		(layer "F.SilkS")
+		(uuid "e53b522e-d762-4296-bb00-94edc13652bb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 80 14.2 0)
+		(layer "F.SilkS")
+		(uuid "30f0ae7a-875f-4d32-855f-a5dfba5d3a58")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 81.58 200.9 0)
+		(layer "F.SilkS")
+		(uuid "2e318bc2-544a-42bc-9637-6815bc75c6fb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0"
+		(at 81.68 87.96 0)
+		(layer "F.SilkS")
+		(uuid "d7f68e9e-1f5f-4e7e-b9ae-81e4ea4b2fd5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "SWD"
+		(at 83 111.2 0)
+		(layer "F.SilkS")
+		(uuid "b6da2559-cd0f-49ca-b6cc-e05f6b98055b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "24V"
+		(at 119.2 8 0)
+		(layer "F.SilkS")
+		(uuid "ff7cd81f-6af6-4ad3-85b9-b097df57f347")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "0V"
+		(at 119.2 11 0)
+		(layer "F.SilkS")
+		(uuid "01afb87e-651f-46e1-b8fd-9424d3f2305e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CANH"
+		(at 134.4 8 0)
+		(layer "F.SilkS")
+		(uuid "3083ed36-701a-4e3b-a2e2-8b1fa86ff1d0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CANL"
+		(at 134.4 11 0)
+		(layer "F.SilkS")
+		(uuid "9d3c7787-8e35-406a-aead-3568928933a2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "TBTS"
+		(at 87.6 138 90)
+		(layer "F.SilkS")
+		(uuid "cba18dbc-323c-4014-ac8f-d09f37713369")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+			)
+		)
+	)
+	(gr_text "230 V~"
+		(at 90.4 138 90)
+		(layer "F.SilkS")
+		(uuid "0570df79-0fa7-49f4-bf53-fcec266aa8f4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+			)
+		)
+	)
+	(gr_text "N° :"
+		(at 99.2 27 0)
+		(layer "F.SilkS")
+		(uuid "f610c64c-d346-432d-9962-2310811c719a")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "Rév. A  -  12/2026"
+		(at 106 23.8 0)
+		(layer "F.SilkS")
+		(uuid "c4a0fb78-8679-4223-87b8-1f9a277e5a8a")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "SECTEUR 230 V~ 50 Hz"
+		(at 115.08 197.6 0)
+		(layer "F.SilkS")
+		(uuid "1f3ea0fb-6ed3-4dd9-8c15-f636b93be0ea")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "LIAISON TBTS"
+		(at 126.5 3.6 0)
+		(layer "F.SilkS")
+		(uuid "b4c2eacf-5015-4a3d-82c5-4dcdf4f64c70")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "COUPER LE SECTEUR"
+		(at 133 172.2 0)
+		(layer "F.SilkS")
+		(uuid "226cd187-5889-44df-9796-8d65ec978160")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "AVANT D'OUVRIR"
+		(at 133 174.4 0)
+		(layer "F.SilkS")
+		(uuid "78edc67d-dc10-41b3-b43d-c37bda4de18b")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "SORTIES : 6 A 250 V~ MAX"
+		(at 87.8 180 90)
+		(layer "F.SilkS")
+		(uuid "a229baef-16f4-41d5-a7cd-4c749812efba")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "SORTIES : 6 A 250 V~ MAX"
+		(at 89.4 30 90)
+		(layer "F.SilkS")
+		(uuid "0a3ba564-63d9-43c8-aae1-f0d4dc14ab82")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "F1 : T 2 A 250 V"
+		(at 105 187.2 90)
+		(layer "F.SilkS")
+		(uuid "ca1956a2-6ddb-48f9-a8fb-3fdcdb8c55b9")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 10.23 92.85 0)
+		(layer "F.SilkS")
+		(uuid "d668caee-c95d-4110-b2ab-e5d9063b12cd")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 10.27 122.15 0)
+		(layer "F.SilkS")
+		(uuid "ae0f5152-888b-43cb-beed-332fb179404a")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 23.83 92.85 0)
+		(layer "F.SilkS")
+		(uuid "b6ff3507-d6d0-4c14-9641-bc2adb9c9e5a")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 23.87 122.15 0)
+		(layer "F.SilkS")
+		(uuid "64f878a3-18db-4a46-8f76-eaffac5f6a60")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 37.43 92.85 0)
+		(layer "F.SilkS")
+		(uuid "f60bfc72-90f9-45e8-85a0-5d28081a57d7")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 37.47 122.15 0)
+		(layer "F.SilkS")
+		(uuid "e8c9b3f1-3ac1-459d-a989-7cd15c7ed9f1")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 51.03 92.85 0)
+		(layer "F.SilkS")
+		(uuid "71929509-b060-48b2-823a-e7eba9bca909")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 51.07 122.15 0)
+		(layer "F.SilkS")
+		(uuid "20e3e4b3-7ed9-41be-b082-53b14976c945")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 64.629999 92.85 0)
+		(layer "F.SilkS")
+		(uuid "f68c8ba5-04c8-4038-ad56-bcbd9cb97e93")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 64.67 122.15 0)
+		(layer "F.SilkS")
+		(uuid "19358df8-331c-4693-ade8-b7f6d17ecb58")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 78.229999 92.85 0)
+		(layer "F.SilkS")
+		(uuid "f3f3af09-fe60-4370-a504-af9cb9404962")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 78.27 122.15 0)
+		(layer "F.SilkS")
+		(uuid "7798a738-b644-4de1-a161-e9dcc14d780d")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "230 V~"
+		(at 90.6 9 90)
+		(layer "F.SilkS")
+		(uuid "e35b7386-0d0d-4977-955e-a3cc77d67b28")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "TBTS"
+		(at 93.5 9 90)
+		(layer "F.SilkS")
+		(uuid "cd2e8d2f-98c2-416c-b95e-0dab1a2ee6ba")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "CARTE DE PUISSANCE"
+		(at 106 21.2 0)
+		(layer "F.SilkS")
+		(uuid "bc053ceb-b4a2-41b9-b032-8a9848540c52")
+		(effects
+			(font
+				(size 1.3 1.3)
+				(thickness 0.195)
+			)
+		)
+	)
+	(gr_text "L"
+		(at 110 200.6 0)
+		(layer "F.SilkS")
+		(uuid "1efa6de3-5b0e-457c-9160-902f96992874")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+			)
+		)
+	)
+	(gr_text "N"
+		(at 115.08 200.6 0)
+		(layer "F.SilkS")
+		(uuid "68a76f2a-8d90-4cb5-a9e5-0201fef492ca")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+			)
+		)
+	)
+	(gr_text "PE"
+		(at 120.16 200.6 0)
+		(layer "F.SilkS")
+		(uuid "0a406099-2bfc-4b18-9d5c-efb7f5a9913d")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+			)
+		)
+	)
+	(gr_text "ECU CHAUFFERIE"
+		(at 106 18 0)
+		(layer "F.SilkS")
+		(uuid "cf1b0625-1567-4452-b46e-daf870426ceb")
+		(effects
+			(font
+				(size 1.8 1.8)
+				(thickness 0.36)
+			)
+		)
+	)
+	(gr_text "Q7"
+		(at 9.46 17 0)
+		(layer "F.SilkS")
+		(uuid "e426c6f6-9433-450a-ba64-879c0664af7b")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q1"
+		(at 11.04 198 0)
+		(layer "F.SilkS")
+		(uuid "82f61419-3075-4926-8930-7983f0af83f2")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q8"
+		(at 23.06 17 0)
+		(layer "F.SilkS")
+		(uuid "cdb142f6-96fe-40eb-9631-2ec43f87f0f3")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q2"
+		(at 24.64 198 0)
+		(layer "F.SilkS")
+		(uuid "2c2fc1aa-eb5d-4bf5-9ae9-c63df89c6d02")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q9"
+		(at 36.66 17 0)
+		(layer "F.SilkS")
+		(uuid "25d14054-21cf-42d3-87d1-0615664e04f3")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q3"
+		(at 38.24 198 0)
+		(layer "F.SilkS")
+		(uuid "22cbd47c-5e6d-4607-b9d1-556da751a7e2")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q10"
+		(at 50.26 17 0)
+		(layer "F.SilkS")
+		(uuid "35ed06c2-c5a2-46a6-9ca8-eaed1b3403e9")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q4"
+		(at 51.84 198 0)
+		(layer "F.SilkS")
+		(uuid "510192dc-e1c6-430e-829b-bf44916b8007")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q11"
+		(at 63.86 17 0)
+		(layer "F.SilkS")
+		(uuid "7646499c-ddd8-4d9c-8991-e32ca8ecbacc")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q5"
+		(at 65.44 198 0)
+		(layer "F.SilkS")
+		(uuid "8ecb44d4-b570-46f1-a4ca-412c2c868d99")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q12"
+		(at 77.46 17 0)
+		(layer "F.SilkS")
+		(uuid "39d5fe20-95e2-4eaf-aae0-824d869aa127")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "Q6"
+		(at 79.039999 198 0)
+		(layer "F.SilkS")
+		(uuid "559261c1-c4fc-48bf-995c-2c4a9661df6a")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "PE"
+		(at 139 201.6 0)
+		(layer "F.SilkS")
+		(uuid "2a6dd310-17ac-494f-9a01-0bfde36bde08")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+			)
+		)
+	)
+	(gr_text "DANGER"
+		(at 133 164 0)
+		(layer "F.SilkS")
+		(uuid "4579da88-b573-4082-b349-908766ccafa5")
+		(effects
+			(font
+				(size 2.5 2.5)
+				(thickness 0.5)
+			)
+		)
+	)
+	(gr_text "230 V~"
+		(at 133 168 0)
+		(layer "F.SilkS")
+		(uuid "7cfd62bd-ff42-4d20-856a-aa116d86e455")
+		(effects
+			(font
+				(size 2.5 2.5)
+				(thickness 0.5)
+			)
+		)
 	)
 	(segment
 		(start 6.5 160)
