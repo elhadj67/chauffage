@@ -199,6 +199,24 @@ Le rétroéclairage s'abaisse à 10 % après 5 min sans action.
 | PE de continuité | Barrette de 6 bornes, sur la paroi du bas |
 | **Total** | **27 bornes + barrette** |
 
+**Chemin des câbles 230 V et liaison TBTS (14/12/2026, modélisé dans `cao/build_v7.py`)** :
+
+| Câbles | Chemin | Presse-étoupe M25 (x, profondeur) |
+|---|---|---|
+| Relais 1 à 3 | Droit vers le bas | Fond gauche (45, 40) |
+| Relais 4 à 6 | Droit vers le bas | Fond milieu (95, 40) |
+| Secteur | Droit vers le bas | Fond droite (145, 40) |
+| Relais 7 à 9 | Goulotte : le long de la paroi haute, puis contre la cloison | Devant gauche (70, 90) |
+| Relais 10 à 12 | Même goulotte | Devant droite (120, 90) |
+| Liaison J2 (puissance) → J1 (entrées), 24 V et CAN FD | Au-dessus de la cloison (profondeur 82 mm), tenue par un cavalier | — |
+
+- **Goulotte G001 / G002** : PC V-0, en L avec couvercle, section utile 9 × 27 mm pour 12 fils (1,5 mm², 2,5 mm² possible). Fixée à la cloison par 3 vis M4 **en polyamide** ; la déposer avant la carte de puissance.
+- **Aucun fil 230 V en haut à droite de la carte de puissance** : cette zone (J2, alimentation basse tension) est en TBTS.
+- **Liaison TBTS sous gaine** (4 × 0,5 mm², 300/500 V) : c'est le seul câble qui franchit la cloison et il passe à 11 mm des fils 230 V.
+- Gaines extérieures dénudées seulement après le presse-étoupe ; un collier à chaque entrée de goulotte et sur les embases du bas, pour qu'un fil débranché ne puisse pas bouger.
+- **Distance 230 V / TBTS, objectif 8 mm : tenu partout.** Le minimum est de 9,3 mm, entre le fil de Q7 et le levier de SW1, à travers la paroi de la goulotte. Détail dans `cao/V7/CONTROLE_V7.txt`. Ces distances supposent les fils en place ; la conformité à l'EN 60730-1 reste à valider par un laboratoire.
+- Trois câbles par M25 : joints à 3 passages, à choisir selon le diamètre des câbles.
+
 Le **plan de câblage** borne par borne s'obtient avec `make cablagebox SITE=…` : les modules @1 à @6 sont les borniers du coffret, les adresses suivantes sont les modules d'extension. Repérage sérigraphié : UI1…UI16, DI1…DI16, Q1…Q12, AO1…AO4.
 
 ## 7. Sécurité électrique et normes
@@ -245,7 +263,7 @@ Pour comparaison : la solution sur rail DIN pour Transvaal revenait à environ 5
 
 - RA8D1 **R7FA8D1AHECBD** : disponibilité, prix, brochage final (FSP Configurator), niveau de certification de sécurité ; contrôle des soudures BGA par radiographie chez l'assembleur.
 - Couple carte-à-carte CPU / façade : **Harwin M50-3101045 (CPU, J7) et M50-3601042 (façade, J1)**, décidé le 14/12/2026 ; stock à confirmer. Référence du faisceau de charnière.
-- Chemin des fils des relais 7 à 12, du haut de la carte de puissance vers les presse-étoupes du bas (attaches à prévoir, à l'écart de la TBTS).
+- Joints M25 à 3 passages (diamètre des câbles 3G1,5 à vérifier), goulotte 230 V (pièce à faire), barrette PE (pas encore placée dans la CAO).
 - Fournisseur de l'écran 7" (luminosité, tactile, longévité).
 - Coffret : sur mesure aux cotes V4 (380 × 280 × 160 mm), ou coffret du commerce proche (Fibox CAB PC 304018 T, 400 × 300 × 180 mm) pour les prototypes.
 - Distances d'isolement selon EN 60730-1 ; choix des relais (isolation renforcée, courant d'appel des pompes).

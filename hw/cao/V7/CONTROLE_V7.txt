@@ -1,6 +1,6 @@
 CONTRÔLE AUTOMATIQUE — COFFRET V7
 ========================================
-Pièces : 218
+Pièces : 240
 
 Interférences porte fermée :
   aucune collision
@@ -31,6 +31,51 @@ Jeux principaux :
   Carte TBTS -> cloison (mm)                          8.5
   Carte 230 V -> cloison (mm)                         8.5
   Compression du joint (%)                           30.0
+
+Distance entre le 230 V (fils, fiches) et la TBTS, objectif 8 mm :
+  tenu partout
+  W07      -> H.SW1       9.3 mm   dans l'air
+  W09      -> W20        11.4 mm   dans l'air
+  W12      -> W20        11.4 mm   dans l'air
+  W10      -> H.SW1      12.2 mm   dans l'air
+  W08      -> H.SW1      17.3 mm   dans l'air
+  W11      -> H.SW1      19.1 mm   dans l'air
+  H.FJ11   -> E001       26.0 mm   cloison entre les deux
+  H.FJ17   -> E001       27.2 mm   cloison entre les deux
+  H.FJ22   -> H.F2       28.3 mm   dans l'air
+  W01      -> T.FX6      28.6 mm   cloison entre les deux
+  H.FJ12   -> E001       39.6 mm   cloison entre les deux
+  H.FJ18   -> E001       39.8 mm   cloison entre les deux
+  H.FJ21   -> H.C22      39.9 mm   dans l'air
+  W02      -> T.FX6      39.9 mm   cloison entre les deux
+  W03      -> T.FX6      44.3 mm   cloison entre les deux
+  H.FJ19   -> W20        46.4 mm   dans l'air
+  H.FJ20   -> W20        46.4 mm   dans l'air
+  H.FJ13   -> E001       53.2 mm   cloison entre les deux
+  H.FJ14   -> E001       66.8 mm   cloison entre les deux
+  W04      -> E001       68.4 mm   cloison entre les deux
+  W00      -> COM2       73.3 mm   dans l'air
+  H.FJ15   -> H.D7       79.3 mm   dans l'air
+  H.FJ16   -> H.D8       79.3 mm   dans l'air
+  W05      -> E011       80.3 mm   dans l'air
+  W06      -> E011       80.3 mm   dans l'air
+  H.FJ1    -> COM2       82.4 mm   dans l'air
+
+Longueur des fils, de la fiche à la paroi du bas (mm, sans le mou) :
+  secteur      38
+  Q1           38
+  Q2           44
+  Q3           46
+  Q4           41
+  Q5           42
+  Q6           43
+  Q7          346
+  Q8          363
+  Q9          387
+  Q10         445
+  Q11         462
+  Q12         490
+  liaison     420   (TBTS, J2 puissance -> J1 entrées)
 
 Masses estimées (PC/ABS 1,18 g/cm3) :
   coque 1036 g, porte 213 g, panneau 268 g

@@ -1,7 +1,7 @@
 ﻿Repere;Designation;Famille;Groupe;X_mm;Y_mm;Z_mm;Volume_cm3;Notes
 M001;COQUE_FOND_PC_ABS;Enveloppe;base;396.0;340.0;136.0;878.2;"PC/ABS UL94 V-0 ; parois et fond 3 mm ; gorge joint 4x4 ; dépouilles à ajouter (1° mini)"
 J001;JOINT_CORDON_4x5;Etancheite;base;376.0;276.0;5.0;25.5;"Cordon continu, angles R>=6 ; dépasse de 1 mm, compressé 1,5 mm par la nervure (30 %)"
-I001;CLOISON_ISOLANTE;Isolation;base;3.0;273.0;70.0;57.3;"PC V-0 GWFI 850 °C ; x 15,5..18,5 ; Z 3..73 ; distances 230 V/TBTS à justifier"
+I001;CLOISON_ISOLANTE;Isolation;base;3.0;273.0;70.0;57.2;"PC V-0 GWFI 850 °C ; x 15,5..18,5 ; Z 3..73 ; distances 230 V/TBTS à justifier"
 E001;PCB_TBT_185x215;Electronique;base;185.0;215.0;1.6;63.6;"Carte d'entrées ; bord bas Y=-98 (39 mm de câblage)"
 E002;PCB_230V_145x215;Electronique;base;145.0;215.0;1.6;49.9;Carte de puissance
 T.C1;CONDENSATEUR_CHIMIQUE;Electronique;base;11.4;8.1;10.5;1.0;
@@ -101,6 +101,28 @@ H.SW6;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B
 H.SW7;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
 H.SW8;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
 H.SW9;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+G001;GOULOTTE_230V_RELAIS_7_A_12;Isolation;base;93.5;235.5;67.0;27.1;"PC V-0 GWFI 850 °C, paroi 1,2 mm, section utile 9 x 27 mm ; 12 fils ; à déposer avant la carte de puissance"
+G002;COUVERCLE_GOULOTTE;Isolation;base;93.5;235.5;1.2;4.4;PC V-0, clipsé ou collé par points
+G011;VIS_ECROU_M4_POLYAMIDE;Fixation;base;8.0;8.0;8.0;0.2;"Polyamide, jamais de vis métallique à travers la cloison ; tête plate côté goulotte"
+G012;VIS_ECROU_M4_POLYAMIDE;Fixation;base;8.0;8.0;8.0;0.2;"Polyamide, jamais de vis métallique à travers la cloison ; tête plate côté goulotte"
+G013;VIS_ECROU_M4_POLYAMIDE;Fixation;base;8.0;8.0;8.0;0.2;"Polyamide, jamais de vis métallique à travers la cloison ; tête plate côté goulotte"
+W07;FILS_RELAIS_Q7;Cablage;base;47.6;262.5;57.1;8.9;"Ø 4 mm sur isolant ; 346 mm de la fiche à la paroi, sans le mou"
+W08;FILS_RELAIS_Q8;Cablage;base;52.2;262.5;61.7;9.4;"Ø 4 mm sur isolant ; 363 mm de la fiche à la paroi, sans le mou"
+W09;FILS_RELAIS_Q9;Cablage;base;52.2;262.5;61.7;9.9;"Ø 4 mm sur isolant ; 387 mm de la fiche à la paroi, sans le mou"
+W10;FILS_RELAIS_Q10;Cablage;base;101.9;266.8;57.1;11.4;"Ø 4 mm sur isolant ; 445 mm de la fiche à la paroi, sans le mou"
+W11;FILS_RELAIS_Q11;Cablage;base;106.5;266.8;61.7;11.9;"Ø 4 mm sur isolant ; 462 mm de la fiche à la paroi, sans le mou"
+W12;FILS_RELAIS_Q12;Cablage;base;106.5;266.8;61.7;12.5;"Ø 4 mm sur isolant ; 490 mm de la fiche à la paroi, sans le mou"
+W01;FILS_RELAIS_Q1;Cablage;base;13.5;29.4;23.6;1.1;"Ø 4 mm sur isolant ; 38 mm de la fiche à la paroi, sans le mou"
+W02;FILS_RELAIS_Q2;Cablage;base;17.8;29.4;28.2;1.2;"Ø 4 mm sur isolant ; 44 mm de la fiche à la paroi, sans le mou"
+W03;FILS_RELAIS_Q3;Cablage;base;26.8;29.4;28.2;1.3;"Ø 4 mm sur isolant ; 46 mm de la fiche à la paroi, sans le mou"
+W04;FILS_RELAIS_Q4;Cablage;base;22.7;29.4;23.6;1.2;"Ø 4 mm sur isolant ; 41 mm de la fiche à la paroi, sans le mou"
+W05;FILS_RELAIS_Q5;Cablage;base;13.7;29.4;28.2;1.2;"Ø 4 mm sur isolant ; 42 mm de la fiche à la paroi, sans le mou"
+W06;FILS_RELAIS_Q6;Cablage;base;17.6;29.4;28.2;1.2;"Ø 4 mm sur isolant ; 43 mm de la fiche à la paroi, sans le mou"
+W00;FILS_SECTEUR_L_N_PE;Cablage;base;16.6;29.4;23.6;1.6;"Ø 4 mm sur isolant ; 38 mm de la fiche à la paroi, sans le mou"
+EC01;EMBASE_COLLIER_19x19;Fixation;base;19.0;19.0;5.0;1.8;"Embase adhésive et collier ; retient les fils 230 V du bas si une fiche se débranche"
+EC02;EMBASE_COLLIER_19x19;Fixation;base;19.0;19.0;5.0;1.8;"Embase adhésive et collier ; retient les fils 230 V du bas si une fiche se débranche"
+W20;CABLE_LIAISON_TBTS_J2_J1;Cablage;base;325.6;10.0;51.4;12.3;"4 x 0,5 mm² sous gaine, 300/500 V, Ø 6 mm ; 24 V et CAN FD ; passe au-dessus de la cloison"
+G003;CAVALIER_CLOISON_PASSE_CABLE;Fixation;base;6.2;14.0;25.0;1.4;"PC V-0, collé sur la cloison côté TBTS ; maintient la liaison à distance de la goulotte"
 PLD1;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
 PLD2;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
 PLD3;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;34.0;18.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3

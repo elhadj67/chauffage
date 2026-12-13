@@ -287,6 +287,117 @@ for ref, c in CARTES["puissance"]["composants"].items():
         add(f"H.{ref}", "COMMUTATEUR_FORCAGE", corps, "base", "black", "Electronique",
             "E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)")
 
+# ---------------------------------------------------------------- câblage 230 V et liaison TBTS
+# Relais 7 à 12 : des fiches verticales, les fils montent dans une goulotte isolante en L : collecteur le long de la
+# paroi haute, puis descente contre la cloison, et sortie vers les presse-étoupes de devant. Le coin haut droit de
+# la carte de puissance est en TBTS (J2) : aucun fil 230 V de ce côté.
+FIL = 4.0                                      # diamètre sur isolant, 2,5 mm² souple (3,4 en 1,5 mm²)
+GZ0, GZ1, GE = 40.0, 70.0, 1.2                 # goulotte : Z bas, Z haut, paroi
+GX = (18.5, 30.0)                              # descente, contre la cloison
+GY = (120.0, 131.5)                            # collecteur
+GBAS, GDROITE = -104.0, 112.0                  # extrémités
+CHEMIN = {}                                    # longueur de chaque fil
+
+
+def pave(x0, x1, y0, y1, z0, z1):
+    return box(x1 - x0, y1 - y0, z1 - z0, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
+
+
+def fil(pts, d=FIL):
+    """Fil en ligne brisée : cylindres et sphères aux coins (les rayons de cintrage ne sont pas modélisés)."""
+    s = []
+    for p, q in zip(pts, pts[1:]):
+        v = cq.Vector(*q) - cq.Vector(*p)
+        s.append(cq.Solid.makeCylinder(d / 2, v.Length, cq.Vector(*p), v))
+    s += [cq.Solid.makeSphere(d / 2, cq.Vector(*p), cq.Vector(0, 0, 1), -90, 90, 360) for p in pts[1:-1]]
+    return s, sum((cq.Vector(*q) - cq.Vector(*p)).Length for p, q in zip(pts, pts[1:]))
+
+
+def grille(n):
+    """Positions de n fils dans le passage d'un presse-étoupe."""
+    return [((i % 3 - 1) * 4.6, (i // 3 - 0.5) * 4.6) for i in range(n)]
+
+
+goulotte = pave(GX[0], GX[1], GBAS, GY[1], GZ0, GZ1).union(pave(GX[0], GDROITE, GY[0], GY[1], GZ0, GZ1))
+goulotte = goulotte.cut(pave(GX[0] + GE, GX[1] - GE, GBAS - 1, GY[1] - GE, GZ0 + GE, GZ1 + 1)).cut(
+    pave(GX[0] + GE, GDROITE - GE, GY[0] + GE, GY[1] - GE, GZ0 + GE, GZ1 + 1))
+goulotte = goulotte.union(pave(GDROITE - 8, GDROITE, 122, 130, T, GZ0 + GE))          # pied posé sur le fond
+fils_hauts = []
+for k in range(7, 13):
+    c = CARTES["puissance"]["composants"][f"J{10 + k}"]
+    for X, Y in sorted(c["pth"]):
+        fils_hauts.append((k, *xy_hv(X, Y)))
+fils_hauts.sort(key=lambda f: f[1])
+for k, x, y in fils_hauts:                     # encoches d'entrée du collecteur
+    goulotte = goulotte.cut(pave(x - 2.3, x + 2.3, GY[0] - 1, GY[0] + GE + 1, GZ0 + GE, GZ1 + 1))
+VISG = [(y, 55.0) for y in (95, 0, -95)]       # vis M4 en polyamide, goulotte sur cloison
+TROUS_CLOISON = None
+for y, z in VISG:
+    t = cq.Workplane().add(cq.Solid.makeCylinder(2.1, 12, cq.Vector(12, y, z), cq.Vector(1, 0, 0)))
+    goulotte = goulotte.cut(t)
+    TROUS_CLOISON = t if TROUS_CLOISON is None else TROUS_CLOISON.union(t)
+cloison = next(p for p in parts if p["code"] == "I001")
+cloison["solid"] = cq.Workplane().add(cloison["solid"]).cut(TROUS_CLOISON).val()
+add("G001", "GOULOTTE_230V_RELAIS_7_A_12", goulotte, "base", "barrier", "Isolation",
+    "PC V-0 GWFI 850 °C, paroi 1,2 mm, section utile 9 x 27 mm ; 12 fils ; à déposer avant la carte de puissance")
+couv = pave(GX[0], GX[1], GBAS, GY[1], GZ1, GZ1 + GE).union(pave(GX[0], GDROITE, GY[0], GY[1], GZ1, GZ1 + GE))
+add("G002", "COUVERCLE_GOULOTTE", couv, "base", "barrier", "Isolation", "PC V-0, clipsé ou collé par points")
+for i, (y, z) in enumerate(VISG, 1):
+    vis = cq.Solid.makeCylinder(2.0, 8, cq.Vector(11.9, y, z), cq.Vector(1, 0, 0))
+    ecrou = cq.Solid.makeCylinder(4.0, 3.2, cq.Vector(12.3, y, z), cq.Vector(1, 0, 0))
+    add(f"G01{i}", "VIS_ECROU_M4_POLYAMIDE", cq.Workplane().add(vis).union(cq.Workplane().add(ecrou)), "base", "led",
+        "Fixation", "Polyamide, jamais de vis métallique à travers la cloison ; tête plate côté goulotte")
+
+ZF = ZC + 12 + FICHE_HV                        # haut des fiches verticales
+paquets, n_pe = {}, {70: 0, 120: 0}
+for i, (k, x, y) in enumerate(fils_hauts):
+    rang, ext = i % 6, i // 6                  # les 6 fils de gauche à l'intérieur du coude, les autres à l'extérieur
+    z = GZ0 + GE + 2.4 + rang * 4.4
+    xc, yc = (GX[0] + GE + 6.7, GY[0] + GE + 2.4) if ext == 0 else (GX[0] + GE + 2.4, GY[0] + GE + 6.7)
+    xg = 70 if k <= 9 else 120
+    dx, dz = grille(6)[n_pe[xg]]
+    n_pe[xg] += 1
+    s, lg = fil([(x, y, ZF), (x, y, z), (x, yc, z), (xc, yc, z), (xc, GBAS - 6, z), (xg + dx, -YI + 6, 90 + dz),
+                 (xg + dx, -YI + 0.1, 90 + dz)])
+    paquets.setdefault(k, []).extend(s)
+    CHEMIN.setdefault(k, []).append(lg)
+for k in range(1, 7):                          # relais 1 à 6 et secteur : droit vers les presse-étoupes du fond
+    xg, base_i = (45, (k - 1) * 2) if k <= 3 else (95, (k - 4) * 2)
+    for j, (X, Y) in enumerate(sorted(CARTES["puissance"]["composants"][f"J{10 + k}"]["pth"])):
+        x, _ = xy_hv(X, Y)
+        dx, dz = grille(6)[base_i + j]
+        s, lg = fil([(x, bouts["hv_bas"], ZC + 7.5), (x, bouts["hv_bas"] - 5, ZC + 7.5), (xg + dx, -YI + 6, 40 + dz),
+                     (xg + dx, -YI + 0.1, 40 + dz)])
+        paquets.setdefault(k, []).extend(s)
+        CHEMIN.setdefault(k, []).append(lg)
+for j, (X, Y) in enumerate(sorted(CARTES["puissance"]["composants"]["J1"]["pth"])):
+    x, _ = xy_hv(X, Y)
+    dx, dz = grille(3)[j]
+    s, lg = fil([(x, bouts["hv_bas"], ZC + 7.5), (x, bouts["hv_bas"] - 5, ZC + 7.5), (145 + dx, -YI + 6, 40 + dz),
+                 (145 + dx, -YI + 0.1, 40 + dz)])
+    paquets.setdefault(0, []).extend(s)
+    CHEMIN.setdefault(0, []).append(lg)
+for k, s in paquets.items():
+    nom = "FILS_SECTEUR_L_N_PE" if k == 0 else f"FILS_RELAIS_Q{k}"
+    add(f"W{k:02d}", nom, cq.Compound.makeCompound(s), "base", "hv", "Cablage",
+        f"Ø {FIL:.0f} mm sur isolant ; {max(CHEMIN[k]):.0f} mm de la fiche à la paroi, sans le mou")
+for i, (x, y) in enumerate(((70, -116), (128, -116)), 1):
+    add(f"EC0{i}", "EMBASE_COLLIER_19x19", box(19, 19, 5, x, y, T + 2.5), "base", "black", "Fixation",
+        "Embase adhésive et collier ; retient les fils 230 V du bas si une fiche se débranche")
+
+# Liaison TBTS entre les deux cartes (24 V, CAN FD) : seul câble qui franchit la cloison, par-dessus
+ZL, YL = 82.0, 107.0
+zj, zt = CARTES["puissance"]["composants"]["J2"]["zone"], CARTES["tbts"]["composants"]["J1"]["zone"]
+xa, ya = xy_hv((zj[0] + zj[1]) / 2, (zj[2] + zj[3]) / 2)
+xb, yb = xy_tbt((zt[0] + zt[1]) / 2, (zt[2] + zt[3]) / 2)
+s, LIAISON = fil([(xa, ya, ZC + 23), (xa, ya, ZL), (xa, YL, ZL), (xb, YL, ZL), (xb, yb, ZL), (xb, yb, ZC + 23)], 6.0)
+add("W20", "CABLE_LIAISON_TBTS_J2_J1", cq.Compound.makeCompound(s), "base", "lv", "Cablage",
+    "4 x 0,5 mm² sous gaine, 300/500 V, Ø 6 mm ; 24 V et CAN FD ; passe au-dessus de la cloison")
+cavalier = pave(13.3, 18.3, YL - 7, YL + 7, 73, ZL + 5).union(pave(12.1, 15.5, YL - 7, YL + 7, 62, 73.5)).cut(
+    cq.Workplane().add(cq.Solid.makeCylinder(3.1, 12, cq.Vector(10, YL, ZL), cq.Vector(1, 0, 0))))
+add("G003", "CAVALIER_CLOISON_PASSE_CABLE", cavalier, "base", "barrier", "Fixation",
+    "PC V-0, collé sur la cloison côté TBTS ; maintient la liaison à distance de la goulotte")
+
 # ---------------------------------------------------------------- plaquettes de jonction (prototype imprimé)
 # À cheval sur les lignes de coupe X=0 / Y=0 des quadrants imprimés (section.py), 2 trous M3 ;
 # les trous correspondants sont à percer dans les morceaux imprimés. Sans objet en injection.
@@ -520,6 +631,8 @@ n = len(parts)
 for i in range(n):
     for j in range(i + 1, n):
         a, b = parts[i], parts[j]
+        if a["family"] == b["family"] == "Cablage" and "W20" not in (a["code"], b["code"]):
+            continue                           # fils 230 V entre eux : souples, se rangent au montage
         v = inter(a["solid"], b["solid"])
         if v > 0.5 or v != v:
             key = (a["code"], b["code"])
@@ -577,6 +690,25 @@ gaps = {
     "Compression du joint (%)": 1.5 / 5 * 100,
 }
 
+# Distance 230 V / TBTS : fils et fiches 230 V contre toutes les pièces TBTS (porte et panneau fermés)
+D_MINI = 8.0                                   # objectif dans l'air ; la règle des circuits est de 6 mm
+solide = {p["code"]: p["solid"] for p in parts}
+c230 = {c: s for c, s in solide.items() if c[0] == "W" and c != "W20" or c.startswith("H.FJ") and c != "H.FJ2"}
+tbts = {c: s for c, s in solide.items() if c.startswith(("T.", "C.")) or c in ("E001", "E006", "E011", "E004", "E012", "W20", "H.FJ2", "COM2")}
+for ref, c in CARTES["puissance"]["composants"].items():       # composants TBTS de la carte de puissance
+    if not c["hv"]:
+        x0, x1, y0, y1 = c["zone"]
+        (xp, yp), (xq, yq) = xy_hv(x0, y0), xy_hv(x1, y1)
+        h = next((r[1] for r in HAUTEUR if c["emp"].startswith(r[0])), LEVIER if c["emp"].startswith("SW_E") else 2.0)
+        tbts[f"H.{ref}"] = box(xq - xp, yp - yq, h, (xp + xq) / 2, (yp + yq) / 2, ZC + h / 2).val()
+dist = []
+for a, sa in c230.items():
+    d, b_ = min((sa.distance(sb), b) for b, sb in tbts.items())
+    # segment qui traverse la cloison ? pièces de part et d'autre de x = 15,5..18,5
+    ba, bb = sa.BoundingBox(), tbts[b_].BoundingBox()
+    dist.append((d, a, b_, "cloison entre les deux" if ba.xmin >= 18.4 and bb.xmax <= 15.6 else "dans l'air"))
+dist.sort()
+
 # ================================================================ EXPORTS
 assy = cq.Assembly(name="COFFRET_380x280x160_V7")
 for p in parts:
@@ -623,6 +755,12 @@ lines += ["  libre" if not door_sweep else ""] + [f"  {c}" for c in door_sweep]
 lines += ["", f"Débattement du panneau intérieur, porte ouverte (15° à 90°) ; contact au-delà de {panel_max}° -> butée à 90° :"]
 lines += ["  libre" if not panel_sweep else ""] + [f"  {c}" for c in panel_sweep]
 lines += ["", "Jeux principaux :"] + [f"  {k:<48} {v:6.1f}" for k, v in gaps.items()]
+lines += ["", f"Distance entre le 230 V (fils, fiches) et la TBTS, objectif {D_MINI:.0f} mm :",
+          "  " + ("tenu partout" if dist[0][0] >= D_MINI else "NON TENU")]
+lines += [f"  {a:<8} -> {b_:<8} {d:6.1f} mm   {c}" for d, a, b_, c in dist]
+lines += ["", "Longueur des fils, de la fiche à la paroi du bas (mm, sans le mou) :"]
+lines += [f"  {'secteur' if k == 0 else 'Q%d' % k:<8} {max(v):6.0f}" for k, v in sorted(CHEMIN.items())]
+lines += [f"  liaison  {LIAISON:6.0f}   (TBTS, J2 puissance -> J1 entrées)"]
 lines += ["", "Masses estimées (PC/ABS 1,18 g/cm3) :",
           f"  coque {mass_base:.0f} g, porte {mass_door:.0f} g, panneau {mass_panel:.0f} g"]
 txt = "\n".join(l for l in lines if l is not None)

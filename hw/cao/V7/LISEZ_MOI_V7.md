@@ -6,7 +6,7 @@
 |---|---|
 | `../build_v7.py` | Script CadQuery, **modèle de référence modifié directement**. Il a été créé par `../V6/make_v7.py` à partir de `../build_v4.py`, mais ce générateur ne doit plus être relancé : il effacerait les corrections du 28/10/2026 |
 | `../section_v7.py` | Découpe pour plateau de 220 mm : coque, porte et panneau |
-| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 218 pièces |
+| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 240 pièces |
 | `PIECES_STEP/` | Un STEP par pièce |
 | `NOMENCLATURE_V7.csv` | Nomenclature |
 | `CONTROLE_V7.txt` | Contrôle intégré : interférences, débattements, jeux, masses |
@@ -30,6 +30,7 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 - Borniers, fiches branchées, leviers des commutateurs, broches soudées et fiches de la CPU ajoutés au contrôle.
 - **Collision corrigée sur le circuit CPU** : la prise USB-C J6 était en retrait de 3,3 mm et la fiche butait sur la carte. J6 est maintenant au bord.
 - **Relais 7 à 12** (14/12/2026) : embases verticales MSTBVA, fils vers la porte. Les fiches coudées ne convenaient pas : 18,3 mm de dépassement pour 20,5 mm disponibles, sans la course de débranchement.
+- **Câblage 230 V modélisé** (14/12/2026) : fils, goulotte isolante contre la cloison (G001, G002), cavalier (G003) et liaison TBTS entre cartes (W20). Le contrôle mesure la distance de chaque fil et fiche 230 V à la TBTS : 9,3 mm au minimum pour un objectif de 8 mm. Les rayons de cintrage ne sont pas modélisés ; barrette PE et câbles TBTS de terrain non plus.
 - **Cartes CPU et façade écartées de 6,5 mm** au lieu de 5 (14/12/2026) : couple Harwin M50-3101045 / M50-3601042, entretoises de 6 mm et rondelle M3 de 0,5 mm.
 - Sections de la coque et du haut du panneau régénérées. **Un kit d'impression créé avant cette date est périmé** pour ces pièces.
 - Hauteurs estimées, faute de plan : Micro-Fit, RJ45, self, fusible ; dépassement des fiches MSTB (10 mm).

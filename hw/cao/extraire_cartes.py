@@ -39,11 +39,13 @@ for nom, rel in CARTES.items():
         bb = c.BBox()
         pth = [[round(q.GetPosition().x / MM - x0, 2), round(q.GetPosition().y / MM - y0, 2)]
                for q in p.Pads() if q.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+        # composant touchant un net 230 V (classe HV de la carte de puissance)
+        hv = any("HV" in q.GetNet().GetNetClassName() for q in p.Pads() if q.GetNetname())
         comps[ref] = dict(emp=emp, face="B" if dos else "F", pos=[round(x, 2), round(y, 2)],
                           rot=p.GetOrientationDegrees(),
                           zone=[round(v, 2) for v in (bb.GetX() / MM - x0, bb.GetRight() / MM - x0,
                                                       bb.GetY() / MM - y0, bb.GetBottom() / MM - y0)],
-                          pth=pth)
+                          hv=hv, pth=pth)
     out[nom] = dict(taille=[round(e.GetWidth() / MM - 2 * trait, 2), round(e.GetHeight() / MM - 2 * trait, 2)],
                     trous=trous, composants=comps)
     print(f"{nom} : {out[nom]['taille']}, {len(trous)} trous, {len(comps)} composants")
