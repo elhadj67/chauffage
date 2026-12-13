@@ -177,7 +177,7 @@ Le rétroéclairage s'abaisse à 10 % après 5 min sans action.
 
 ## 6. Borniers (débrochables, à ressort)
 
-**Zone TBTS (pas de 3,5 mm, 0,2–1,5 mm², 2 étages)** :
+**Zone TBTS (pas de 3,5 mm, 0,2–1,5 mm², 2 étages : 6 embases Phoenix MCDN 1,5/ 8-G1-3,5, fiches FMC 1,5/ 8-ST-3,5 ; répartition dans `hw/kicad/README.md`)** :
 
 | Groupe | Bornes |
 |---|---|

@@ -219,7 +219,7 @@ Symboles créés d'après les datasheets : ADS124S08 (TI SBAS660C), TCA6424A (SC
 Généré par `tbts/gen_pcb_tbts.py` (Python de KiCad, après l'export de `tbts.xml`) :
 - 185 × 215 mm, 4 trous M3, **4 couches** : F.Cu signaux, In1 plan GND, In2 plan +3V3, B.Cu signaux et masse ;
 - **règles** (`tbts.kicad_pro`) : piste 0,2 mm, isolement 0,15 mm, via 0,6/0,3 mm ; classe Power (+24V*, +5V, +5V6, +3V3, GND) : piste 0,4 mm, isolement 0,2 mm ; mini acceptés : piste 0,1 mm (sorties de broches de Freerouting), perçage 0,2 mm (vias thermiques de U29) ;
-- **placement** : borniers sur deux rangées au bord bas (y = 205,5 et 193), RA4E2 en haut au centre, alimentation à gauche, frontaux UI-8 au milieu, ISO1212 près de leurs borniers ;
+- **placement** : 6 embases à 2 étages au bord bas, RA4E2 en haut au centre, alimentation à gauche, frontaux UI-8 au milieu, ISO1212 près de leurs borniers ;
 - **routage** : Freerouting 2.6.0 en deux passes, puis via du pad thermique de U16 déplacé (court-circuit avec SHG7_B sur In1). Les 3 dernières liaisons (SPU2_B U16.7 → U18.1, SPU7_B U16.22 → U20.10, MUXB_A1 U1.43 → U15.16), bloquées par les broches voisines au pas fin, sont reprises le 13/12/2026 par un reroutage local : pistes arrachées autour de U16 et du côté droit de U1 (avec les nets voisins SHG1_B, SHG6_B, MUXB_A2), reste de la carte verrouillé, Freerouting, puis MUXB_A2 dans une fenêtre réduite. Ensuite, via de masse remise dans le pad thermique de U16, et liaison +3V3 R14 → C23 par `../route_finish.py`. **Routage complet** : 1395 vias, 25,0 m de pistes.
 - Parité schéma/PCB : `../fix_parity.py tbts.kicad_pcb tbts.xml` (bibliothèque des empreintes, champs, chemins des symboles multi-unités, trous de fixation « carte seule ») : **0 écart**.
 
@@ -229,7 +229,18 @@ Nettoyage des pistes en l'air laissées par les reroutages : 43 pistes et 2 vias
 - le point indiqué par le DRC est souvent la jonction, pas le bout libre ;
 - plusieurs pistes peuvent partir d'un même point : il faut identifier la piste par sa couche et sa longueur.
 
-**Mécanique** : deux rangées de borniers à 1 niveau trop proches ne se branchent pas. Il faut des borniers à 2 niveaux (Phoenix MCD) ou écarter les rangées.
+**Borniers à 2 étages (13/12/2026)** : les 13 borniers simples sur deux rangées, qui ne pouvaient pas se brancher, sont remplacés par **6 embases Phoenix MCDN 1,5/ 8-G1-3,5 P26THR (réf. 1953774)**, 2 × 8 bornes au pas de 3,5 mm, avec des fiches à ressort FMC 1,5/ 8-ST-3,5. Empreinte `ECU_CPU:PhoenixContact_MCDN_1,5_8-G1-3.5_2x08_P3.50mm_Horizontal`, d'après le plan de perçage de la série (trous de 1,3 mm) ; à contrôler sur une pièce réelle avant fabrication. Bornes 1 à 8 : étage du bas ; 9 à 16 : étage du haut (numérotation du projet).
+
+| Embase | Étage du bas (B) | Étage du haut (H) |
+|---|---|---|
+| X1 | UI1 à UI4 (IN+, COM) | 4 × 24 V capteurs, 4 × 0 V |
+| X2 | UI5 à UI8 | AO1 à AO4, chacune avec son 0 V |
+| X3 | UI9 à UI12 | capot, 0 V, 2 libres, RS-485 n°1 (A, B, 0 V, blindage) |
+| X4 | UI13 à UI16 | RS-485 n°2 (A, B, 0 V, blindage), 4 libres |
+| X5 | DI1 à DI8 | CAN (24 V, 0 V, H, L, blindage), 1 libre, 2 × 24 V DI |
+| X6 | DI9 à DI16 | 8 libres |
+
+Fiches comprises, l'ensemble dépasse le bord de la carte d'environ 16 mm, pour une hauteur de 16 mm. Zone des borniers (y > 189,5) reroutée par Freerouting, le reste de la carte étant verrouillé : **1403 vias, 25,2 m de pistes**.
 
 ### Circuit imprimé de la carte de puissance (10/12/2026)
 

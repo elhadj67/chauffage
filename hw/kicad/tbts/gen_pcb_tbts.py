@@ -6,14 +6,10 @@ plans de masse et de 3,3 V.
 Empilage : F.Cu signaux, In1.Cu plan GND, In2.Cu plan +3V3, B.Cu signaux + remplissage GND.
 
 Implantation (origine en haut à gauche, borniers en bas, fiches vers le bas) :
-  rangée 1 (bord)     : X1 X2 (UI 1-8) | X3 X4 (UI 9-16) | X6 X7 (DI 1-16)
-  rangée 2 (derrière) : X5 (24 V capteurs) X9 (AO) X13 (capot) X10 X11 (RS-485) X12 (CAN) X8 (communs DI)
+  6 embases à 2 étages (Phoenix MCDN 1,5/ 8-G1-3,5) au bord bas : X1 X2 (UI 1-8) | X3 X4 (UI 9-16) | X5 X6 (DI 1-16) ;
+  étage du haut : X1 24 V capteurs, X2 sorties 0-10 V, X3 capot et RS-485 n°1, X4 RS-485 n°2, X5 CAN et 24 V DI, X6 libre
   au-dessus : frontal UI A à gauche, frontal UI B au milieu, isolateurs DI à droite, sorties 0-10 V en haut à gauche,
   co-processeur RA4E2 au centre en haut, alimentation en haut à gauche, faisceau J2 vers la CPU en haut à droite.
-À valider avec la mécanique : deux rangées de borniers 1 étage côte à côte ne s'enfichent pas (la fiche de la rangée 2
-passe au-dessus de l'embase de la rangée 1) ; prévoir des embases 2 étages (Phoenix MCD / MCDN 1,5 au pas de 3,5 mm)
-dont l'empreinte remplacera les deux rangées.
-
 À lancer avec le Python de KiCad, après l'export de la netlist :
     kicad-cli sch export netlist --format kicadxml -o tbts.xml tbts.kicad_sch
     D:/2-Tools/kicad/bin/python.exe gen_pcb_tbts.py
@@ -164,19 +160,16 @@ def put(ref, x, y, rot=0.0, margin=0.3, search=True):
 
 
 # borniers : broche 1 à (x, y), corps et fiche vers le bas
-R1, R2 = 205.5, 193.0
+R1 = 205.5                             # rangée avant (étage du bas) ; l'étage du haut est 3,5 mm derrière
 STEP8 = 30.6
-TB = {"X1": (3.4, R1), "X2": (3.4 + STEP8, R1), "X3": (3.4 + 2 * STEP8, R1), "X4": (3.4 + 3 * STEP8, R1),
-      "X6": (3.4 + 4 * STEP8, R1), "X7": (3.4 + 5 * STEP8, R1),
-      "X5": (3.4, R2), "X9": (34.0, R2), "X13": (64.6, R2), "X10": (77.4, R2), "X11": (95.0, R2), "X12": (112.0, R2),
-      "X8": (132.5, R2)}
+TB = {"X%d" % (k + 1): (3.4 + k * STEP8, R1) for k in range(6)}
 ANCHORS = {
     # alimentation (haut gauche) et faisceau vers la CPU (haut droite)
     "J1": (10, 10, 0), "U2": (30, 14, 0), "L1": (42, 14, 0), "U3": (55, 10, 0), "U4": (55, 22, 0),
     "J2": (155, 8, 0), "U6": (150, 26, 0), "D3": (160, 30, 0), "F26": (175, 30, 90),
     # co-processeur
     "U1": (100, 38, 0), "Y1": (88, 30, 0), "U5": (118, 26, 0), "J3": (118, 50, 0),
-    # sorties 0-10 V (au-dessus du frontal UI A, vers X9)
+    # sorties 0-10 V (au-dessus du frontal UI A, vers X2)
     "U29": (35, 62, 0), "U30": (20, 75, 0), "U31": (50, 75, 0),
     # frontal UI A (UI 1-8)
     "U7": (30, 120, 0), "U8": (30, 106, 0), "U9": (12, 100, 0),
@@ -223,7 +216,7 @@ for ref in rest:
         pins = [p for p in fps[o].Pads() if p.GetNetname() and any(pin_net.get((ref, q.GetNumber())) == p.GetNetname() for q in fps[ref].Pads())]
         if pins:
             ox = pcbnew.ToMM(pins[0].GetPosition().x)
-        oy = 186.0 if o in ("X1", "X2", "X3", "X4", "X6", "X7") else 180.0
+        oy = 186.0
     put(ref, ox, oy, 0, margin=0.25)
 
 
