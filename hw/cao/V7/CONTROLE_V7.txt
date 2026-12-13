@@ -3,8 +3,7 @@ CONTRÔLE AUTOMATIQUE — COFFRET V7
 Pièces : 218
 
 Interférences porte fermée :
-
-  COLLISION E006 x C.FJ6 :     64.8 mm3
+  aucune collision
   ATTENDU   J001 x D001 :   2966.1 mm3 (compression du joint par la nervure)
 
 Débattement de la porte (15° à 120°) :
@@ -26,7 +25,7 @@ Jeux principaux :
   Fiches 230 V du bas -> contre-écrous (mm)          24.5
   Fiches 230 V du haut -> paroi haute (mm)           10.5
   Fiche RJ45 -> paroi gauche (mm)                    14.1
-  Fiche USB-C -> paroi gauche (mm)                   18.3
+  Fiche USB-C -> paroi gauche (mm)                   15.0
   Bas des cartes -> paroi basse (mm)                 39.0
   Carte TBTS -> cloison (mm)                          8.5
   Carte 230 V -> cloison (mm)                         8.5

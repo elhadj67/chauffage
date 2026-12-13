@@ -282,7 +282,9 @@ Routage Freerouting, complet : 30 vias, 1,9 m de pistes. DRC : **0 violation, 0 
 
 **Liaison avec la CPU (11/12/2026)** : sur la CPU, J7 est passé sur la face B (côté panneau) en (90 ; 132,5), tourné de 270°. Chaque broche tombe en face de la même broche de J1 (écart ≤ 0,15 mm). Repère de la CPU vu de sa face F (arrière, composants) : x_CAO = 50 − X, y_CAO = 95 − Y. Entretoises CPU / façade : le trou H3 existant de la CPU (4 ; 136) et un nouveau trou H5 (150 ; 132,5) ; trous M3 de la façade en face ; CAO (`build_v7.py`) mise à jour.
 
-**CAO du coffret (13/12/2026)** : `../cao/extraire_cartes.py` exporte les positions des quatre cartes vers `../cao/cartes.json`, relu par `build_v7.py`. À relancer après tout déplacement de composant ou de trou. Reste à corriger sur la CPU : **J6 (USB-C) est 3,3 mm en retrait du bord** prévu par l'empreinte, la fiche ne peut pas s'enfoncer à fond.
+**CAO du coffret (13/12/2026)** : `../cao/extraire_cartes.py` exporte les positions des quatre cartes vers `../cao/cartes.json`, relu par `build_v7.py`. À relancer après tout déplacement de composant ou de trou.
+
+**Prise USB-C au bord de la CPU (13/12/2026)**, script [cpu/usb_bord.py](cpu/usb_bord.py) : J6 avancée de 3,325 mm (x = 196,325), son trait « PCB Edge » est sur le contour, la fiche s'enfonce à fond. D11 (USBLC6) est passée d'une dérivation de 8 mm à une place **en ligne** entre J6 et les résistances série R73 / R74 ; R71 et R72 (CC1, CC2) sont à côté. DP et DM restent sur F.Cu, sauf un pont de 1 mm sur B.Cu pour réunir A7 et B7 ; avant, ils coupaient In1 et In2. Seuls les nets de la prise et quelques bouts de masse changent. DRC avec parité : 0 erreur, 0 liaison manquante ; 223 avertissements (sérigraphie et bouts de pistes, 227 avant).
 
 ### À vérifier sur ces cartes
 

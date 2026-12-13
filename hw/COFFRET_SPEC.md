@@ -245,7 +245,6 @@ Pour comparaison : la solution sur rail DIN pour Transvaal revenait à environ 5
 
 - RA8D1 **R7FA8D1AHECBD** : disponibilité, prix, brochage final (FSP Configurator), niveau de certification de sécurité ; contrôle des soudures BGA par radiographie chez l'assembleur.
 - Référence du connecteur carte-à-carte (hauteur 5 mm) et du faisceau de charnière. Une embase femelle CMS courante au pas de 1,27 mm fait déjà 4,6 mm : 5 mm d'empilement paraît difficile à tenir. On peut reculer la carte CPU, il y a 50 mm de libre derrière.
-- **Prise USB-C J6 de la carte CPU** : sa bouche est à 3,3 mm en retrait du bord de la carte. Le surmoulage de la fiche bute sur le circuit : avancer J6 ou entailler la carte avant fabrication.
 - **Fiches des relais 7 à 12** : modèle coudé à choisir (Phoenix MVSTBR ou MVSTBW 2,5/2-ST-5,08, sens de sortie à vérifier) et chemin des fils vers les presse-étoupes du bas.
 - Fournisseur de l'écran 7" (luminosité, tactile, longévité).
 - Coffret : sur mesure aux cotes V4 (380 × 280 × 160 mm), ou coffret du commerce proche (Fibox CAB PC 304018 T, 400 × 300 × 180 mm) pour les prototypes.

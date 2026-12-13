@@ -28,7 +28,7 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 - **Entretoises hautes de la CPU** recalées de 2 mm sur ses trous H1 et H2, Ø7 au lieu de Ø8 pour ne pas toucher la carte de façade.
 - **Plaquette PLD2** descendue sous la carte TBTS, à l'écart du nouveau bossage.
 - Borniers, fiches branchées, leviers des commutateurs, broches soudées et fiches de la CPU ajoutés au contrôle.
-- **Une collision réelle, à corriger sur le circuit CPU** : la fiche USB-C (C.FJ6) bute sur le bord de la carte, car J6 est en retrait de 3,3 mm.
+- **Collision corrigée sur le circuit CPU** : la prise USB-C J6 était en retrait de 3,3 mm et la fiche butait sur la carte. J6 est maintenant au bord.
 - **Jeu insuffisant** : 10 mm entre les fiches droites des relais 7 à 12 et la paroi du haut. Fiches coudées à prévoir.
 - Sections de la coque et du haut du panneau régénérées. **Un kit d'impression créé avant cette date est périmé** pour ces pièces.
 - Hauteurs estimées, faute de plan : Micro-Fit, RJ45, self, fusible ; dépassement des fiches MSTB (10 mm).
@@ -68,7 +68,7 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 | Contrôle | V6 | V7 |
 |---|---|---|
 | Interférences > 0,5 mm³ (`interference.py`) | 97, dont **33 à examiner** | **1**, la compression voulue du joint ; **0 à examiner** (contrôle du 28/10/2026, non relancé) |
-| Contrôle intégré, porte fermée (13/12/2026) | — | 1 collision : fiche USB-C contre la carte CPU |
+| Contrôle intégré, porte fermée (13/12/2026) | — | Aucune collision |
 | Ouverture de la porte / du panneau | Non vérifiée | Libre jusqu'à 120° / 90° (butée à prévoir à 90°) |
 | Presse-étoupes : coaxialité, jeu entre écrous | Conforme | Conforme : écart d'axe 0 mm, jeu entre bords ≥ 10 mm (M20) et 15 mm (M25) |
 | Presse-étoupes : montage dans la paroi | — | 13 / 13 : traversent la paroi, passage libre, jeu radial < 0,5 mm |

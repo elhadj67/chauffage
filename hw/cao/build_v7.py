@@ -210,6 +210,8 @@ def composants(carte, prefixe, zone_vers_xy, z, sens, groupe):
             continue
         _, h, nom, mat, note = regle
         x0, x1, y0, y1 = c["zone"]
+        if c["emp"].startswith("USB_C_"):
+            x1 = c["pos"][0] + 3.675 + 0.5       # bouche réelle (trait PCB Edge), pas la zone de garde
         (xa, ya), (xb, yb) = zone_vers_xy(x0 + 0.5, y0 + 0.5), zone_vers_xy(x1 - 0.5, y1 - 0.5)
         corps = box(abs(xb - xa), abs(yb - ya), h, (xa + xb) / 2, (ya + yb) / 2, z + sens * h / 2)
         add(f"{prefixe}{ref}", nom, corps, groupe, mat, "Electronique", note)
@@ -395,7 +397,8 @@ zr = CARTES["cpu"]["composants"]["J5"]["zone"]
 xr, yr = xy_cpu(zr[1] - 0.5, (zr[2] + zr[3]) / 2)
 add("C.FJ5", "FICHE_RJ45", box(25, 12, 8, xr - 12.5, yr, ZB - 1.6 - 6.5), "panel", "clear", "Electronique",
     "Fiche RJ45 avec manchon (25 mm estimés) ; câble avec boucle de charnière")
-xu, yu = xy_cpu(196.72, CARTES["cpu"]["composants"]["J6"]["pos"][1])     # bouche de la prise (empreinte)
+xu, yu = CARTES["cpu"]["composants"]["J6"]["pos"]
+xu, yu = xy_cpu(xu + 3.675, yu)                 # bouche de la prise (trait PCB Edge de l'empreinte)
 add("C.FJ6", "FICHE_USB_C", box(22, 12.35, 6.5, xu - 11, yu, ZB - 1.6 - 1.65), "panel", "black", "Electronique",
     "Surmoulage maximal 12,35 x 6,5 mm ; câble court vers l'embase COM2")
 zh = CARTES["cpu"]["composants"]["J9"]["zone"]
