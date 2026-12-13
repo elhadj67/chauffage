@@ -45,7 +45,7 @@ for k in range(1, 13):
     p = pads("J%d" % (10 + k))
     assert net("J%d" % (10 + k), "1").endswith("Q%d_C" % k) and net("J%d" % (10 + k), "2").endswith("Q%d_NO" % k)
     low = p["1"][1] > 100
-    y, yq = (200.9, 198.0) if low else (14.2, 17.0)
+    y, yq = (200.9, 198.0) if low else (16.3, 19.0)   # haut : embases verticales, entre les condensateurs RC
     text("COM", p["1"][0], y); text("NO", p["2"][0], y)
     text("Q%d" % k, (p["1"][0] + p["2"][0]) / 2, yq, 2.0, bold=True)
 

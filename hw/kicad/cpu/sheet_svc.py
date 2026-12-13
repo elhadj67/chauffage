@@ -1,7 +1,7 @@
 # Feuille 6 « Façade et service » de la carte CPU. Incluse par gen_schema_cpu.py (exec dans son espace de noms,
 # après sheet_com.py dont elle réutilise hook, pull, capn).
 #
-#   - J7 : connecteur carte-à-carte vers la carte de façade (hw/COFFRET_SPEC.md §4.1 : 2 x 10 contacts, hauteur 5 mm) :
+#   - J7 : connecteur carte-à-carte vers la carte de façade (hw/COFFRET_SPEC.md §4.1 : 2 x 10 contacts, 6,5 mm entre cartes) :
 #     4 touches, codeur rotatif (A, B, poussoir), 4 voyants. Les voyants sont commandés par des MOSFET sur la carte de
 #     façade (niveau 1 = allumé) : P009-P011 et P014 sont des ports du domaine AVCC0, limités à 2 mA (R01UH0995
 #     tableau 60.6) et alimentés par la référence analogique +3.3VA : ils ne doivent pas fournir le courant des LED.
@@ -20,12 +20,12 @@ def build_svc():
          20, 20, 2)
 
     # --- carte de façade
-    text("J7 : carte de façade, 2 x 10 au pas de 1,27 mm (hauteur d'empilage 5 mm à valider avec l'embase de la carte de façade). "
+    text("J7 : carte de façade, 2 x 10 au pas de 1,27 mm (Harwin M50-3101045 + M50-3601042 sur la façade ; 6,5 mm entre cartes). "
          "Touches et poussoir actifs à 0 ; codeur en quadrature sur GPT0 ; voyants : grilles des MOSFET de la façade (1 = allumé, aucun courant pris au RA8D1 : ports AVCC0 limités à 2 mA).",
          20, 40, 1.5)
     j = place("Connector_Generic:Conn_02x10_Odd_Even", 100, 90, "FACADE", ref="J7",
               fp="Connector_PinSocket_1.27mm:PinSocket_2x10_P1.27mm_Vertical_SMD",
-              fields={"MPN": "embase 2 x 10, 1,27 mm, CMS (couple embase / connecteur de hauteur 5 mm a choisir)"})
+              fields={"MPN": "Harwin M50-3101045 (femelle 2 x 10, 1,27 mm, CMS, 4,6 mm), accouplee a J1 de la facade (M50-3601042) : 6,18 mm entre cartes"})
     # côté connecteur, les entrées sont les nets « _F » (avant filtre) ; les voyants vont directement au RA8D1
     hook(j, 100, {str(k): (v + "_F" if v in INPUTS else v) for k, v in FACADE.items()},
          globs=("LED_RUN", "LED_ALARM", "LED_BUS", "LED_FAULT"))

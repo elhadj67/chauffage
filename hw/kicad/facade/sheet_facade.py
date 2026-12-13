@@ -16,7 +16,7 @@ def build_facade():
          "(guides de lumière). Liaison J1 vers J7 de la carte CPU.", 15, 15, 1.5)
     j = place("Connector_Generic:Conn_02x10_Odd_Even", 40, 60, "CPU", ref="J1",
               fp="Connector_PinHeader_1.27mm:PinHeader_2x10_P1.27mm_Vertical_SMD",
-              fields={"MPN": "embase 2 x 10, 1,27 mm, accouplee a J7 (hauteur 5 mm a valider)"})
+              fields={"MPN": "Harwin M50-3601042 (male 2 x 10, 1,27 mm, CMS, broches 3 mm), accouplee a J7 de la CPU (M50-3101045) : 6,18 mm entre cartes"})
     hook(j, 40, {str(k): v for k, v in CONN.items()})
     for k, n in enumerate(("+3V3", "GND")):             # alimentée par la carte CPU via J1
         place("power:" + n, 15 + 20 * k, 100, n); wire(15 + 20 * k, 100, 22.62 + 20 * k, 100)

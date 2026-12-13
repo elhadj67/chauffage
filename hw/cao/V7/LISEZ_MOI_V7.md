@@ -29,7 +29,8 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 - **Plaquette PLD2** descendue sous la carte TBTS, à l'écart du nouveau bossage.
 - Borniers, fiches branchées, leviers des commutateurs, broches soudées et fiches de la CPU ajoutés au contrôle.
 - **Collision corrigée sur le circuit CPU** : la prise USB-C J6 était en retrait de 3,3 mm et la fiche butait sur la carte. J6 est maintenant au bord.
-- **Jeu insuffisant** : 10 mm entre les fiches droites des relais 7 à 12 et la paroi du haut. Fiches coudées à prévoir.
+- **Relais 7 à 12** (14/12/2026) : embases verticales MSTBVA, fils vers la porte. Les fiches coudées ne convenaient pas : 18,3 mm de dépassement pour 20,5 mm disponibles, sans la course de débranchement.
+- **Cartes CPU et façade écartées de 6,5 mm** au lieu de 5 (14/12/2026) : couple Harwin M50-3101045 / M50-3601042, entretoises de 6 mm et rondelle M3 de 0,5 mm.
 - Sections de la coque et du haut du panneau régénérées. **Un kit d'impression créé avant cette date est périmé** pour ces pièces.
 - Hauteurs estimées, faute de plan : Micro-Fit, RJ45, self, fusible ; dépassement des fiches MSTB (10 mm).
 
@@ -60,7 +61,7 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 
 ## Ce que le V7 garde du V4, et qui corrige le V6
 - **Charnières de porte à l'extérieur** de la paroi (axe à x = −194 mm) et joint à x = ±186 mm : les charnières et les fermetures ne coupent plus le joint (IP65).
-- **Carte CPU de 200 × 140 mm** (RA8D1 en BGA-224) et **carte de façade en L**, reliées par un connecteur carte-à-carte de 5 mm, au lieu de la carte de 200 × 120 mm et de la carte d'interface sur nappe du V6.
+- **Carte CPU de 200 × 140 mm** (RA8D1 en BGA-224) et **carte de façade en L**, reliées par un connecteur carte-à-carte (6,5 mm entre cartes), au lieu de la carte de 200 × 120 mm et de la carte d'interface sur nappe du V6.
 - Écran tenu par 2 brides ; gorge et cordon de joint ; parois de 3 mm ; bossages d'inserts.
 
 ## Résultats des contrôles
@@ -80,7 +81,7 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 ## Jeux principaux
 - Bouton du codeur → vitre : 9 mm.
 - Bouton du codeur → plan des têtes de vis de la vitre : 4,4 mm. Les têtes sont en bordure, loin du codeur.
-- Carte CPU → alimentation 230 V : 50 mm.
+- Carte CPU → alimentation 230 V : 48 mm.
 - Câblage sous les cartes : 39 mm, dont 23 mm libres sous les fiches TBTS et 29 mm sous les fiches 230 V.
 - Cartes → cloison : 8,5 mm de chaque côté.
 - Compression du joint : 30 %.

@@ -63,8 +63,10 @@ def build_relais():
         c = place("Device:C", x + 57, y + 55, "1n", fp=FP_C0402)
         label("FB%d" % k, c["1"][0], c["1"][1], "up", glob=True); gnd(c["2"])
         t = place("Connector_Generic:Conn_01x02", x + 70, y + 10, "Q%d" % k, ref="J%d" % (10 + k),
-                  fp="Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
-                  fields={"MPN": "Phoenix MSTBA 2,5/2-G-5,08"})
+                  fp="Connector_Phoenix_MSTB:PhoenixContact_" + ("MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal" if k <= 6 else
+                                                                 "MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical"),
+                  fields={"MPN": "Phoenix MSTBA 2,5/2-G-5,08 (1757242) + fiche MSTB 2,5/2-ST-5,08 (1757019)" if k <= 6 else
+                          "Phoenix MSTBVA 2,5/2-G-5,08 (1755736), verticale + fiche MSTB 2,5/2-ST-5,08 (1757019)"})
         hook(t, x + 70, {"1": "Q%d_C" % k, "2": "Q%d_NO" % k})
         rc = place("Device:R", x + 45, y + 5, "100", fp="Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal", dnp=True,
                    fields={"Note": "RC d'antiparasitage (option, charges inductives)"})

@@ -87,7 +87,7 @@ Le firmware type est `port/module_ek/main_module.c`, avec une instance `iomod_t`
 | Cloison | 3 mm | PC V-0, glissée dans des glissières moulées, de la paroi du fond jusqu'à 73 mm de profondeur |
 | 230 V (droite) | 168 mm | Carte de puissance 145 × 215 mm ; borniers 230 V : relais 1 à 6 et secteur en bas de carte, relais 7 à 12 **en haut** ; barrette PE sur la paroi du bas |
 | Bas des cartes → paroi du bas | 39 mm | Fiches branchées, il reste 23 mm côté TBTS (18 mm devant les contre-écrous) et 29 mm côté 230 V (24 mm) |
-| Haut de la carte de puissance → paroi du haut | 20 mm | Fiches droites branchées, il ne reste que **10 mm** pour les fils des relais 7 à 12 : fiches coudées à prévoir (§10) |
+| Haut de la carte de puissance → paroi du haut | 20 mm | Relais 7 à 12 : embases verticales, fiches et fils sortent vers la porte (84 mm libres jusqu'au panneau) |
 
 **Empilement en profondeur (cote mesurée depuis la face arrière ; valeurs de la CAO V7)** :
 
@@ -97,10 +97,10 @@ Le firmware type est `port/module_ek/main_module.c`, avec une instance `iomod_t`
 | 3 → 9 | Bossages d'inserts M3 (moulés) |
 | 9 → 10,6 | Cartes d'entrées et de puissance |
 | 10,6 → 40,6 | Composants : AC/DC (30 mm, le plus haut), leviers des commutateurs (23,6 mm), relais (15,7 mm), borniers débrochables (≈ 16 mm) |
-| 40,6 → 91 | Câblage, faisceau de charnière (50 mm de jeu jusqu'aux composants arrière de la CPU) |
-| 91 → 104 | Composants arrière de la carte CPU (RJ45 13 mm, BGA, SDRAM, connecteur de faisceau) |
-| 104 → 105,6 | Carte CPU 6 couches |
-| 105,6 → 110,6 | Connecteur carte-à-carte (5 mm) |
+| 40,6 → 89 | Câblage, faisceau de charnière (48 mm de jeu jusqu'aux composants arrière de la CPU) |
+| 89 → 102,5 | Composants arrière de la carte CPU (RJ45 13 mm, BGA, SDRAM, connecteur de faisceau) |
+| 102,5 → 104,1 | Carte CPU 6 couches |
+| 104,1 → 110,6 | Connecteur carte-à-carte (6,18 mm) ; entretoises de 6 mm + rondelle M3 de 0,5 mm |
 | 110,6 → 112,2 | Carte de façade 2 couches |
 | 111,75 → 114,75 | Brides de l'écran (hors de la zone de la carte de façade) |
 | 114,75 → 120 | Écran 7″ (module de 5,25 mm) |
@@ -195,7 +195,7 @@ Le rétroéclairage s'abaisse à 10 % après 5 min sans action.
 | Groupe | Bornes |
 |---|---|
 | Alimentation | L, N, PE |
-| Relais 1 à 12 | 2 bornes par relais = 24 : 1 à 6 en bas de carte, 7 à 12 en haut |
+| Relais 1 à 12 | 2 bornes par relais = 24 : 1 à 6 en bas de carte (Phoenix MSTBA 2,5/2-G-5,08), 7 à 12 en haut (MSTBVA 2,5/2-G-5,08, verticales) ; fiches MSTB 2,5/2-ST-5,08 |
 | PE de continuité | Barrette de 6 bornes, sur la paroi du bas |
 | **Total** | **27 bornes + barrette** |
 
@@ -244,8 +244,8 @@ Pour comparaison : la solution sur rail DIN pour Transvaal revenait à environ 5
 ## 10. Points à confirmer
 
 - RA8D1 **R7FA8D1AHECBD** : disponibilité, prix, brochage final (FSP Configurator), niveau de certification de sécurité ; contrôle des soudures BGA par radiographie chez l'assembleur.
-- Référence du connecteur carte-à-carte (hauteur 5 mm) et du faisceau de charnière. Une embase femelle CMS courante au pas de 1,27 mm fait déjà 4,6 mm : 5 mm d'empilement paraît difficile à tenir. On peut reculer la carte CPU, il y a 50 mm de libre derrière.
-- **Fiches des relais 7 à 12** : modèle coudé à choisir (Phoenix MVSTBR ou MVSTBW 2,5/2-ST-5,08, sens de sortie à vérifier) et chemin des fils vers les presse-étoupes du bas.
+- Couple carte-à-carte CPU / façade : **Harwin M50-3101045 (CPU, J7) et M50-3601042 (façade, J1)**, décidé le 14/12/2026 ; stock à confirmer. Référence du faisceau de charnière.
+- Chemin des fils des relais 7 à 12, du haut de la carte de puissance vers les presse-étoupes du bas (attaches à prévoir, à l'écart de la TBTS).
 - Fournisseur de l'écran 7" (luminosité, tactile, longévité).
 - Coffret : sur mesure aux cotes V4 (380 × 280 × 160 mm), ou coffret du commerce proche (Fibox CAB PC 304018 T, 400 × 300 × 180 mm) pour les prototypes.
 - Distances d'isolement selon EN 60730-1 ; choix des relais (isolation renforcée, courant d'appel des pompes).

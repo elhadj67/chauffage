@@ -15,14 +15,14 @@ la revue :
   4. deux cartes au dos du panneau, sans nappe à travers la charnière :
      carte CPU 6 couches 200 x 140 mm (RA8D1 R7FA8D1AHECBD en BGA-224) et
      carte de façade 2 couches en L (touches, codeur, voyants), reliées par
-     un connecteur carte-à-carte de 5 mm ;
+     un connecteur carte-à-carte, 6,5 mm entre cartes ;
   5. presse-étoupes : perçages 20,5 / 25,5 mm, contre-écrous à l'intérieur ;
   6. empilement panneau > écran > brides > entretoises > carte CPU sans
      interférence ;
   7. cartes réelles (13/12/2026) : trous de fixation, borniers, relais, alimentation,
      commutateurs et connecteurs placés d'après les circuits KiCad (cartes.json, écrit par
      extraire_cartes.py). TBTS : 6 embases MCDN à 2 étages en bas. 230 V : J11 à J16 et
-     J1 en bas, J17 à J22 EN HAUT de la carte. Fiches et broches soudées comprises ;
+     J1 en bas, J17 à J22 EN HAUT de la carte, verticales (fils vers la porte). Fiches et broches soudées comprises ;
   8. chemins relatifs, contrôle automatique des interférences porte fermée et
      des débattements de la porte et du panneau.
 
@@ -179,11 +179,12 @@ add("E002", "PCB_230V_145x215", box(145, 215, 1.6, sum(PCB_HV) / 2, (PCB_Y0 + PC
     "base", "pcb", "Electronique", "Carte de puissance")
 ZC = ZP + 1.6                                  # dessus des cartes
 
-# Hauteurs (mm) par empreinte. Modèles 3D KiCad : MSTBA 8,6, IRM-60 29,6, condensateurs 10,5 ;
+# Hauteurs (mm) par empreinte. Modèles 3D KiCad : MSTBA 8,6, MSTBVA 12, IRM-60 29,6, condensateurs 10,5 ;
 # plans des fabricants : MCDN 15,2, commutateurs, G2RL ; estimées : Micro-Fit, self, fusible, RJ45.
 HAUTEUR = [("Converter_ACDC", 30, "ALIM_IRM60", "black", "MEAN WELL IRM-60-24"),
            ("Relay_SPDT", 15.7, "RELAIS_G2RL", "relay", "Omron G2RL-1-E"),
            ("PhoenixContact_MSTBA", 8.6, "EMBASE_MSTBA_5.08", "hv", "Phoenix MSTBA 2,5"),
+           ("PhoenixContact_MSTBVA", 12, "EMBASE_MSTBVA_5.08", "hv", "Phoenix MSTBVA 2,5, verticale"),
            ("PhoenixContact_MCDN", 15.2, "EMBASE_MCDN_2x8_3.5", "lv", "Phoenix MCDN 1,5/ 8-G1-3,5 P26THR, 2 étages"),
            ("Molex_Micro-Fit", 10, "EMBASE_MICROFIT", "black", "Molex Micro-Fit 3.0 verticale (hauteur estimée)"),
            ("Choke_Schaffner", 18, "SELF_MODE_COMMUN", "black", "Schaffner RN102 (hauteur estimée)"),
@@ -249,12 +250,17 @@ for ref, c in CARTES["puissance"]["composants"].items():
         continue
     x0, x1, y0, y1 = c["zone"]
     n_pol = 3 if "1x03" in c["emp"] else 2
-    haut = c["pos"][1] < 100                   # J17 à J22 : sortie vers la paroi du haut
-    xm, yf = xy_hv((x0 + x1) / 2, y0 + 0.5 if haut else y1 - 0.5)
-    s = 1 if haut else -1
-    add(f"H.F{ref}", f"FICHE_MSTB_{n_pol}P", box(5.08 * n_pol, FICHE_HV, 15, xm, yf + s * FICHE_HV / 2, ZC + 7.5),
+    xm, yf = xy_hv((x0 + x1) / 2, y1 - 0.5)
+    add(f"H.F{ref}", f"FICHE_MSTB_{n_pol}P", box(5.08 * n_pol, FICHE_HV, 15, xm, yf - FICHE_HV / 2, ZC + 7.5),
         "base", "hv", "Electronique", "Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase")
-    bouts["hv_haut" if haut else "hv_bas"] = yf + s * FICHE_HV
+    bouts["hv_bas"] = yf - FICHE_HV
+for ref, c in CARTES["puissance"]["composants"].items():
+    if c["emp"].startswith("PhoenixContact_MSTBVA"):       # J17 à J22 : même fiche, enfoncée vers le fond
+        x0, x1, y0, y1 = c["zone"]
+        xm, ym = xy_hv((x0 + x1) / 2, (y0 + y1) / 2)
+        add(f"H.F{ref}", "FICHE_MSTB_2P", box(10.16, 15, FICHE_HV, xm, ym, ZC + 12 + FICHE_HV / 2), "base", "hv",
+            "Electronique", "Phoenix MSTB 2,5/2-ST-5,08, partie hors de l'embase ; fils vers la porte")
+        bouts["hv_haut"] = ym + 7.5
 for ref, c in CARTES["tbts"]["composants"].items():
     if c["emp"].startswith("PhoenixContact_MCDN"):
         x0, x1, y0, y1 = c["zone"]
@@ -332,11 +338,13 @@ panel = panel.cut(box(10, 4.5, 10, USBC[0], USBC[1], 121.5))   # découpe USB-C
 for (x, y) in LEDS:
     panel = panel.cut(cyl_z(2.75, 110, 130, x, y))
 # Deux cartes au dos du panneau :
-#  - carte CPU 6 couches 200 x 140 (x -150..50, y -45..95), face avant Z=105,6 ;
+#  - carte CPU 6 couches 200 x 140 (x -150..50, y -45..95), face avant Z=104,1 ;
 #  - carte de façade 2 couches en L (touches, codeur, voyants), face arrière
-#    Z=110,6, reliée à la CPU par un connecteur carte-à-carte de 5 mm de haut
+#    Z=110,6, reliée à la CPU par un connecteur carte-à-carte (6,5 mm entre cartes)
 #    dans leur zone de recouvrement (y -45..-30).
-ZB = 105.6                                     # face avant de la carte CPU
+# Couple Harwin M50-3101045 / M50-3601042 : 6,18 mm entre cartes au plus court (profils d'accouplement Harwin).
+# Entretoise de 6 mm + rondelle M3 de 0,5 mm : 6,5 mm, les corps ne forcent pas.
+ZB = 104.1                                     # face avant de la carte CPU
 ZF0, ZF1 = 110.6, 112.2                        # carte de façade (dos, face)
 CPU_X, CPU_Y = (-150.0, 50.0), (-45.0, 95.0)
 
@@ -414,10 +422,10 @@ add("COM2", "USB_C_SERVICE_EMBASE_PANNEAU", box(14, 8, 12, USBC[0], USBC[1], ZPA
 facade = box(255, 55, 1.6, 2.5, -57.5, (ZF0 + ZF1) / 2).union(box(80, 125, 1.6, 90, 32.5, (ZF0 + ZF1) / 2))
 add("E011", "PCB_FACADE_2C_L", facade, "panel", "pcb", "Electronique",
     "Touches, codeur, voyants ; recouvre la CPU sur y -45..-30 (connecteur carte-à-carte)")
-add("E012", "CONNECTEUR_CARTE_A_CARTE_5mm", box(14, 6, ZF0 - ZB, -40, -37.5, (ZB + ZF0) / 2), "panel", "black",
-    "Electronique", "J7 (CPU) / J1 (façade), 2 x 10 contacts 1,27 mm ; couple de 5 mm de haut à choisir")
+add("E012", "CONNECTEUR_CARTE_A_CARTE", box(14, 6, ZF0 - ZB, -40, -37.5, (ZB + ZF0) / 2), "panel", "black",
+    "Electronique", "J7 (CPU) / J1 (façade), 2 x 10 contacts 1,27 mm ; Harwin M50-3101045 / M50-3601042")
 for i, (x, y) in enumerate([xy_cpu(*CARTES["cpu"]["trous"][h]) for h in ("H5", "H3")], 1):
-    add(f"E013{i}", "ENTRETOISE_CPU_FACADE_5mm", cyl_z(3, ZB, ZF0, x, y), "panel", "metal", "Fixation",
+    add(f"E013{i}", "ENTRETOISE_CPU_FACADE_6.5mm", cyl_z(3, ZB, ZF0, x, y), "panel", "metal", "Fixation",
         "Tient le bas de la CPU sous la carte de façade")
 for i, (x, y) in enumerate(BTN, 1):
     add(f"B{i:02d}", "TOUCHE_CAPUCHON_13x13", box(13, 13, 15, x, y, 120.5), "panel", "black", "Interface",
@@ -560,6 +568,7 @@ gaps = {
     "Fiches 230 V du bas -> paroi basse (mm)": bouts["hv_bas"] + YI,
     "Fiches 230 V du bas -> contre-écrous (mm)": bouts["hv_bas"] + YI - 5,
     "Fiches 230 V du haut -> paroi haute (mm)": YI - bouts["hv_haut"],
+    "Fiches 230 V du haut -> plaquettes du panneau (mm)": (ZPAN0 - 3) - (ZC + 12 + FICHE_HV),
     "Fiche RJ45 -> paroi gauche (mm)": (xr - 25) + XI,
     "Fiche USB-C -> paroi gauche (mm)": (xu - 22) + XI,
     "Bas des cartes -> paroi basse (mm)": PCB_Y0 - (-YI),

@@ -2438,7 +2438,7 @@
     (property "Value" "CPU" (at 41.91 63.5 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_2x10_P1.27mm_Vertical_SMD" (at 39.37 59.69 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 39.37 59.69 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "embase 2 x 10, 1,27 mm, accouplee a J7 (hauteur 5 mm a valider)" (at 39.37 59.69 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "Harwin M50-3601042 (male 2 x 10, 1,27 mm, CMS, broches 3 mm), accouplee a J7 de la CPU (M50-3101045) : 6,18 mm entre cartes" (at 39.37 59.69 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "0c232457-2fa2-5b19-8eea-b1bf26c42bfa"))
     (pin "2" (uuid "6538675a-59f9-5324-b7a4-7756d66c8df9"))
     (pin "3" (uuid "9da623cc-f73b-5993-9afd-ebfe6859f051"))

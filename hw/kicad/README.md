@@ -131,7 +131,7 @@ Générée par `cpu/sheet_svc.py` :
 
 Modification de la feuille 5 : **STB du TCAN1044AV relié à HEARTBEAT_CUT (P208)**, avec un rappel de 10 kΩ vers +3V3. Pendant un reset (sortie en haute impédance), ou si le firmware met P208 à 1, l'émetteur passe en veille (pilote coupé, TI tableau 8-4) : la trame de vie s'arrête et les modules passent en repli. Le FSP met P208 à 0 au démarrage : mode normal.
 
-À valider : couple embase / connecteur de 5 mm de hauteur pour J7 ; courant de sortie des GPIO du RA8D1 pour les voyants (≤ 4 mA en commande normale, à vérifier au chapitre des caractéristiques électriques).
+Couple carte-à-carte (14/12/2026) : J7 = Harwin **M50-3101045**, J1 de la façade = Harwin **M50-3601042**, 6,18 mm entre cartes (entretoises de 6 mm + rondelle de 0,5 mm). À valider : courant de sortie des GPIO du RA8D1 pour les voyants (≤ 4 mA en commande normale, à vérifier au chapitre des caractéristiques électriques).
 
 ERC : **0 erreur** ; il ne reste que +24V_IN et TAMPER, qui arrivent par le faisceau (feuille 7).
 
@@ -253,6 +253,7 @@ Généré par `puissance/gen_pcb_puissance.py` (Python de KiCad, après l'export
 - 12 embases MSTBA 2 points font 146 mm, plus que la carte. Une seconde rangée de relais câblée vers le seul bord bas croiserait en outre les bobines de la première, sans pouvoir tenir 6 mm d'isolement ;
 - **K1-K6 en bas, borniers J11-J16 au bord bas** ; **K7-K12 tournés de 180°, borniers J17-J22 au bord haut**. Les bobines sont face à face dans une bande TBTS au milieu : commutateurs de forçage, diodes, relecture des bobines, pilotes TPL7407L (U6 à gauche, U7 à droite) et **co-processeur U1 entre les deux** (déplacé le 13/12/2026) ;
 - à droite : IRM-60 tourné de 90° (entrée 230 V en bas), filtre secteur (F1, L1, C1, RV1) et J1 en bas ; alimentation basse tension, CAN et liaison J2 en haut ;
+- **J17-J22 sont verticales** (Phoenix MSTBVA 2,5/2-G-5,08, réf. 1755736) depuis le 14/12/2026, script `puissance/borniers_haut.py` : les fils sortent vers la porte, car il n'y a que 20 mm jusqu'à la paroi du haut. Mêmes perçages et mêmes pistes, embases décalées de 1,2 mm vers le bord pour dégager les condensateurs RC ;
 - dans le coffret : amener des fils 230 V en haut de la carte (23 mm de jeu à droite dans la zone 230 V).
 
 **Routage** : les pistes 230 V sont tracées par le script, puis verrouillées. Pour COM, la piste sort entre les deux pattes du contact NO. NO passe en B.Cu, et le RC se place entre le relais et le bornier. La partie TBTS est routée par Freerouting 2.6.0, puis les dernières masses et +3V3 de U1 par `../route_island.py` (relie une pastille isolée au cuivre principal de son net) et à la main. **Routage complet** : 119 vias, 5,0 m de pistes. DRC : **0 erreur, 0 liaison manquante, 0 écart avec le schéma**, aucun avertissement. Sérigraphie : `marquage_puissance.py` (danger 230 V, limite 230 V / TBTS, borniers Q1-Q12 et secteur, fusible, positions des commutateurs, version), puis repères placés par `../silk_refs.py` ; les relancer dans cet ordre après tout déplacement de composant.

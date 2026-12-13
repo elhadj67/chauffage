@@ -15,15 +15,16 @@ Débattement du panneau intérieur, porte ouverte (15° à 90°) ; contact au-de
 Jeux principaux :
   Bouton codeur -> vitre (mm)                         9.0
   Bouton codeur -> tête de vis de vitre (mm)          4.4
-  CPU (RJ45, 13,5 mm) -> alimentation 230 V (mm)     49.9
-  CPU (fiche du faisceau) -> composants TBTS (mm)    47.4
+  CPU (RJ45, 13,5 mm) -> alimentation 230 V (mm)     48.4
+  CPU (fiche du faisceau) -> composants TBTS (mm)    45.9
   Levier des commutateurs -> dos de la façade (mm)   76.4
   Broches soudées -> fond (mm)                        3.5
   Fiches TBTS -> paroi basse (mm)                    23.1
   Fiches TBTS -> contre-écrous (mm)                  18.1
   Fiches 230 V du bas -> paroi basse (mm)            29.5
   Fiches 230 V du bas -> contre-écrous (mm)          24.5
-  Fiches 230 V du haut -> paroi haute (mm)           10.5
+  Fiches 230 V du haut -> paroi haute (mm)           22.3
+  Fiches 230 V du haut -> plaquettes du panneau (mm)   84.4
   Fiche RJ45 -> paroi gauche (mm)                    14.1
   Fiche USB-C -> paroi gauche (mm)                   15.0
   Bas des cartes -> paroi basse (mm)                 39.0

@@ -7291,7 +7291,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "embase 2 x 10, 1,27 mm, accouplee a J7 (hauteur 5 mm a valider)"
+		(property "MPN" "Harwin M50-3601042 (male 2 x 10, 1,27 mm, CMS, broches 3 mm), accouplee a J7 de la CPU (M50-3101045) : 6,18 mm entre cartes"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

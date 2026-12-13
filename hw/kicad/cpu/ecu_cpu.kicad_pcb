@@ -56686,7 +56686,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "embase 2 x 10, 1,27 mm, CMS (couple embase / connecteur de hauteur 5 mm a choisir)"
+		(property "MPN" "Harwin M50-3101045 (femelle 2 x 10, 1,27 mm, CMS, 4,6 mm), accouplee a J1 de la facade (M50-3601042) : 6,18 mm entre cartes"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
