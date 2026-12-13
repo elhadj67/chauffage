@@ -1,9 +1,10 @@
 CONTRÔLE AUTOMATIQUE — COFFRET V7
 ========================================
-Pièces : 136
+Pièces : 218
 
 Interférences porte fermée :
-  aucune collision
+
+  COLLISION E006 x C.FJ6 :     64.8 mm3
   ATTENDU   J001 x D001 :   2966.1 mm3 (compression du joint par la nervure)
 
 Débattement de la porte (15° à 120°) :
@@ -15,11 +16,21 @@ Débattement du panneau intérieur, porte ouverte (15° à 90°) ; contact au-de
 Jeux principaux :
   Bouton codeur -> vitre (mm)                         9.0
   Bouton codeur -> tête de vis de vitre (mm)          4.4
-  Carte CPU (arrière) -> alimentation 230 V (mm)     50.4
+  CPU (RJ45, 13,5 mm) -> alimentation 230 V (mm)     49.9
+  CPU (fiche du faisceau) -> composants TBTS (mm)    47.4
+  Levier des commutateurs -> dos de la façade (mm)   76.4
+  Broches soudées -> fond (mm)                        3.5
+  Fiches TBTS -> paroi basse (mm)                    23.1
+  Fiches TBTS -> contre-écrous (mm)                  18.1
+  Fiches 230 V du bas -> paroi basse (mm)            29.5
+  Fiches 230 V du bas -> contre-écrous (mm)          24.5
+  Fiches 230 V du haut -> paroi haute (mm)           10.5
+  Fiche RJ45 -> paroi gauche (mm)                    14.1
+  Fiche USB-C -> paroi gauche (mm)                   18.3
   Bas des cartes -> paroi basse (mm)                 39.0
   Carte TBTS -> cloison (mm)                          8.5
   Carte 230 V -> cloison (mm)                         8.5
   Compression du joint (%)                           30.0
 
 Masses estimées (PC/ABS 1,18 g/cm3) :
-  coque 1037 g, porte 213 g, panneau 268 g
+  coque 1036 g, porte 213 g, panneau 268 g

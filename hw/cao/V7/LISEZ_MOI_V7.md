@@ -6,7 +6,7 @@
 |---|---|
 | `../build_v7.py` | Script CadQuery, **modèle de référence modifié directement**. Il a été créé par `../V6/make_v7.py` à partir de `../build_v4.py`, mais ce générateur ne doit plus être relancé : il effacerait les corrections du 28/10/2026 |
 | `../section_v7.py` | Découpe pour plateau de 220 mm : coque, porte et panneau |
-| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 136 pièces |
+| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 218 pièces |
 | `PIECES_STEP/` | Un STEP par pièce |
 | `NOMENCLATURE_V7.csv` | Nomenclature |
 | `CONTROLE_V7.txt` | Contrôle intégré : interférences, débattements, jeux, masses |
@@ -21,6 +21,17 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 .venv\Scripts\python.exe hw\cao\vue3d_v7.py
 .venv\Scripts\python.exe hw\cao\section_v7.py hw\cao\V7\PIECES_STEP hw\cao\V7\sections_220 220
 ```
+
+## Mise à jour du 13/12/2026 : cartes réelles
+- Les composants des cartes sont placés d'après les circuits KiCad : `../extraire_cartes.py` (Python de KiCad) écrit `../cartes.json`, relu par `build_v7.py`. À relancer après tout déplacement de composant.
+- **Bossages des cartes du fond déplacés sous les trous réels** (4 pour la TBTS, 3 pour la puissance). Les anciens étaient aux coins : sans trou en face, et certains sous des soudures de borniers. Trois appuis sans vis de Ø4 complètent le maintien.
+- **Entretoises hautes de la CPU** recalées de 2 mm sur ses trous H1 et H2, Ø7 au lieu de Ø8 pour ne pas toucher la carte de façade.
+- **Plaquette PLD2** descendue sous la carte TBTS, à l'écart du nouveau bossage.
+- Borniers, fiches branchées, leviers des commutateurs, broches soudées et fiches de la CPU ajoutés au contrôle.
+- **Une collision réelle, à corriger sur le circuit CPU** : la fiche USB-C (C.FJ6) bute sur le bord de la carte, car J6 est en retrait de 3,3 mm.
+- **Jeu insuffisant** : 10 mm entre les fiches droites des relais 7 à 12 et la paroi du haut. Fiches coudées à prévoir.
+- Sections de la coque et du haut du panneau régénérées. **Un kit d'impression créé avant cette date est périmé** pour ces pièces.
+- Hauteurs estimées, faute de plan : Micro-Fit, RJ45, self, fusible ; dépassement des fiches MSTB (10 mm).
 
 ## Corrections du 28/10/2026, issues du kit d'impression Flashforge
 - **Bossages de la vitre renforcés** :
@@ -40,10 +51,10 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
   - joint plat EPDM de 5 × 1 mm entre la façade et la vitre ;
   - aucun trou dans la vitre, aucune vis traversant la façade, donc l'étanchéité est conservée.
 - **8 plaquettes de jonction** pour le prototype imprimé, **à cheval sur les lignes de coupe** X = 0 et Y = 0 (fond, côtés, haut, bas), à l'écart des cartes, des bossages et de la cloison.
-- **Co-processeurs** U001 (carte TBTS) et U002 (carte 230 V). U002 est placé hors de l'alimentation : c'était un conflit du V6.
-- **Bornier TBTS de 79 bornes sur deux étages** (TL079A/B). Les borniers TL01 à TL05 du V6, en double, sont supprimés.
+- **Co-processeurs** T.U1 (carte TBTS) et H.U1 (carte 230 V). H.U1 est placé hors de l'alimentation : c'était un conflit du V6.
+- **Bornier TBTS sur deux étages** (6 embases MCDN, repères T.X1 à T.X6). Les borniers TL01 à TL05 du V6, en double, sont supprimés.
 - **Connecteurs de service** :
-  - **COM1 (RJ45)** au dos de la carte CPU ;
+  - **RJ45 (C.J5)** au dos de la carte CPU ;
   - **COM2 (USB-C)** : embase étanche vissée sur le panneau, reliée à la CPU par un câble court ;
   - **RS-485 et CAN d'extension (ex-COM3 / COM4)** sur le bornier TBTS fixe, puis vers la CPU par le faisceau de charnière. Dans le V6, ils traversaient la carte CPU.
 
@@ -56,8 +67,8 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 
 | Contrôle | V6 | V7 |
 |---|---|---|
-| Interférences > 0,5 mm³ (`interference.py`) | 97, dont **33 à examiner** | **1**, la compression voulue du joint ; **0 à examiner** |
-| Contrôle intégré, porte fermée | — | Aucune collision |
+| Interférences > 0,5 mm³ (`interference.py`) | 97, dont **33 à examiner** | **1**, la compression voulue du joint ; **0 à examiner** (contrôle du 28/10/2026, non relancé) |
+| Contrôle intégré, porte fermée (13/12/2026) | — | 1 collision : fiche USB-C contre la carte CPU |
 | Ouverture de la porte / du panneau | Non vérifiée | Libre jusqu'à 120° / 90° (butée à prévoir à 90°) |
 | Presse-étoupes : coaxialité, jeu entre écrous | Conforme | Conforme : écart d'axe 0 mm, jeu entre bords ≥ 10 mm (M20) et 15 mm (M25) |
 | Presse-étoupes : montage dans la paroi | — | 13 / 13 : traversent la paroi, passage libre, jeu radial < 0,5 mm |
@@ -70,7 +81,7 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 - Bouton du codeur → vitre : 9 mm.
 - Bouton du codeur → plan des têtes de vis de la vitre : 4,4 mm. Les têtes sont en bordure, loin du codeur.
 - Carte CPU → alimentation 230 V : 50 mm.
-- Câblage sous les cartes : 39 mm.
+- Câblage sous les cartes : 39 mm, dont 23 mm libres sous les fiches TBTS et 29 mm sous les fiches 230 V.
 - Cartes → cloison : 8,5 mm de chaque côté.
 - Compression du joint : 30 %.
 

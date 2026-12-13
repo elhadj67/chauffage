@@ -85,17 +85,18 @@ Le firmware type est `port/module_ek/main_module.c`, avec une instance `iomod_t`
 |---|---|---|
 | TBTS (gauche) | 202 mm | Carte d'entrées 185 × 215 mm ; borniers TBTS en bas de carte |
 | Cloison | 3 mm | PC V-0, glissée dans des glissières moulées, de la paroi du fond jusqu'à 73 mm de profondeur |
-| 230 V (droite) | 168 mm | Carte de puissance 145 × 215 mm ; borniers 230 V en bas de carte ; barrette PE sur la paroi du bas |
-| Bas des cartes → paroi du bas | 39 mm | Rayon de courbure des fils, accès aux borniers |
+| 230 V (droite) | 168 mm | Carte de puissance 145 × 215 mm ; borniers 230 V : relais 1 à 6 et secteur en bas de carte, relais 7 à 12 **en haut** ; barrette PE sur la paroi du bas |
+| Bas des cartes → paroi du bas | 39 mm | Fiches branchées, il reste 23 mm côté TBTS (18 mm devant les contre-écrous) et 29 mm côté 230 V (24 mm) |
+| Haut de la carte de puissance → paroi du haut | 20 mm | Fiches droites branchées, il ne reste que **10 mm** pour les fils des relais 7 à 12 : fiches coudées à prévoir (§10) |
 
-**Empilement en profondeur (cote mesurée depuis la face arrière ; valeurs de la CAO V4)** :
+**Empilement en profondeur (cote mesurée depuis la face arrière ; valeurs de la CAO V7)** :
 
 | De → à (mm) | Élément |
 |---|---|
 | 0 → 3 | Fond du coffret |
 | 3 → 9 | Bossages d'inserts M3 (moulés) |
 | 9 → 10,6 | Cartes d'entrées et de puissance |
-| 10,6 → 40,6 | Composants : AC/DC (30 mm, le plus haut), relais (15,7 mm), borniers débrochables (≈ 25 mm) |
+| 10,6 → 40,6 | Composants : AC/DC (30 mm, le plus haut), leviers des commutateurs (23,6 mm), relais (15,7 mm), borniers débrochables (≈ 16 mm) |
 | 40,6 → 91 | Câblage, faisceau de charnière (50 mm de jeu jusqu'aux composants arrière de la CPU) |
 | 91 → 104 | Composants arrière de la carte CPU (RJ45 13 mm, BGA, SDRAM, connecteur de faisceau) |
 | 104 → 105,6 | Carte CPU 6 couches |
@@ -194,9 +195,9 @@ Le rétroéclairage s'abaisse à 10 % après 5 min sans action.
 | Groupe | Bornes |
 |---|---|
 | Alimentation | L, N, PE |
-| Relais 1 à 12 | 2 bornes par relais = 24 |
+| Relais 1 à 12 | 2 bornes par relais = 24 : 1 à 6 en bas de carte, 7 à 12 en haut |
 | PE de continuité | Barrette de 6 bornes, sur la paroi du bas |
-| **Total** | **27 bornes + barrette** (≈ 137 mm) |
+| **Total** | **27 bornes + barrette** |
 
 Le **plan de câblage** borne par borne s'obtient avec `make cablagebox SITE=…` : les modules @1 à @6 sont les borniers du coffret, les adresses suivantes sont les modules d'extension. Repérage sérigraphié : UI1…UI16, DI1…DI16, Q1…Q12, AO1…AO4.
 
@@ -243,7 +244,9 @@ Pour comparaison : la solution sur rail DIN pour Transvaal revenait à environ 5
 ## 10. Points à confirmer
 
 - RA8D1 **R7FA8D1AHECBD** : disponibilité, prix, brochage final (FSP Configurator), niveau de certification de sécurité ; contrôle des soudures BGA par radiographie chez l'assembleur.
-- Référence du connecteur carte-à-carte (hauteur 5 mm) et du faisceau de charnière.
+- Référence du connecteur carte-à-carte (hauteur 5 mm) et du faisceau de charnière. Une embase femelle CMS courante au pas de 1,27 mm fait déjà 4,6 mm : 5 mm d'empilement paraît difficile à tenir. On peut reculer la carte CPU, il y a 50 mm de libre derrière.
+- **Prise USB-C J6 de la carte CPU** : sa bouche est à 3,3 mm en retrait du bord de la carte. Le surmoulage de la fiche bute sur le circuit : avancer J6 ou entailler la carte avant fabrication.
+- **Fiches des relais 7 à 12** : modèle coudé à choisir (Phoenix MVSTBR ou MVSTBW 2,5/2-ST-5,08, sens de sortie à vérifier) et chemin des fils vers les presse-étoupes du bas.
 - Fournisseur de l'écran 7" (luminosité, tactile, longévité).
 - Coffret : sur mesure aux cotes V4 (380 × 280 × 160 mm), ou coffret du commerce proche (Fibox CAB PC 304018 T, 400 × 300 × 180 mm) pour les prototypes.
 - Distances d'isolement selon EN 60730-1 ; choix des relais (isolation renforcée, courant d'appel des pompes).

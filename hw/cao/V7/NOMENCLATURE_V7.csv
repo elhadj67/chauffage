@@ -1,39 +1,106 @@
 ﻿Repere;Designation;Famille;Groupe;X_mm;Y_mm;Z_mm;Volume_cm3;Notes
-M001;COQUE_FOND_PC_ABS;Enveloppe;base;396.0;340.0;136.0;878.7;"PC/ABS UL94 V-0 ; parois et fond 3 mm ; gorge joint 4x4 ; dépouilles à ajouter (1° mini)"
+M001;COQUE_FOND_PC_ABS;Enveloppe;base;396.0;340.0;136.0;878.2;"PC/ABS UL94 V-0 ; parois et fond 3 mm ; gorge joint 4x4 ; dépouilles à ajouter (1° mini)"
 J001;JOINT_CORDON_4x5;Etancheite;base;376.0;276.0;5.0;25.5;"Cordon continu, angles R>=6 ; dépasse de 1 mm, compressé 1,5 mm par la nervure (30 %)"
 I001;CLOISON_ISOLANTE;Isolation;base;3.0;273.0;70.0;57.3;"PC V-0 GWFI 850 °C ; x 15,5..18,5 ; Z 3..73 ; distances 230 V/TBTS à justifier"
 E001;PCB_TBT_185x215;Electronique;base;185.0;215.0;1.6;63.6;"Carte d'entrées ; bord bas Y=-98 (39 mm de câblage)"
 E002;PCB_230V_145x215;Electronique;base;145.0;215.0;1.6;49.9;Carte de puissance
-E003;ALIM_IRM60_87x52x30;Electronique;base;87.0;52.0;30.0;135.7;MEAN WELL IRM-60-24
-R01;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R02;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R03;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R04;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R05;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R06;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R07;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R08;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R09;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R10;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R11;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-R12;RELAIS_G2RL_29x12.7x15.7;Electronique;base;12.7;29.0;15.7;5.8;Omron G2RL-1A-E (encombrement)
-S01;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S02;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S03;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S04;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S05;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S06;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S07;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S08;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S09;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S10;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S11;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-S12;COMMUTATEUR_FORCAGE;Electronique;base;6.0;10.0;7.0;0.4;Auto/0/1
-TH01;BORNIER_230V_27x5.08;Electronique;base;137.2;13.0;25.0;44.6;27 pôles 5,08 mm, fiche comprise
-TL079A;BORNIER_TBTS_79P_ETAGE1;Electronique;base;140.0;10.0;19.0;26.6;1er étage, fiche comprise
-TL079B;BORNIER_TBTS_79P_ETAGE2;Electronique;base;140.0;10.0;27.0;37.8;2e étage, fiche comprise
-U001;COPROCESSEUR_TBTS_CANFD;Electronique;base;12.0;12.0;2.0;0.3;RA4E2 ou STM32G0B1 : modules logiques @1 UI-8, @2 UI-8, @3 DI-16
-U002;COPROCESSEUR_PUISSANCE_CANFD;Electronique;base;12.0;12.0;2.0;0.3;"RA4E2 ou STM32G0B1 : @4 DO-8R, @5 DO-4R, @6 AO-4 ; hors de l'alimentation"
+T.C1;CONDENSATEUR_CHIMIQUE;Electronique;base;11.4;8.1;10.5;1.0;
+T.J1;EMBASE_MICROFIT;Electronique;base;10.2;8.9;10.0;0.9;Molex Micro-Fit 3.0 verticale (hauteur estimée)
+T.J2;EMBASE_MICROFIT;Electronique;base;28.2;8.9;10.0;2.5;Molex Micro-Fit 3.0 verticale (hauteur estimée)
+T.U1;COPROCESSEUR_RA4E2;Electronique;base;12.5;12.5;1.6;0.2;Co-processeur CAN FD de la carte
+T.U30;ISOLATEUR_SOIC;Electronique;base;6.5;4.5;2.8;0.1;ADM2587E / isolateur
+T.U31;ISOLATEUR_SOIC;Electronique;base;6.5;4.5;2.8;0.1;ADM2587E / isolateur
+T.U6;ISOLATEUR_SOIC;Electronique;base;6.5;4.5;2.8;0.1;ADM2587E / isolateur
+T.X1;EMBASE_MCDN_2x8_3.5;Electronique;base;29.1;12.9;15.2;5.7;Phoenix MCDN 1,5/ 8-G1-3,5 P26THR, 2 étages
+T.X2;EMBASE_MCDN_2x8_3.5;Electronique;base;29.1;12.9;15.2;5.7;Phoenix MCDN 1,5/ 8-G1-3,5 P26THR, 2 étages
+T.X3;EMBASE_MCDN_2x8_3.5;Electronique;base;29.1;12.9;15.2;5.7;Phoenix MCDN 1,5/ 8-G1-3,5 P26THR, 2 étages
+T.X4;EMBASE_MCDN_2x8_3.5;Electronique;base;29.1;12.9;15.2;5.7;Phoenix MCDN 1,5/ 8-G1-3,5 P26THR, 2 étages
+T.X5;EMBASE_MCDN_2x8_3.5;Electronique;base;29.1;12.9;15.2;5.7;Phoenix MCDN 1,5/ 8-G1-3,5 P26THR, 2 étages
+T.X6;EMBASE_MCDN_2x8_3.5;Electronique;base;29.1;12.9;15.2;5.7;Phoenix MCDN 1,5/ 8-G1-3,5 P26THR, 2 étages
+H.C1;CONDENSATEUR_RC;Electronique;base;12.6;3.6;10.0;0.5;
+H.C2;CONDENSATEUR_CHIMIQUE;Electronique;base;12.4;10.1;10.5;1.3;
+H.C27;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C29;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C31;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C33;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C35;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C37;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C39;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C41;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C43;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C45;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C47;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.C49;CONDENSATEUR_RC;Electronique;base;3.6;12.6;10.0;0.5;
+H.F1;FUSIBLE_5x20;Electronique;base;6.8;21.5;11.0;1.6;Porte-fusible 5 x 20 (hauteur estimée)
+H.J1;EMBASE_MSTBA_5.08;Electronique;base;17.3;12.1;8.6;1.8;Phoenix MSTBA 2,5
+H.J11;EMBASE_MSTBA_5.08;Electronique;base;12.3;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J12;EMBASE_MSTBA_5.08;Electronique;base;12.2;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J13;EMBASE_MSTBA_5.08;Electronique;base;12.3;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J14;EMBASE_MSTBA_5.08;Electronique;base;12.3;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J15;EMBASE_MSTBA_5.08;Electronique;base;12.3;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J16;EMBASE_MSTBA_5.08;Electronique;base;12.2;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J17;EMBASE_MSTBA_5.08;Electronique;base;12.3;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J18;EMBASE_MSTBA_5.08;Electronique;base;12.2;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J19;EMBASE_MSTBA_5.08;Electronique;base;12.3;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J2;EMBASE_MICROFIT;Electronique;base;10.2;8.9;10.0;0.9;Molex Micro-Fit 3.0 verticale (hauteur estimée)
+H.J20;EMBASE_MSTBA_5.08;Electronique;base;12.3;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J21;EMBASE_MSTBA_5.08;Electronique;base;12.3;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.J22;EMBASE_MSTBA_5.08;Electronique;base;12.2;12.1;8.6;1.3;Phoenix MSTBA 2,5
+H.K1;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K10;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K11;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K12;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K2;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K3;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K4;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K5;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K6;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K7;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K8;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.K9;RELAIS_G2RL;Electronique;base;12.1;28.4;15.7;5.4;Omron G2RL-1-E
+H.L1;SELF_MODE_COMMUN;Electronique;base;13.6;13.6;18.0;3.3;Schaffner RN102 (hauteur estimée)
+H.PS1;ALIM_IRM60;Electronique;base;51.6;86.6;30.0;134.0;MEAN WELL IRM-60-24
+H.RV1;VARISTANCE;Electronique;base;11.6;3.8;12.0;0.5;
+H.U1;COPROCESSEUR_RA4E2;Electronique;base;12.5;12.5;1.6;0.2;Co-processeur CAN FD de la carte
+H.U3;ISOLATEUR_SOIC;Electronique;base;6.5;4.5;2.8;0.1;ADM2587E / isolateur
+H.U6;ISOLATEUR_SOIC;Electronique;base;6.5;9.5;2.8;0.2;ADM2587E / isolateur
+H.U7;ISOLATEUR_SOIC;Electronique;base;6.5;9.5;2.8;0.2;ADM2587E / isolateur
+T.BR;BROCHES_SOUDEES_TBTS;Electronique;base;179.1;195.2;2.5;0.6;Dos de la carte, 2,5 mm (à recouper si plus long)
+H.BR;BROCHES_SOUDEES_230V;Electronique;base;135.8;198.1;2.5;1.2;Dos de la carte, 2,5 mm (à recouper si plus long)
+H.FJ1;FICHE_MSTB_3P;Electronique;base;15.2;10.0;15.0;2.3;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ11;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ12;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ13;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ14;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ15;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ16;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ17;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ18;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ19;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ20;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ21;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+H.FJ22;FICHE_MSTB_2P;Electronique;base;10.2;10.0;15.0;1.5;Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase
+T.FX1;FICHES_FMC_2x8;Electronique;base;28.6;16.3;16.0;7.5;2 fiches Phoenix FMC 1,5/ 8-ST-3,5, partie hors de l'embase
+T.FX2;FICHES_FMC_2x8;Electronique;base;28.6;16.3;16.0;7.5;2 fiches Phoenix FMC 1,5/ 8-ST-3,5, partie hors de l'embase
+T.FX3;FICHES_FMC_2x8;Electronique;base;28.6;16.3;16.0;7.5;2 fiches Phoenix FMC 1,5/ 8-ST-3,5, partie hors de l'embase
+T.FX4;FICHES_FMC_2x8;Electronique;base;28.6;16.3;16.0;7.5;2 fiches Phoenix FMC 1,5/ 8-ST-3,5, partie hors de l'embase
+T.FX5;FICHES_FMC_2x8;Electronique;base;28.6;16.3;16.0;7.5;2 fiches Phoenix FMC 1,5/ 8-ST-3,5, partie hors de l'embase
+T.FX6;FICHES_FMC_2x8;Electronique;base;28.6;16.3;16.0;7.5;2 fiches Phoenix FMC 1,5/ 8-ST-3,5, partie hors de l'embase
+T.FJ1;FICHE_MICROFIT;Electronique;base;10.2;8.0;13.0;1.1;Fiche et départ des fils (hauteur estimée)
+T.FJ2;FICHE_MICROFIT;Electronique;base;28.2;8.0;13.0;2.9;Fiche et départ des fils (hauteur estimée)
+H.FJ2;FICHE_MICROFIT;Electronique;base;10.2;8.0;13.0;1.1;Fiche et départ des fils (hauteur estimée)
+H.SW1;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW10;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW11;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW12;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW2;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW3;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW4;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW5;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW6;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW7;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW8;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
+H.SW9;COMMUTATEUR_FORCAGE;Electronique;base;6.0;8.1;23.6;0.6;E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)
 PLD1;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
 PLD2;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
 PLD3;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;34.0;18.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
@@ -68,7 +135,7 @@ PG254;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filet
 EC254;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
 PG255;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
 EC255;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
-P001;PANNEAU_INTERIEUR_PC_ABS;Enveloppe;panel;362.0;252.0;19.9;227.3;"PC/ABS V-0 3 mm ; fenêtre 158x90 ; charnière gauche ; bossages intégrés"
+P001;PANNEAU_INTERIEUR_PC_ABS;Enveloppe;panel;362.0;252.0;19.9;226.9;"PC/ABS V-0 3 mm ; fenêtre 158x90 ; charnière gauche ; bossages intégrés"
 PLP1;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3
 PLP2;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3
 PLP3;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;34.0;18.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3
@@ -80,13 +147,28 @@ E005;ZONE_ACTIVE_154x86;Electronique;panel;154.0;86.0;0.1;1.3;Dans la fenêtre 1
 BRG;BRIDE_ECRAN;Fixation;panel;14.0;80.0;3.0;3.4;"Inox 1,5 mm ou PC ; vis M2,5 dans bossage"
 BRD;BRIDE_ECRAN;Fixation;panel;14.0;80.0;3.0;3.4;"Inox 1,5 mm ou PC ; vis M2,5 dans bossage"
 E006;PCB_CPU_6C_200x140;Electronique;panel;200.0;140.0;1.6;44.8;"RA8D1 BGA-224 + SDRAM + Flash octale + FRAM + Ethernet + RS-485 + CAN FD ; connecteur d'écran"
-E007;RA8D1_R7FA8D1AHECBD_BGA224;Electronique;panel;13.0;13.0;1.4;0.2;"BGA 13x13 pas 0,8 ; sans MIPI ; écran sur broches LCD groupe _B, SDRAM groupe _A"
-E008;SDRAM_TSOP54;Electronique;panel;22.0;11.0;1.2;0.3;IS42S16160J 256 Mbit x16
-COM1;RJ45_ETHERNET;Electronique;panel;16.0;13.0;13.0;2.7;"Face arrière ; câble Ethernet avec boucle de charnière"
+C.BT1;PILE_CR2032;Electronique;panel;22.8;20.1;4.5;2.1;Keystone 3034
+C.C1;CONDENSATEUR_CHIMIQUE;Electronique;panel;11.4;8.1;10.5;1.0;
+C.J5;RJ45_ETHERNET;Electronique;panel;21.3;18.0;13.5;5.2;Würth 7499010211A (hauteur estimée)
+C.J6;USB_C_SERVICE_CPU;Electronique;panel;8.0;9.7;3.3;0.3;GCT USB4105
+C.J8;BARRETTE_1x03;Electronique;panel;7.7;2.6;8.5;0.2;
+C.J9;EMBASE_MICROFIT;Electronique;panel;28.2;8.9;10.0;2.5;Molex Micro-Fit 3.0 verticale (hauteur estimée)
+C.SW1;BOUTON_RESET;Electronique;panel;9.2;5.9;4.3;0.2;
+C.U1;RA8D1_BGA224;Electronique;panel;13.1;13.1;1.4;0.2;R7FA8D1AHECBD, BGA 13 x 13 pas 0,8
+C.U10;ISOLATEUR_SOIC;Electronique;panel;6.5;4.5;2.8;0.1;ADM2587E / isolateur
+C.U13;ISOLATEUR_SOIC;Electronique;panel;10.9;12.4;2.8;0.4;ADM2587E / isolateur
+C.U14;ISOLATEUR_SOIC;Electronique;panel;10.9;12.4;2.8;0.4;ADM2587E / isolateur
+C.U15;ISOLATEUR_SOIC;Electronique;panel;6.5;4.5;2.8;0.1;ADM2587E / isolateur
+C.U16;ISOLATEUR_SOIC;Electronique;panel;6.5;4.5;2.8;0.1;ADM2587E / isolateur
+C.U8;SDRAM_TSOP54;Electronique;panel;21.8;12.6;1.2;0.3;IS42S16160J 256 Mbit x16
+C.U9;ISOLATEUR_SOIC;Electronique;panel;10.9;9.9;2.8;0.3;ADM2587E / isolateur
+C.BR;BROCHES_SOUDEES_CPU;Electronique;panel;187.7;125.3;2.0;0.2;Face avant de la CPU, 2 mm
+C.FJ5;FICHE_RJ45;Electronique;panel;25.0;12.0;8.0;2.4;"Fiche RJ45 avec manchon (25 mm estimés) ; câble avec boucle de charnière"
+C.FJ6;FICHE_USB_C;Electronique;panel;22.0;12.4;6.5;1.8;"Surmoulage maximal 12,35 x 6,5 mm ; câble court vers l'embase COM2"
+C.FJ9;FICHE_MICROFIT_FAISCEAU;Electronique;panel;28.2;8.0;13.0;2.9;Faisceau de charnière : 24 V, CAN FD, 2 x RS-485 isolées, chien de garde, ouverture
 COM2;USB_C_SERVICE_EMBASE_PANNEAU;Electronique;panel;18.0;10.0;16.5;1.2;"Embase USB-C étanche à visser (capuchon), câble court vers la CPU ; RS-485 et CAN d'extension sur le bornier TBTS"
-E010;CONNECTEUR_FAISCEAU_16P;Electronique;panel;25.0;8.0;9.0;1.8;Faisceau de charnière : 24 V, CAN FD, 2 x RS-485 isolées, chien de garde, ouverture
 E011;PCB_FACADE_2C_L;Electronique;panel;255.0;180.0;1.6;38.4;"Touches, codeur, voyants ; recouvre la CPU sur y -45..-30 (connecteur carte-à-carte)"
-E012;CONNECTEUR_CARTE_A_CARTE_5mm;Electronique;panel;30.0;6.0;5.0;0.9;"2 x 10 contacts, hauteur 5 mm (ex. Samtec, Hirose ; référence à choisir)"
+E012;CONNECTEUR_CARTE_A_CARTE_5mm;Electronique;panel;14.0;6.0;5.0;0.4;"J7 (CPU) / J1 (façade), 2 x 10 contacts 1,27 mm ; couple de 5 mm de haut à choisir"
 E0131;ENTRETOISE_CPU_FACADE_5mm;Fixation;panel;6.0;6.0;5.0;0.1;Tient le bas de la CPU sous la carte de façade
 E0132;ENTRETOISE_CPU_FACADE_5mm;Fixation;panel;6.0;6.0;5.0;0.1;Tient le bas de la CPU sous la carte de façade
 B01;TOUCHE_CAPUCHON_13x13;Interface;panel;13.0;13.0;15.0;2.5;Tact switch sur la carte de façade + capuchon (dépasse de 5 mm)

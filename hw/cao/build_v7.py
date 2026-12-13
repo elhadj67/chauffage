@@ -19,8 +19,10 @@ la revue :
   5. presse-étoupes : perçages 20,5 / 25,5 mm, contre-écrous à l'intérieur ;
   6. empilement panneau > écran > brides > entretoises > carte CPU sans
      interférence ;
-  7. borniers aux longueurs réelles (230 V : 27 x 5,08 mm ; TBTS : 2 étages
-     de 40 x 3,5 mm) ;
+  7. cartes réelles (13/12/2026) : trous de fixation, borniers, relais, alimentation,
+     commutateurs et connecteurs placés d'après les circuits KiCad (cartes.json, écrit par
+     extraire_cartes.py). TBTS : 6 embases MCDN à 2 étages en bas. 230 V : J11 à J16 et
+     J1 en bas, J17 à J22 EN HAUT de la carte. Fiches et broches soudées comprises ;
   8. chemins relatifs, contrôle automatique des interférences porte fermée et
      des débattements de la porte et du panneau.
 
@@ -30,6 +32,7 @@ le dos (0) vers la face (160).
 Usage : python build_v7.py   (CadQuery 2.x) -> dossier V7/ à côté du script.
 """
 import csv
+import json
 import math
 import os
 
@@ -39,6 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "V7")
 STEP_DIR = os.path.join(OUT, "PIECES_STEP")
 os.makedirs(STEP_DIR, exist_ok=True)
+CARTES = json.load(open(os.path.join(HERE, "cartes.json"), encoding="utf-8"))
 
 # ---------------------------------------------------------------- cotes
 W, H = 380.0, 280.0          # hors tout (face)
@@ -103,18 +107,26 @@ for y in (-40, 40):
     base = base.union(box(XI + 12.5 - 1, 2, 4, (-XI + 1 + 12.5) / 2, y, T + 2))     # x -186..12.5
     base = base.union(box(XI - 21.5 - 1, 2, 4, (21.5 + XI - 1) / 2, y, T + 2))     # x 21.5..186
 
-# Bossages d'inserts M3 (Ø 8, hauteur 6 mm) sous les deux cartes du fond
+# Cartes du fond : bossages d'inserts M3 (Ø 8, hauteur 6 mm) sous les trous réels des circuits
 PCB_Y0, PCB_Y1 = -98.0, 117.0
 PCB_TBT = (-178.0, 7.0)
 PCB_HV = (27.0, 172.0)
-BOSS = []
-for (x0, x1) in (PCB_TBT, PCB_HV):
-    for x in (x0 + 6, x1 - 6):
-        for y in (PCB_Y0 + 6, PCB_Y1 - 6):
-            BOSS.append((x, y))
-    BOSS.append(((x0 + x1) / 2, (PCB_Y0 + PCB_Y1) / 2))
+
+
+def fond(x0, X, Y):
+    """Repère KiCad d'une carte du fond (Y vers le bas) -> repère du coffret."""
+    return x0 + X, PCB_Y1 - Y
+
+
+BOSS = [fond(x0, *t) for nom, x0 in (("tbts", PCB_TBT[0]), ("puissance", PCB_HV[0]))
+        for t in CARTES[nom]["trous"].values()]
 for (x, y) in BOSS:
     base = base.union(cyl_z(4, T, T + 6, x, y).cut(cyl_z(1.9, T, T + 7, x, y)))
+# Appuis sans vis (Ø 4, isolants) : coins gauches de la carte de puissance, qui n'a que 3 trous, et milieu de
+# la carte TBTS. Points choisis sur le cuivre du dos : aucune pastille à moins de 4,5 mm, aucune piste
+# 230 V de la carte de puissance à moins de 5 mm de l'axe.
+for (x, y) in (fond(PCB_HV[0], 4, 4), fond(PCB_HV[0], 5, 212), fond(PCB_TBT[0], 82, 81)):
+    base = base.union(cyl_z(2, T, T + 6, x, y))
 
 # Glissières de la cloison (fond + parois haute et basse), cloison x 15.5..18.5
 for xr in (13.5, 18.5):
@@ -166,34 +178,112 @@ add("E001", "PCB_TBT_185x215", box(185, 215, 1.6, sum(PCB_TBT) / 2, (PCB_Y0 + PC
 add("E002", "PCB_230V_145x215", box(145, 215, 1.6, sum(PCB_HV) / 2, (PCB_Y0 + PCB_Y1) / 2, ZP + 0.8),
     "base", "pcb", "Electronique", "Carte de puissance")
 ZC = ZP + 1.6                                  # dessus des cartes
-add("E003", "ALIM_IRM60_87x52x30", box(87, 52, 30, 110, 82, ZC + 15), "base", "black", "Electronique",
-    "MEAN WELL IRM-60-24")
-k = 0
-for row_y in (-40, -5):
-    for i in range(6):
-        k += 1
-        add(f"R{k:02d}", "RELAIS_G2RL_29x12.7x15.7", box(12.7, 29, 15.7, 40 + i * 21, row_y, ZC + 7.85),
-            "base", "relay", "Electronique", "Omron G2RL-1A-E (encombrement)")
-for i in range(12):
-    add(f"S{i+1:02d}", "COMMUTATEUR_FORCAGE", box(6, 10, 7, 36 + i * 10.6, 30, ZC + 3.5), "base", "black",
-        "Electronique", "Auto/0/1")
-add("TH01", "BORNIER_230V_27x5.08", box(137.2, 13, 25, 99.5, -86, ZC + 12.5), "base", "hv", "Electronique",
-    "27 pôles 5,08 mm, fiche comprise")
-add("TL079A", "BORNIER_TBTS_79P_ETAGE1", box(140, 10, 19, -90, -88, ZC + 9.5), "base", "lv", "Electronique",
-    "1er étage, fiche comprise")
-add("TL079B", "BORNIER_TBTS_79P_ETAGE2", box(140, 10, 27, -90, -78, ZC + 13.5), "base", "lv", "Electronique",
-    "2e étage, fiche comprise")
 
-add("U001", "COPROCESSEUR_TBTS_CANFD", box(12, 12, 2, -122, 64, ZC + 1), "base", "black", "Electronique",
-    "RA4E2 : modules logiques @1 UI-8, @2 UI-8, @3 DI-16, @6 AO-4")
-add("U002", "COPROCESSEUR_PUISSANCE_CANFD", box(12, 12, 2, 163, -60, ZC + 1), "base", "black", "Electronique",
-    "RA4E2 : @4 DO-8R, @5 DO-4R ; hors de l'alimentation")
+# Hauteurs (mm) par empreinte. Modèles 3D KiCad : MSTBA 8,6, IRM-60 29,6, condensateurs 10,5 ;
+# plans des fabricants : MCDN 15,2, commutateurs, G2RL ; estimées : Micro-Fit, self, fusible, RJ45.
+HAUTEUR = [("Converter_ACDC", 30, "ALIM_IRM60", "black", "MEAN WELL IRM-60-24"),
+           ("Relay_SPDT", 15.7, "RELAIS_G2RL", "relay", "Omron G2RL-1-E"),
+           ("PhoenixContact_MSTBA", 8.6, "EMBASE_MSTBA_5.08", "hv", "Phoenix MSTBA 2,5"),
+           ("PhoenixContact_MCDN", 15.2, "EMBASE_MCDN_2x8_3.5", "lv", "Phoenix MCDN 1,5/ 8-G1-3,5 P26THR, 2 étages"),
+           ("Molex_Micro-Fit", 10, "EMBASE_MICROFIT", "black", "Molex Micro-Fit 3.0 verticale (hauteur estimée)"),
+           ("Choke_Schaffner", 18, "SELF_MODE_COMMUN", "black", "Schaffner RN102 (hauteur estimée)"),
+           ("Fuseholder_Clip", 11, "FUSIBLE_5x20", "metal", "Porte-fusible 5 x 20 (hauteur estimée)"),
+           ("RV_Disc", 12, "VARISTANCE", "relay", ""),
+           ("C_Rect_L13", 10, "CONDENSATEUR_RC", "relay", ""),
+           ("CP_Elec", 10.5, "CONDENSATEUR_CHIMIQUE", "metal", ""),
+           ("LQFP-64", 1.6, "COPROCESSEUR_RA4E2", "black", "Co-processeur CAN FD de la carte"),
+           ("BGA-224", 1.4, "RA8D1_BGA224", "black", "R7FA8D1AHECBD, BGA 13 x 13 pas 0,8"),
+           ("TSOP-II-54", 1.2, "SDRAM_TSOP54", "black", "IS42S16160J 256 Mbit x16"),
+           ("SOIC-", 2.8, "ISOLATEUR_SOIC", "black", "ADM2587E / isolateur"),
+           ("BatteryHolder", 4.5, "PILE_CR2032", "metal", "Keystone 3034"),
+           ("RJ45_", 13.5, "RJ45_ETHERNET", "metal", "Würth 7499010211A (hauteur estimée)"),
+           ("USB_C_", 3.3, "USB_C_SERVICE_CPU", "metal", "GCT USB4105"),
+           ("PinHeader_1x03", 8.5, "BARRETTE_1x03", "black", ""),
+           ("SW_SPST_PTS645", 4.3, "BOUTON_RESET", "black", "")]
+
+
+def composants(carte, prefixe, zone_vers_xy, z, sens, groupe):
+    """Un pavé par composant listé dans HAUTEUR ; broches soudées (traversants) dépassant du dos."""
+    for ref, c in CARTES[carte]["composants"].items():
+        regle = next((r for r in HAUTEUR if c["emp"].startswith(r[0])), None)
+        if regle is None or c["face"] != "F":
+            continue
+        _, h, nom, mat, note = regle
+        x0, x1, y0, y1 = c["zone"]
+        (xa, ya), (xb, yb) = zone_vers_xy(x0 + 0.5, y0 + 0.5), zone_vers_xy(x1 - 0.5, y1 - 0.5)
+        corps = box(abs(xb - xa), abs(yb - ya), h, (xa + xb) / 2, (ya + yb) / 2, z + sens * h / 2)
+        add(f"{prefixe}{ref}", nom, corps, groupe, mat, "Electronique", note)
+
+
+def broches(carte, vers_xy, z_dos, sens, longueur):
+    """Broches soudées des composants traversants, en un seul solide composé."""
+    pts = [vers_xy(*q) for c in CARTES[carte]["composants"].values() for q in c["pth"]]
+    return cq.Compound.makeCompound([
+        cq.Solid.makeCylinder(0.8, longueur, cq.Vector(x, y, z_dos), cq.Vector(0, 0, sens)) for x, y in pts])
+
+
+def xy_tbt(X, Y):
+    return fond(PCB_TBT[0], X, Y)
+
+
+def xy_hv(X, Y):
+    return fond(PCB_HV[0], X, Y)
+
+
+composants("tbts", "T.", xy_tbt, ZC, 1, "base")
+composants("puissance", "H.", xy_hv, ZC, 1, "base")
+BROCHE = 2.5                                   # dépassement au dos, broches recoupées (MSTBA livrées à 2,4 mm)
+add("T.BR", "BROCHES_SOUDEES_TBTS", broches("tbts", xy_tbt, ZP, -1, BROCHE), "base", "metal", "Electronique",
+    "Dos de la carte, 2,5 mm (à recouper si plus long)")
+add("H.BR", "BROCHES_SOUDEES_230V", broches("puissance", xy_hv, ZP, -1, BROCHE), "base", "metal", "Electronique",
+    "Dos de la carte, 2,5 mm (à recouper si plus long)")
+
+# Fiches branchées. MSTB 2,5 : 18,3 x 15 mm, dépasse d'environ 10 mm de l'embase (à vérifier sur pièce).
+# FMC 1,5 : 29,6 mm depuis le dos de l'embase MCDN, 16 mm de haut.
+FICHE_HV, FICHE_TB = 10.0, 16.3
+bouts = {"hv_haut": -999.0, "hv_bas": 999.0, "tb": 999.0}
+for ref, c in CARTES["puissance"]["composants"].items():
+    if not c["emp"].startswith("PhoenixContact_MSTBA"):
+        continue
+    x0, x1, y0, y1 = c["zone"]
+    n_pol = 3 if "1x03" in c["emp"] else 2
+    haut = c["pos"][1] < 100                   # J17 à J22 : sortie vers la paroi du haut
+    xm, yf = xy_hv((x0 + x1) / 2, y0 + 0.5 if haut else y1 - 0.5)
+    s = 1 if haut else -1
+    add(f"H.F{ref}", f"FICHE_MSTB_{n_pol}P", box(5.08 * n_pol, FICHE_HV, 15, xm, yf + s * FICHE_HV / 2, ZC + 7.5),
+        "base", "hv", "Electronique", "Phoenix MSTB 2,5/..-ST-5,08, partie hors de l'embase")
+    bouts["hv_haut" if haut else "hv_bas"] = yf + s * FICHE_HV
+for ref, c in CARTES["tbts"]["composants"].items():
+    if c["emp"].startswith("PhoenixContact_MCDN"):
+        x0, x1, y0, y1 = c["zone"]
+        xm, yf = xy_tbt((x0 + x1) / 2, y1 - 0.5)
+        add(f"T.F{ref}", "FICHES_FMC_2x8", box(28.6, FICHE_TB, 16, xm, yf - FICHE_TB / 2, ZC + 8), "base", "lv",
+            "Electronique", "2 fiches Phoenix FMC 1,5/ 8-ST-3,5, partie hors de l'embase")
+        bouts["tb"] = yf - FICHE_TB
+for carte, pre, conv in (("tbts", "T.", xy_tbt), ("puissance", "H.", xy_hv)):
+    for ref, c in CARTES[carte]["composants"].items():
+        if c["emp"].startswith("Molex_Micro-Fit"):
+            x0, x1, y0, y1 = c["zone"]
+            xm, ym = conv((x0 + x1) / 2, (y0 + y1) / 2)
+            add(f"{pre}F{ref}", "FICHE_MICROFIT", box(x1 - x0 - 1, 8, 13, xm, ym, ZC + 16.5), "base", "black",
+                "Electronique", "Fiche et départ des fils (hauteur estimée)")
+
+# Commutateurs de forçage E-Switch 200MSP3 : corps 8,13 x 5,08 x 8,64, canon Ø6 jusqu'à 14,2 mm, levier jusqu'à 23,6 mm
+LEVIER = 23.6
+for ref, c in CARTES["puissance"]["composants"].items():
+    if c["emp"].startswith("SW_E-Switch"):
+        x0, x1, y0, y1 = c["zone"]
+        x, y = xy_hv((x0 + x1) / 2, (y0 + y1) / 2)
+        corps = box(5.08, 8.13, 8.64, x, y, ZC + 4.32).union(cyl_z(3, ZC + 8, ZC + 14.2, x, y)).union(
+            cyl_z(1.5, ZC + 14, ZC + LEVIER, x, y))
+        add(f"H.{ref}", "COMMUTATEUR_FORCAGE", corps, "base", "black", "Electronique",
+            "E-Switch 200MSP3T1B1M2QE, Auto/0/1, levier compris (au repos au centre)")
 
 # ---------------------------------------------------------------- plaquettes de jonction (prototype imprimé)
 # À cheval sur les lignes de coupe X=0 / Y=0 des quadrants imprimés (section.py), 2 trous M3 ;
 # les trous correspondants sont à percer dans les morceaux imprimés. Sans objet en injection.
 SPLICE = [  # (code, x, y, z, w, h, d, axe des trous)
-    ("PLD1", 0, 70, T + 1.5, 18, 34, 3, "z"), ("PLD2", 0, -70, T + 1.5, 18, 34, 3, "z"),         # fond, coupe X=0
+    ("PLD1", 0, 70, T + 1.5, 18, 34, 3, "z"), ("PLD2", 0, -116, T + 1.5, 18, 34, 3, "z"),        # fond, coupe X=0 (PLD2 écartée du bossage TBTS)
     ("PLD3", -120, 0, T + 1.5, 34, 18, 3, "z"), ("PLD4", 130, 0, T + 1.5, 34, 18, 3, "z"),       # fond, coupe Y=0
     ("PLG1", -XI + 1.5, 0, 60, 3, 34, 18, "x"), ("PLG2", XI - 1.5, 0, 60, 3, 34, 18, "x"),     # côtés, coupe Y=0
     ("PLG3", -5, YI - 1.5, 60, 34, 3, 18, "y"), ("PLG4", -5, -YI + 1.5, 60, 34, 3, 18, "y"),     # haut / bas, coupe X=0
@@ -247,9 +337,16 @@ for (x, y) in LEDS:
 ZB = 105.6                                     # face avant de la carte CPU
 ZF0, ZF1 = 110.6, 112.2                        # carte de façade (dos, face)
 CPU_X, CPU_Y = (-150.0, 50.0), (-45.0, 95.0)
-CPU_BOSS = [(-144, 89), (44, 89)]              # haut de la CPU : entretoises vers le panneau
+
+
+def xy_cpu(X, Y):
+    """Repère KiCad de la CPU (face F vers le fond du coffret) -> repère du coffret."""
+    return CPU_X[1] - X, CPU_Y[1] - Y
+
+
+CPU_BOSS = [xy_cpu(*CARTES["cpu"]["trous"][h]) for h in ("H2", "H1")]   # haut de la CPU : entretoises vers le panneau
 for (x, y) in CPU_BOSS:
-    panel = panel.union(cyl_z(4, ZB, ZPAN0, x, y).cut(cyl_z(1.9, ZB - 1, ZPAN0 - 2, x, y)))
+    panel = panel.union(cyl_z(3.5, ZB, ZPAN0, x, y).cut(cyl_z(1.9, ZB - 1, ZPAN0 - 2, x, y)))
 FAC_BOSS = [(-120, -80), (125, -80), (125, 90), (55, 90)]
 for (x, y) in FAC_BOSS:                        # carte de façade : entretoises vers le panneau
     panel = panel.union(cyl_z(3.5, ZF1, ZPAN0, x, y).cut(cyl_z(1.4, ZF1 - 1, ZPAN0 - 1.5, x, y)))
@@ -290,26 +387,33 @@ for (x, y), side in zip(BR_BOSS, ("G", "D")):
 cw, ch = CPU_X[1] - CPU_X[0], CPU_Y[1] - CPU_Y[0]
 add("E006", "PCB_CPU_6C_200x140", box(cw, ch, 1.6, sum(CPU_X) / 2, sum(CPU_Y) / 2, ZB - 0.8), "panel", "pcb",
     "Electronique", "RA8D1 BGA-224 + SDRAM + Flash octale + FRAM + Ethernet + RS-485 + CAN FD ; connecteur d'écran")
-add("E007", "RA8D1_R7FA8D1AHECBD_BGA224", box(13, 13, 1.4, -40, 30, ZB - 1.6 - 0.7), "panel", "black",
-    "Electronique", "BGA 13x13 pas 0,8 ; sans MIPI ; écran sur broches LCD groupe _B, SDRAM groupe _A")
-add("E008", "SDRAM_TSOP54", box(22, 11, 1.2, -90, 30, ZB - 1.6 - 0.6), "panel", "black", "Electronique",
-    "IS42S16160J 256 Mbit x16")
-add("COM1", "RJ45_ETHERNET", box(16, 13, 13, 20, 60, ZB - 1.6 - 6.5), "panel", "metal", "Electronique",
-    "Face arrière ; câble Ethernet avec boucle de charnière")
+composants("cpu", "C.", xy_cpu, ZB - 1.6, -1, "panel")
+add("C.BR", "BROCHES_SOUDEES_CPU", broches("cpu", xy_cpu, ZB, 1, 2.0), "panel", "metal", "Electronique",
+    "Face avant de la CPU, 2 mm")
+# Fiches des connecteurs latéraux (côté charnière) : partie hors de l'embase, jusqu'au départ du câble
+zr = CARTES["cpu"]["composants"]["J5"]["zone"]
+xr, yr = xy_cpu(zr[1] - 0.5, (zr[2] + zr[3]) / 2)
+add("C.FJ5", "FICHE_RJ45", box(25, 12, 8, xr - 12.5, yr, ZB - 1.6 - 6.5), "panel", "clear", "Electronique",
+    "Fiche RJ45 avec manchon (25 mm estimés) ; câble avec boucle de charnière")
+xu, yu = xy_cpu(196.72, CARTES["cpu"]["composants"]["J6"]["pos"][1])     # bouche de la prise (empreinte)
+add("C.FJ6", "FICHE_USB_C", box(22, 12.35, 6.5, xu - 11, yu, ZB - 1.6 - 1.65), "panel", "black", "Electronique",
+    "Surmoulage maximal 12,35 x 6,5 mm ; câble court vers l'embase COM2")
+zh = CARTES["cpu"]["composants"]["J9"]["zone"]
+xh, yh = xy_cpu((zh[0] + zh[1]) / 2, (zh[2] + zh[3]) / 2)
+add("C.FJ9", "FICHE_MICROFIT_FAISCEAU", box(zh[1] - zh[0] - 1, 8, 13, xh, yh, ZB - 1.6 - 16.5), "panel", "black",
+    "Electronique", "Faisceau de charnière : 24 V, CAN FD, 2 x RS-485 isolées, chien de garde, ouverture")
 add("COM2", "USB_C_SERVICE_EMBASE_PANNEAU", box(14, 8, 12, USBC[0], USBC[1], ZPAN0 - 6).union(
     box(18, 10, 1.5, USBC[0], USBC[1], ZPAN1 + 0.75)).cut(box(9, 3.5, 30, USBC[0], USBC[1], ZPAN1)),
     "panel", "black", "Electronique",
     "Embase USB-C étanche à visser (capuchon), câble court vers la CPU ; RS-485 et CAN d'extension sur le bornier TBTS")
-add("E010", "CONNECTEUR_FAISCEAU_16P", box(25, 8, 9, -110, 75, ZB - 1.6 - 4.5), "panel", "black", "Electronique",
-    "Faisceau de charnière : 24 V, CAN FD, 2 x RS-485 isolées, chien de garde, ouverture")
 
 # Carte de façade 2 couches en L : bande basse (touches, codeur) + colonne droite (voyants)
 facade = box(255, 55, 1.6, 2.5, -57.5, (ZF0 + ZF1) / 2).union(box(80, 125, 1.6, 90, 32.5, (ZF0 + ZF1) / 2))
 add("E011", "PCB_FACADE_2C_L", facade, "panel", "pcb", "Electronique",
     "Touches, codeur, voyants ; recouvre la CPU sur y -45..-30 (connecteur carte-à-carte)")
-add("E012", "CONNECTEUR_CARTE_A_CARTE_5mm", box(30, 6, ZF0 - ZB, -40, -37.5, (ZB + ZF0) / 2), "panel", "black",
-    "Electronique", "2 x 10 contacts, hauteur 5 mm (ex. Samtec, Hirose ; référence à choisir)")
-for i, (x, y) in enumerate(((-100, -37.5), (46, -41)), 1):      # trous H5 et H3 de la CPU (circuits du 11/12/2026)
+add("E012", "CONNECTEUR_CARTE_A_CARTE_5mm", box(14, 6, ZF0 - ZB, -40, -37.5, (ZB + ZF0) / 2), "panel", "black",
+    "Electronique", "J7 (CPU) / J1 (façade), 2 x 10 contacts 1,27 mm ; couple de 5 mm de haut à choisir")
+for i, (x, y) in enumerate([xy_cpu(*CARTES["cpu"]["trous"][h]) for h in ("H5", "H3")], 1):
     add(f"E013{i}", "ENTRETOISE_CPU_FACADE_5mm", cyl_z(3, ZB, ZF0, x, y), "panel", "metal", "Fixation",
         "Tient le bas de la CPU sous la carte de façade")
 for i, (x, y) in enumerate(BTN, 1):
@@ -444,7 +548,17 @@ for ang in range(91, 121):
 gaps = {
     "Bouton codeur -> vitre (mm)": 154.5 - 1.5 - 144.0,
     "Bouton codeur -> tête de vis de vitre (mm)": 148.4 - 144.0,
-    "Carte CPU (arrière) -> alimentation 230 V (mm)": (ZB - 1.6 - 13) - (ZC + 30),
+    "CPU (RJ45, 13,5 mm) -> alimentation 230 V (mm)": (ZB - 1.6 - 13.5) - (ZC + 30),
+    "CPU (fiche du faisceau) -> composants TBTS (mm)": (ZB - 1.6 - 23) - (ZC + 23),
+    "Levier des commutateurs -> dos de la façade (mm)": ZF0 - (ZC + LEVIER),
+    "Broches soudées -> fond (mm)": 6 - BROCHE,
+    "Fiches TBTS -> paroi basse (mm)": bouts["tb"] + YI,
+    "Fiches TBTS -> contre-écrous (mm)": bouts["tb"] + YI - 5,
+    "Fiches 230 V du bas -> paroi basse (mm)": bouts["hv_bas"] + YI,
+    "Fiches 230 V du bas -> contre-écrous (mm)": bouts["hv_bas"] + YI - 5,
+    "Fiches 230 V du haut -> paroi haute (mm)": YI - bouts["hv_haut"],
+    "Fiche RJ45 -> paroi gauche (mm)": (xr - 25) + XI,
+    "Fiche USB-C -> paroi gauche (mm)": (xu - 22) + XI,
     "Bas des cartes -> paroi basse (mm)": PCB_Y0 - (-YI),
     "Carte TBTS -> cloison (mm)": 15.5 - PCB_TBT[1],
     "Carte 230 V -> cloison (mm)": PCB_HV[0] - 18.5,

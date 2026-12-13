@@ -282,6 +282,8 @@ Routage Freerouting, complet : 30 vias, 1,9 m de pistes. DRC : **0 violation, 0 
 
 **Liaison avec la CPU (11/12/2026)** : sur la CPU, J7 est passé sur la face B (côté panneau) en (90 ; 132,5), tourné de 270°. Chaque broche tombe en face de la même broche de J1 (écart ≤ 0,15 mm). Repère de la CPU vu de sa face F (arrière, composants) : x_CAO = 50 − X, y_CAO = 95 − Y. Entretoises CPU / façade : le trou H3 existant de la CPU (4 ; 136) et un nouveau trou H5 (150 ; 132,5) ; trous M3 de la façade en face ; CAO (`build_v7.py`) mise à jour.
 
+**CAO du coffret (13/12/2026)** : `../cao/extraire_cartes.py` exporte les positions des quatre cartes vers `../cao/cartes.json`, relu par `build_v7.py`. À relancer après tout déplacement de composant ou de trou. Reste à corriger sur la CPU : **J6 (USB-C) est 3,3 mm en retrait du bord** prévu par l'empreinte, la fiche ne peut pas s'enfoncer à fond.
+
 ### À vérifier sur ces cartes
 
 - **RA4E2** : valeur du condensateur VCL (4,7 µF provisoire, à prendre dans le manuel matériel RA4E2) ; affectation des broches à valider dans le FSP Configurator, comme pour la CPU.
