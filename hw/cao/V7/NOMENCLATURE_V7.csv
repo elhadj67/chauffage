@@ -1,5 +1,5 @@
 ﻿Repere;Designation;Famille;Groupe;X_mm;Y_mm;Z_mm;Volume_cm3;Notes
-M001;COQUE_FOND_PC_ABS;Enveloppe;base;396.0;340.0;136.0;878.2;"PC/ABS UL94 V-0 ; parois et fond 3 mm ; gorge joint 4x4 ; dépouilles à ajouter (1° mini)"
+M001;COQUE_FOND_PC_ABS;Enveloppe;base;396.0;340.0;136.0;896.0;"PC/ABS UL94 V-0 ; parois et fond 3 mm ; gorge joint 4x4 ; dépouilles à ajouter (1° mini)"
 J001;JOINT_CORDON_4x5;Etancheite;base;376.0;276.0;5.0;25.5;"Cordon continu, angles R>=6 ; dépasse de 1 mm, compressé 1,5 mm par la nervure (30 %)"
 I001;CLOISON_ISOLANTE;Isolation;base;3.0;273.0;70.0;57.2;"PC V-0 GWFI 850 °C ; x 15,5..18,5 ; Z 3..73 ; distances 230 V/TBTS à justifier"
 E001;PCB_TBT_185x215;Electronique;base;185.0;215.0;1.6;63.6;"Carte d'entrées ; bord bas Y=-98 (39 mm de câblage)"
@@ -118,9 +118,19 @@ W03;FILS_RELAIS_Q3;Cablage;base;26.8;29.4;28.2;1.3;"Ø 4 mm sur isolant ; 46 mm 
 W04;FILS_RELAIS_Q4;Cablage;base;22.7;29.4;23.6;1.2;"Ø 4 mm sur isolant ; 41 mm de la fiche à la paroi, sans le mou"
 W05;FILS_RELAIS_Q5;Cablage;base;13.7;29.4;28.2;1.2;"Ø 4 mm sur isolant ; 42 mm de la fiche à la paroi, sans le mou"
 W06;FILS_RELAIS_Q6;Cablage;base;17.6;29.4;28.2;1.2;"Ø 4 mm sur isolant ; 43 mm de la fiche à la paroi, sans le mou"
-W00;FILS_SECTEUR_L_N_PE;Cablage;base;16.6;29.4;23.6;1.6;"Ø 4 mm sur isolant ; 38 mm de la fiche à la paroi, sans le mou"
+W00;FILS_SECTEUR_L_N;Cablage;base;12.0;29.4;23.6;1.1;"Ø 4 mm sur isolant ; 38 mm de la fiche à la paroi, sans le mou"
 EC01;EMBASE_COLLIER_19x19;Fixation;base;19.0;19.0;5.0;1.8;"Embase adhésive et collier ; retient les fils 230 V du bas si une fiche se débranche"
 EC02;EMBASE_COLLIER_19x19;Fixation;base;19.0;19.0;5.0;1.8;"Embase adhésive et collier ; retient les fils 230 V du bas si une fiche se débranche"
+PE01;BARRETTE_DE_TERRE_16_DEPARTS;Terre;base;30.0;141.0;16.0;67.7;Legrand 0 048 35 : 16 x 1,5 à 16 mm² + 1 x 6 à 25 mm², isolée IP2X, 141 x 30 x 16 mm
+PE02;PLAT_SUPPORT_12x2;Terre;base;12.0;173.0;2.0;4.1;"Laiton ou acier zingué, 173 mm, 2 trous de 4,2 ; au potentiel de la terre"
+PE03;SUPPORT_ISOLANT_BARRETTE_PE;Terre;base;36.7;17.0;4.0;2.4;"PC V-0, 4 mm, 2 vis M3 dans les inserts de la coque ; vis M4 à tête fraisée par-dessous pour le plat"
+PE04;SUPPORT_ISOLANT_BARRETTE_PE;Terre;base;36.7;17.0;4.0;2.4;"PC V-0, 4 mm, 2 vis M3 dans les inserts de la coque ; vis M4 à tête fraisée par-dessous pour le plat"
+W31;TERRES_RELAIS_1;Cablage;base;148.0;107.7;21.1;9.5;"Vert-jaune, 3 fil(s) ; 251 mm sans le mou"
+W32;TERRES_RELAIS_2;Cablage;base;98.0;130.5;21.1;8.3;"Vert-jaune, 3 fil(s) ; 221 mm sans le mou"
+W33;TERRES_RELAIS_3;Cablage;base;123.0;153.3;36.9;10.3;"Vert-jaune, 3 fil(s) ; 274 mm sans le mou"
+W34;TERRES_RELAIS_4;Cablage;base;73.0;176.1;36.9;9.5;"Vert-jaune, 3 fil(s) ; 252 mm sans le mou"
+W35;TERRE_SECTEUR;Cablage;base;35.0;76.9;32.9;1.7;"Vert-jaune, 1 fil(s) ; 126 mm sans le mou"
+W36;TERRE_CARTE_H1;Cablage;base;14.0;44.0;54.3;1.3;"Vert-jaune, 1 fil(s) ; 97 mm sans le mou"
 W20;CABLE_LIAISON_TBTS_J2_J1;Cablage;base;325.6;10.0;51.4;12.3;"4 x 0,5 mm² sous gaine, 300/500 V, Ø 6 mm ; 24 V et CAN FD ; passe au-dessus de la cloison"
 G003;CAVALIER_CLOISON_PASSE_CABLE;Fixation;base;6.2;14.0;25.0;1.4;"PC V-0, collé sur la cloison côté TBTS ; maintient la liaison à distance de la goulotte"
 PLD1;PLAQUETTE_JONCTION_IMPRESSION;Fixation;base;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants, 2 x M3
@@ -147,16 +157,16 @@ PG207;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, fileta
 EC207;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
 PG208;PRESSE_ETOUPE_M20;Presse-etoupe;base;24.0;22.0;24.0;9.5;Corps Ø24, filetage M20x1,5
 EC208;ECROU_M20;Presse-etoupe;base;27.8;5.0;27.8;1.5;Intérieur, clé de 24 (Ø 27,7 sur angles)
-PG251;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
-EC251;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
-PG252;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
-EC252;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
-PG253;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
-EC253;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
-PG254;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
-EC254;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
-PG255;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;Corps Ø30, filetage M25x1,5
-EC255;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, clé de 30 (Ø 34,6 sur angles)
+PG251;PRESSE_ETOUPE_M25_3_CABLES;Presse-etoupe;base;39.0;44.0;39.0;50.5;OBO V-TEC TB25 3x9 (2024928), ou 3x7 (2024927) selon le câble
+EC251;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, Ø 34,6 sur angles
+PG252;PRESSE_ETOUPE_M25_3_CABLES;Presse-etoupe;base;39.0;44.0;39.0;50.5;OBO V-TEC TB25 3x9 (2024928), ou 3x7 (2024927) selon le câble
+EC252;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, Ø 34,6 sur angles
+PG253;PRESSE_ETOUPE_M25;Presse-etoupe;base;30.0;24.0;30.0;16.3;"Corps Ø30, filetage M25x1,5 ; câble secteur seul"
+EC253;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, Ø 34,6 sur angles
+PG254;PRESSE_ETOUPE_M25_3_CABLES;Presse-etoupe;base;39.0;44.0;39.0;50.5;OBO V-TEC TB25 3x9 (2024928), ou 3x7 (2024927) selon le câble
+EC254;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, Ø 34,6 sur angles
+PG255;PRESSE_ETOUPE_M25_3_CABLES;Presse-etoupe;base;39.0;44.0;39.0;50.5;OBO V-TEC TB25 3x9 (2024928), ou 3x7 (2024927) selon le câble
+EC255;ECROU_M25;Presse-etoupe;base;34.6;5.0;34.6;2.2;Intérieur, Ø 34,6 sur angles
 P001;PANNEAU_INTERIEUR_PC_ABS;Enveloppe;panel;362.0;252.0;21.4;227.0;"PC/ABS V-0 3 mm ; fenêtre 158x90 ; charnière gauche ; bossages intégrés"
 PLP1;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3
 PLP2;PLAQUETTE_JONCTION_PANNEAU;Fixation;panel;18.0;34.0;3.0;1.8;Prototype imprimé uniquement : relie deux quadrants du panneau, 2 x M3

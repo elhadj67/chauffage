@@ -1,6 +1,6 @@
 CONTRÔLE AUTOMATIQUE — COFFRET V7
 ========================================
-Pièces : 240
+Pièces : 250
 
 Interférences porte fermée :
   aucune collision
@@ -41,16 +41,22 @@ Distance entre le 230 V (fils, fiches) et la TBTS, objectif 8 mm :
   W08      -> H.SW1      17.3 mm   dans l'air
   W11      -> H.SW1      19.1 mm   dans l'air
   H.FJ11   -> E001       26.0 mm   cloison entre les deux
+  W34      -> COM2       26.6 mm   dans l'air
   H.FJ17   -> E001       27.2 mm   cloison entre les deux
   H.FJ22   -> H.F2       28.3 mm   dans l'air
   W01      -> T.FX6      28.6 mm   cloison entre les deux
+  W33      -> COM2       33.2 mm   dans l'air
+  W35      -> COM2       35.4 mm   dans l'air
   H.FJ12   -> E001       39.6 mm   cloison entre les deux
   H.FJ18   -> E001       39.8 mm   cloison entre les deux
   H.FJ21   -> H.C22      39.9 mm   dans l'air
   W02      -> T.FX6      39.9 mm   cloison entre les deux
+  W31      -> T.FX6      41.2 mm   cloison entre les deux
   W03      -> T.FX6      44.3 mm   cloison entre les deux
   H.FJ19   -> W20        46.4 mm   dans l'air
   H.FJ20   -> W20        46.4 mm   dans l'air
+  W32      -> COM2       46.7 mm   dans l'air
+  W36      -> COM2       49.7 mm   dans l'air
   H.FJ13   -> E001       53.2 mm   cloison entre les deux
   H.FJ14   -> E001       66.8 mm   cloison entre les deux
   W04      -> E001       68.4 mm   cloison entre les deux
@@ -60,6 +66,13 @@ Distance entre le 230 V (fils, fiches) et la TBTS, objectif 8 mm :
   W05      -> E011       80.3 mm   dans l'air
   W06      -> E011       80.3 mm   dans l'air
   H.FJ1    -> COM2       82.4 mm   dans l'air
+
+Barrette de terre (PE01) et son plat (PE02) :
+  PE01 -> TBTS                       31.1 mm   (W20)
+  PE01 -> bornes et fiches 230 V     15.4 mm   (H.PS1)
+  PE02 -> TBTS                       15.1 mm   (W20)
+  PE02 -> bornes et fiches 230 V     13.4 mm   (H.PS1)
+  fils utilisés : 13 départs sur 16, plus l'arrivée (terre du secteur)
 
 Longueur des fils, de la fiche à la paroi du bas (mm, sans le mou) :
   secteur      38
@@ -75,7 +88,13 @@ Longueur des fils, de la fiche à la paroi du bas (mm, sans le mou) :
   Q10         445
   Q11         462
   Q12         490
+  terre relais 1    251
+  terre relais 2    221
+  terre relais 3    274
+  terre relais 4    252
+  terre secteur     126
+  terre carte_h1      97
   liaison     420   (TBTS, J2 puissance -> J1 entrées)
 
 Masses estimées (PC/ABS 1,18 g/cm3) :
-  coque 1036 g, porte 213 g, panneau 268 g
+  coque 1057 g, porte 213 g, panneau 268 g

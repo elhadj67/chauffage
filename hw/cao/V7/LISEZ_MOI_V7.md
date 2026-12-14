@@ -6,7 +6,7 @@
 |---|---|
 | `../build_v7.py` | Script CadQuery, **modèle de référence modifié directement**. Il a été créé par `../V6/make_v7.py` à partir de `../build_v4.py`, mais ce générateur ne doit plus être relancé : il effacerait les corrections du 28/10/2026 |
 | `../section_v7.py` | Découpe pour plateau de 220 mm : coque, porte et panneau |
-| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 240 pièces |
+| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 250 pièces |
 | `PIECES_STEP/` | Un STEP par pièce |
 | `NOMENCLATURE_V7.csv` | Nomenclature |
 | `CONTROLE_V7.txt` | Contrôle intégré : interférences, débattements, jeux, masses |
@@ -30,7 +30,9 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 - Borniers, fiches branchées, leviers des commutateurs, broches soudées et fiches de la CPU ajoutés au contrôle.
 - **Collision corrigée sur le circuit CPU** : la prise USB-C J6 était en retrait de 3,3 mm et la fiche butait sur la carte. J6 est maintenant au bord.
 - **Relais 7 à 12** (14/12/2026) : embases verticales MSTBVA, fils vers la porte. Les fiches coudées ne convenaient pas : 18,3 mm de dépassement pour 20,5 mm disponibles, sans la course de débranchement.
-- **Câblage 230 V modélisé** (14/12/2026) : fils, goulotte isolante contre la cloison (G001, G002), cavalier (G003) et liaison TBTS entre cartes (W20). Le contrôle mesure la distance de chaque fil et fiche 230 V à la TBTS : 9,3 mm au minimum pour un objectif de 8 mm. Les rayons de cintrage ne sont pas modélisés ; barrette PE et câbles TBTS de terrain non plus.
+- **Câblage 230 V modélisé** (14/12/2026) : fils, goulotte isolante contre la cloison (G001, G002), cavalier (G003) et liaison TBTS entre cartes (W20). Le contrôle mesure la distance de chaque fil et fiche 230 V à la TBTS : 9,3 mm au minimum pour un objectif de 8 mm. Les rayons de cintrage ne sont pas modélisés ; câbles TBTS de terrain non plus.
+- **Barrette de terre placée** (14/12/2026) : PE01 (Legrand 0 048 35), plat PE02 et supports isolants PE03 et PE04, le long de la paroi droite, avec les 14 fils de terre (W31 à W36). La coque reçoit deux colonnes à inserts M3 borgnes (x 177 à 187, y −77 et 82) ; la nervure droite à y = −60 s'arrête à z = 50 pour laisser passer les fils ; PLG2 descend à z = 30. **Les deux quadrants droits de la coque (M001_X+Y+ et M001_X+Y−) sont à réimprimer.**
+- **Presse-étoupes des relais** : encombrement du modèle OBO V-TEC TB25 à trois câbles (Ø39, 41 mm de dépassement). Perçages de la coque inchangés.
 - **Cartes CPU et façade écartées de 6,5 mm** au lieu de 5 (14/12/2026) : couple Harwin M50-3101045 / M50-3601042, entretoises de 6 mm et rondelle M3 de 0,5 mm.
 - Sections de la coque et du haut du panneau régénérées. **Un kit d'impression créé avant cette date est périmé** pour ces pièces.
 - Hauteurs estimées, faute de plan : Micro-Fit, RJ45, self, fusible ; dépassement des fiches MSTB (10 mm).
@@ -72,7 +74,7 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 | Interférences > 0,5 mm³ (`interference.py`) | 97, dont **33 à examiner** | **1**, la compression voulue du joint ; **0 à examiner** (contrôle du 28/10/2026, non relancé) |
 | Contrôle intégré, porte fermée (13/12/2026) | — | Aucune collision |
 | Ouverture de la porte / du panneau | Non vérifiée | Libre jusqu'à 120° / 90° (butée à prévoir à 90°) |
-| Presse-étoupes : coaxialité, jeu entre écrous | Conforme | Conforme : écart d'axe 0 mm, jeu entre bords ≥ 10 mm (M20) et 15 mm (M25) |
+| Presse-étoupes : coaxialité, jeu entre écrous | Conforme | Conforme : écart d'axe 0 mm, jeu entre bords ≥ 10 mm (M20) et 15 mm (M25) ; 11 mm avec les OBO à trois câbles (entraxe 50 mm, Ø39) |
 | Presse-étoupes : montage dans la paroi | — | 13 / 13 : traversent la paroi, passage libre, jeu radial < 0,5 mm |
 | Découpe pour plateau de 220 mm | 8 sections | 12 sections OK : coque en 4 × 198 × 170 × 136 mm, porte en 4 × 198 × 140 × 24,5 mm, panneau en 4 × ≤ 184 × 126 × ≤ 20 mm |
 | Validité des solides (coque, porte, panneau) | — | Valides |

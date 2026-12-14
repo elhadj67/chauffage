@@ -57,7 +57,7 @@ COL = {
     "shell": (0.80, 0.82, 0.80), "panel": (0.72, 0.75, 0.74), "black": (0.12, 0.13, 0.15),
     "pcb": (0.10, 0.42, 0.27), "metal": (0.60, 0.62, 0.64), "clear": (0.70, 0.82, 0.88),
     "seal": (0.05, 0.05, 0.06), "lv": (0.24, 0.60, 0.36), "hv": (0.30, 0.45, 0.70),
-    "relay": (0.12, 0.31, 0.60), "barrier": (0.90, 0.84, 0.61), "led": (0.9, 0.9, 0.9),
+    "relay": (0.12, 0.31, 0.60), "barrier": (0.90, 0.84, 0.61), "led": (0.9, 0.9, 0.9), "pe": (0.45, 0.72, 0.15),
 }
 
 parts = []   # dicts : code, name, solid, group, mat, family, notes
@@ -102,7 +102,8 @@ base = base.cut(ring(376, 276, 368, 268, 4, 10, 6, 134 + 0.01))
 # Nervures : 2 par paroi latérale (Z 3..100), 2 sur le fond (hauteur 4 mm)
 for sx in (-1, 1):
     for y in (-60, 60):
-        base = base.union(box(6, 2, 97, sx * (XI - 3), y, 3 + 97 / 2))
+        h = 47 if (sx, y) == (1, -60) else 97       # arrêtée à Z 50 : passage des fils de terre (colonne voisine)
+        base = base.union(box(6, 2, h, sx * (XI - 3), y, 3 + h / 2))
 for y in (-40, 40):
     base = base.union(box(XI + 12.5 - 1, 2, 4, (-XI + 1 + 12.5) / 2, y, T + 2))     # x -186..12.5
     base = base.union(box(XI - 21.5 - 1, 2, 4, (21.5 + XI - 1) / 2, y, T + 2))     # x 21.5..186
@@ -139,6 +140,14 @@ for (x, z) in GL_M20:
     base = base.cut(cyl_y(10.25, -H / 2 - 2, -YI + 2, x, z))
 for (x, z) in GL_M25:
     base = base.cut(cyl_y(12.75, -H / 2 - 2, -YI + 2, x, z))
+
+# Colonnes de la barrette de terre, contre la paroi droite : 2 trous borgnes pour inserts M3 (aucune vis ne
+# traverse la coque, classe II)
+PE_COL, PE_ZC = (-77.0, 82.0), 50.0
+for yc in PE_COL:
+    base = base.union(box(10, 20, PE_ZC - T, XI - 5, yc, (T + PE_ZC) / 2))
+    for dy in (-6, 6):
+        base = base.cut(cyl_z(2.0, PE_ZC - 8, PE_ZC + 1, XI - 5, yc + dy))
 
 # Charnières de porte (côté gauche, extérieur) et pattes de fermeture (droite)
 DOOR_AX = (-194.0, 137.0)        # axe X, Z (parallèle à Y)
@@ -315,7 +324,7 @@ def fil(pts, d=FIL):
 
 def grille(n):
     """Positions de n fils dans le passage d'un presse-étoupe."""
-    return [((i % 3 - 1) * 4.6, (i // 3 - 0.5) * 4.6) for i in range(n)]
+    return [((i % 3 - 1) * 4.6, (i // 3 - 0.5) * 4.6) for i in range(n)]        # rang 3 (i = 6 à 8) : terres
 
 
 goulotte = pave(GX[0], GX[1], GBAS, GY[1], GZ0, GZ1).union(pave(GX[0], GDROITE, GY[0], GY[1], GZ0, GZ1))
@@ -370,7 +379,7 @@ for k in range(1, 7):                          # relais 1 à 6 et secteur : droi
                      (xg + dx, -YI + 0.1, 40 + dz)])
         paquets.setdefault(k, []).extend(s)
         CHEMIN.setdefault(k, []).append(lg)
-for j, (X, Y) in enumerate(sorted(CARTES["puissance"]["composants"]["J1"]["pth"])):
+for j, (X, Y) in enumerate(sorted(CARTES["puissance"]["composants"]["J1"]["pth"])[:2]):   # L et N ; la terre va à la barrette
     x, _ = xy_hv(X, Y)
     dx, dz = grille(3)[j]
     s, lg = fil([(x, bouts["hv_bas"], ZC + 7.5), (x, bouts["hv_bas"] - 5, ZC + 7.5), (145 + dx, -YI + 6, 40 + dz),
@@ -378,12 +387,51 @@ for j, (X, Y) in enumerate(sorted(CARTES["puissance"]["composants"]["J1"]["pth"]
     paquets.setdefault(0, []).extend(s)
     CHEMIN.setdefault(0, []).append(lg)
 for k, s in paquets.items():
-    nom = "FILS_SECTEUR_L_N_PE" if k == 0 else f"FILS_RELAIS_Q{k}"
+    nom = "FILS_SECTEUR_L_N" if k == 0 else f"FILS_RELAIS_Q{k}"
     add(f"W{k:02d}", nom, cq.Compound.makeCompound(s), "base", "hv", "Cablage",
         f"Ø {FIL:.0f} mm sur isolant ; {max(CHEMIN[k]):.0f} mm de la fiche à la paroi, sans le mou")
 for i, (x, y) in enumerate(((70, -116), (128, -116)), 1):
     add(f"EC0{i}", "EMBASE_COLLIER_19x19", box(19, 19, 5, x, y, T + 2.5), "base", "black", "Fixation",
         "Embase adhésive et collier ; retient les fils 230 V du bas si une fiche se débranche")
+
+# Barrette de terre : continuité des câbles traversants (12 relais, secteur, cosse H1 de la carte). Posée au-dessus du
+# bord droit de la carte de puissance, vis vers la porte, sur deux supports isolants vissés aux colonnes de la coque.
+PE_X, PE_Y, PE_Z = 158.0, (-68.0, 73.0), PE_ZC + 6      # Legrand 0 048 35 : 141 x 30 x 16 mm
+barrette = pave(PE_X - 15, PE_X + 15, PE_Y[0], PE_Y[1], PE_Z, PE_Z + 16)
+add("PE01", "BARRETTE_DE_TERRE_16_DEPARTS", barrette, "base", "pe", "Terre",
+    "Legrand 0 048 35 : 16 x 1,5 à 16 mm² + 1 x 6 à 25 mm², isolée IP2X, 141 x 30 x 16 mm")
+plat = pave(PE_X - 6, PE_X + 6, PE_COL[0] - 7, PE_COL[1] + 7, PE_ZC + 4, PE_ZC + 6)
+for yc in PE_COL:
+    plat = plat.cut(cyl_z(2.1, PE_ZC, PE_ZC + 8, PE_X, yc))
+add("PE02", "PLAT_SUPPORT_12x2", plat, "base", "metal", "Terre", "Laiton ou acier zingué, 173 mm, 2 trous de 4,2 ; au potentiel de la terre")
+for i, yc in enumerate(PE_COL, 3):
+    sup = pave(PE_X - 8, XI - 0.3, yc - 8.5, yc + 8.5, PE_ZC, PE_ZC + 4).cut(cyl_z(2.1, PE_ZC - 1, PE_ZC + 5, PE_X, yc))
+    for dy in (-6, 6):
+        sup = sup.cut(cyl_z(1.7, PE_ZC - 1, PE_ZC + 5, XI - 5, yc + dy))
+    add(f"PE0{i}", "SUPPORT_ISOLANT_BARRETTE_PE", sup, "base", "barrier", "Terre",
+        "PC V-0, 4 mm, 2 vis M3 dans les inserts de la coque ; vis M4 à tête fraisée par-dessous pour le plat")
+departs = [(xg, zg, 6 + i) for xg, zg in ((45, 40), (95, 40), (70, 90), (120, 90)) for i in range(3)]
+y_dep = [PE_Y[0] + 14 + i * 7.6 for i in range(16)]      # l'arrivée de 25 mm² est en bas, les départs au-dessus
+terres = []
+for n, (xg, zg, i) in enumerate(departs):
+    dx, dz = grille(9)[i]
+    xl, zl, y = 176 + 4.2 * (n % 3), 59 + 4.2 * (n // 3), y_dep[n + 1]
+    terres.append((n // 3 + 1, "RELAIS", [(xg + dx, -YI + 0.1, zg + dz), (xg + dx, -YI + 9, zg + dz), (xl, -YI + 15, zl),
+                                         (xl, y, zl), (xl, y, PE_Z + 8), (PE_X + 15.1, y, PE_Z + 8)]))
+dx, dz = grille(9)[7]
+terres.append((5, "SECTEUR", [(145 + dx, -YI + 0.1, 40 + dz), (145 + dx, -YI + 9, 40 + dz), (176, -YI + 15, 75.8),
+                              (176, PE_Y[0] + 6, 75.8), (176, PE_Y[0] + 6, PE_Z + 8), (PE_X + 15.1, PE_Y[0] + 6, PE_Z + 8)]))
+xh, yh = xy_hv(*CARTES["puissance"]["trous"]["H1"])
+terres.append((6, "CARTE_H1", [(xh, yh, ZC + 2.2), (xh, yh - 4, ZC + 8), (176, yh - 4, 60), (176, y_dep[0], 60), (176, y_dep[0], PE_Z + 8),
+                               (PE_X + 15.1, y_dep[0], PE_Z + 8)]))
+LPE, fpe = {}, {}
+for g, nom, pts in terres:
+    s, lg = fil(pts)
+    fpe.setdefault((g, nom), []).extend(s)
+    LPE[(g, nom)] = max(lg, LPE.get((g, nom), 0))
+for (g, nom), s in fpe.items():
+    add(f"W3{g}", f"TERRES_{nom}_{g}" if nom == "RELAIS" else f"TERRE_{nom}", cq.Compound.makeCompound(s), "base", "pe",
+        "Cablage", f"Vert-jaune, {3 if nom == 'RELAIS' else 1} fil(s) ; {LPE[(g, nom)]:.0f} mm sans le mou")
 
 # Liaison TBTS entre les deux cartes (24 V, CAN FD) : seul câble qui franchit la cloison, par-dessus
 ZL, YL = 82.0, 107.0
@@ -404,7 +452,7 @@ add("G003", "CAVALIER_CLOISON_PASSE_CABLE", cavalier, "base", "barrier", "Fixati
 SPLICE = [  # (code, x, y, z, w, h, d, axe des trous)
     ("PLD1", 0, 70, T + 1.5, 18, 34, 3, "z"), ("PLD2", 0, -116, T + 1.5, 18, 34, 3, "z"),        # fond, coupe X=0 (PLD2 écartée du bossage TBTS)
     ("PLD3", -120, 0, T + 1.5, 34, 18, 3, "z"), ("PLD4", 130, 0, T + 1.5, 34, 18, 3, "z"),       # fond, coupe Y=0
-    ("PLG1", -XI + 1.5, 0, 60, 3, 34, 18, "x"), ("PLG2", XI - 1.5, 0, 60, 3, 34, 18, "x"),     # côtés, coupe Y=0
+    ("PLG1", -XI + 1.5, 0, 60, 3, 34, 18, "x"), ("PLG2", XI - 1.5, 0, 30, 3, 34, 18, "x"),     # côtés, coupe Y=0
     ("PLG3", -5, YI - 1.5, 60, 34, 3, 18, "y"), ("PLG4", -5, -YI + 1.5, 60, 34, 3, 18, "y"),     # haut / bas, coupe X=0
 ]
 for code, x, y, z, w, h, d, ax in SPLICE:
@@ -426,11 +474,15 @@ for i, (x, z) in enumerate(GL_M20, 1):
         "base", "black", "Presse-etoupe", "Corps Ø24, filetage M20x1,5")
     add(f"EC20{i}", "ECROU_M20", cyl_y(13.9, -YI, -YI + 5, x, z).cut(cyl_y(10, -YI - 1, -YI + 6, x, z)),
         "base", "black", "Presse-etoupe", "Intérieur, clé de 24 (Ø 27,7 sur angles)")
+SECTEUR_M25 = (145, 40)
 for i, (x, z) in enumerate(GL_M25, 1):
-    add(f"PG25{i}", "PRESSE_ETOUPE_M25", cyl_y(15, -H / 2 - 21, -H / 2, x, z).union(cyl_y(12.5, -H / 2, -YI, x, z)),
-        "base", "black", "Presse-etoupe", "Corps Ø30, filetage M25x1,5")
+    # Relais : OBO V-TEC TB25 (divisible, joint à 3 trous), cote E1 = 39 et L max = 41 ; secteur : M25 courant, un câble
+    r_, l_, nom, note = ((15, 21, "PRESSE_ETOUPE_M25", "Corps Ø30, filetage M25x1,5 ; câble secteur seul") if (x, z) == SECTEUR_M25 else
+                         (19.5, 41, "PRESSE_ETOUPE_M25_3_CABLES", "OBO V-TEC TB25 3x9 (2024928), ou 3x7 (2024927) selon le câble"))
+    add(f"PG25{i}", nom, cyl_y(r_, -H / 2 - l_, -H / 2, x, z).union(cyl_y(12.5, -H / 2, -YI, x, z)),
+        "base", "black", "Presse-etoupe", note)
     add(f"EC25{i}", "ECROU_M25", cyl_y(17.3, -YI, -YI + 5, x, z).cut(cyl_y(12.5, -YI - 1, -YI + 6, x, z)),
-        "base", "black", "Presse-etoupe", "Intérieur, clé de 30 (Ø 34,6 sur angles)")
+        "base", "black", "Presse-etoupe", "Intérieur, Ø 34,6 sur angles")
 
 # ================================================================ PANNEAU INTÉRIEUR (pivote)
 ZPAN0, ZPAN1 = 120.0, 123.0
@@ -708,6 +760,10 @@ for a, sa in c230.items():
     ba, bb = sa.BoundingBox(), tbts[b_].BoundingBox()
     dist.append((d, a, b_, "cloison entre les deux" if ba.xmin >= 18.4 and bb.xmax <= 15.6 else "dans l'air"))
 dist.sort()
+dist_pe = [(min((solide[a].distance(sb), b) for b, sb in autres.items()), a, nom)
+           for a in ("PE01", "PE02") for nom, autres in (
+               ("TBTS", tbts),
+               ("bornes et fiches 230 V", {c: s for c, s in solide.items() if c.startswith("H.") and c not in tbts}))]
 
 # ================================================================ EXPORTS
 assy = cq.Assembly(name="COFFRET_380x280x160_V7")
@@ -758,8 +814,12 @@ lines += ["", "Jeux principaux :"] + [f"  {k:<48} {v:6.1f}" for k, v in gaps.ite
 lines += ["", f"Distance entre le 230 V (fils, fiches) et la TBTS, objectif {D_MINI:.0f} mm :",
           "  " + ("tenu partout" if dist[0][0] >= D_MINI else "NON TENU")]
 lines += [f"  {a:<8} -> {b_:<8} {d:6.1f} mm   {c}" for d, a, b_, c in dist]
+lines += ["", "Barrette de terre (PE01) et son plat (PE02) :"]
+lines += [f"  {a} -> {nom:<24} {d:6.1f} mm   ({b})" for (d, b), a, nom in dist_pe]
+lines += [f"  fils utilisés : {len(terres) - 1} départs sur 16, plus l'arrivée (terre du secteur)"]
 lines += ["", "Longueur des fils, de la fiche à la paroi du bas (mm, sans le mou) :"]
 lines += [f"  {'secteur' if k == 0 else 'Q%d' % k:<8} {max(v):6.0f}" for k, v in sorted(CHEMIN.items())]
+lines += [f"  terre {nom.lower()} {g if nom == 'RELAIS' else ''} {v:6.0f}" for (g, nom), v in LPE.items()]
 lines += [f"  liaison  {LIAISON:6.0f}   (TBTS, J2 puissance -> J1 entrées)"]
 lines += ["", "Masses estimées (PC/ABS 1,18 g/cm3) :",
           f"  coque {mass_base:.0f} g, porte {mass_door:.0f} g, panneau {mass_panel:.0f} g"]

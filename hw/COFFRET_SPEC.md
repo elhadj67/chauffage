@@ -37,7 +37,7 @@ Les valeurs marquées « à confirmer » sont à valider sur datasheet ou par de
      │                                          ║  AC/DC 60 W · 12 relais ·   │  │
      │                                          ║  12 forçages                │  │
      │  borniers TBTS 3,5 mm (2 étages, 79 p.)  ║  borniers 230 V 5,08 mm     │  │
-     │                                          ║  barrette PE                │  │
+     │                                          ║  barrette PE (à droite)     │  │
      └──○──○──○──○──○──○──○──○──────────────────┴────◎────◎────◎────◎────◎────┘  ▼
          8 × M20 (dont bus d'extension)  cloison ║      5 × M25
 
@@ -70,7 +70,7 @@ Le firmware type est `port/module_ek/main_module.c`, avec une instance `iomod_t`
 | Critère | Spécification |
 |---|---|
 | Type | Coffret mural en polycarbonate gris clair (RAL 7035), porte transparente à charnière à gauche, fermeture par vis quart de tour ou clé. Montage possible en façade d'armoire avec un cadre |
-| **Dimensions hors tout** | **380 (L) × 280 (H) × 160 (P) mm**, porte comprise, hors presse-étoupes (+19 mm sous le coffret pour les M20, +21 mm pour les M25) et pattes de fixation |
+| **Dimensions hors tout** | **380 (L) × 280 (H) × 160 (P) mm**, porte comprise, hors presse-étoupes (sous le coffret : +19 mm pour les M20, +21 mm pour le M25 du secteur, jusqu'à +41 mm pour les 4 M25 à trois câbles) et pattes de fixation |
 | Fixation murale | 4 pattes extérieures (haut et bas), **entraxe 338 × 306 mm**, trous Ø 7,4 ; hauteur totale avec les pattes ≈ 340 mm |
 | Indice de protection | **IP65 visé** (joint continu comprimé à 30 %, CAO V4) ; IP54 minimum exigé en chaufferie |
 | Classe d'isolation | **Classe II** (double isolation) : pas de borne de terre de protection nécessaire. Une barrette de PE est prévue pour la continuité des câbles de terre traversants |
@@ -85,7 +85,7 @@ Le firmware type est `port/module_ek/main_module.c`, avec une instance `iomod_t`
 |---|---|---|
 | TBTS (gauche) | 202 mm | Carte d'entrées 185 × 215 mm ; borniers TBTS en bas de carte |
 | Cloison | 3 mm | PC V-0, glissée dans des glissières moulées, de la paroi du fond jusqu'à 73 mm de profondeur |
-| 230 V (droite) | 168 mm | Carte de puissance 145 × 215 mm ; borniers 230 V : relais 1 à 6 et secteur en bas de carte, relais 7 à 12 **en haut** ; barrette PE sur la paroi du bas |
+| 230 V (droite) | 168 mm | Carte de puissance 145 × 215 mm ; borniers 230 V : relais 1 à 6 et secteur en bas de carte, relais 7 à 12 **en haut** ; barrette PE au-dessus du bord droit de la carte |
 | Bas des cartes → paroi du bas | 39 mm | Fiches branchées, il reste 23 mm côté TBTS (18 mm devant les contre-écrous) et 29 mm côté 230 V (24 mm) |
 | Haut de la carte de puissance → paroi du haut | 20 mm | Relais 7 à 12 : embases verticales, fiches et fils sortent vers la porte (84 mm libres jusqu'au panneau) |
 
@@ -152,7 +152,7 @@ Le firmware ne change pas, à part le projet FSP : le portage est `port/ra8d1/` 
 
 | Bloc | Réalisation |
 |---|---|
-| Entrée réseau | Bornes L, N (+ PE de continuité) ; fusible temporisé T 2 A ; varistance 275 V ; filtre CEM (X2 + self de mode commun) |
+| Entrée réseau | Bornes L, N (borne 3 = PE, reliée à H1 ; la terre du câble secteur va à la barrette) ; fusible temporisé T 2 A ; varistance 275 V ; filtre CEM (X2 + self de mode commun) |
 | AC/DC | Module encapsulé **230 V AC → 24 V DC 60 W** pour circuit imprimé (ex. MEAN WELL IRM-60-24, 87 × 52 × 29,5 mm, à confirmer) ; classe II, EN 62368-1 |
 | 12 relais | 2 rangées de 6. Relais 6 A 250 V AC à **isolation renforcée bobine/contact** (≥ 4 kV, ex. Omron G2RL ou Finder 40.31, à confirmer) ; contact NO, 2 bornes par relais ; varistance ou circuit RC sur les sorties de pompes ; commande par 2 × TPL7407L (le TPIC6B595 demande VIH ≥ 0,85 × VCC en 5 V, incompatible avec le RA4E2 en 3,3 V ; décision du 28/11/2026) |
 | Forçage | 12 commutateurs à 3 positions (Auto / 0 / 1) sur la carte, accessibles capot ouvert ; position lue par le co-processeur et remontée à la CPU (`hal_do_override`) ; forçage câblé, prioritaire sur le logiciel |
@@ -194,9 +194,9 @@ Le rétroéclairage s'abaisse à 10 % après 5 min sans action.
 
 | Groupe | Bornes |
 |---|---|
-| Alimentation | L, N, PE |
+| Alimentation | L, N (+ borne PE de J1, laissée libre : la terre du câble secteur va directement à la barrette) |
 | Relais 1 à 12 | 2 bornes par relais = 24 : 1 à 6 en bas de carte (Phoenix MSTBA 2,5/2-G-5,08), 7 à 12 en haut (MSTBVA 2,5/2-G-5,08, verticales) ; fiches MSTB 2,5/2-ST-5,08 |
-| PE de continuité | Barrette de 6 bornes, sur la paroi du bas |
+| PE de continuité | Barrette isolée IP2X **Legrand 0 048 35** : 1 arrivée (6 à 25 mm²) + 16 départs (1,5 à 16 mm²), le long de la paroi droite |
 | **Total** | **27 bornes + barrette** |
 
 **Chemin des câbles 230 V et liaison TBTS (14/12/2026, modélisé dans `cao/build_v7.py`)** :
@@ -208,6 +208,7 @@ Le rétroéclairage s'abaisse à 10 % après 5 min sans action.
 | Secteur | Droit vers le bas | Fond droite (145, 40) |
 | Relais 7 à 9 | Goulotte : le long de la paroi haute, puis contre la cloison | Devant gauche (70, 90) |
 | Relais 10 à 12 | Même goulotte | Devant droite (120, 90) |
+| Terres (14 fils) | Paroi du bas, puis le long de la paroi droite (x 176 à 184) jusqu'à la barrette | Celui de chaque câble |
 | Liaison J2 (puissance) → J1 (entrées), 24 V et CAN FD | Au-dessus de la cloison (profondeur 82 mm), tenue par un cavalier | — |
 
 - **Goulotte G001 / G002** : PC V-0, en L avec couvercle, section utile 9 × 27 mm pour 12 fils (1,5 mm², 2,5 mm² possible). Fixée à la cloison par 3 vis M4 **en polyamide** ; la déposer avant la carte de puissance.
@@ -215,7 +216,17 @@ Le rétroéclairage s'abaisse à 10 % après 5 min sans action.
 - **Liaison TBTS sous gaine** (4 × 0,5 mm², 300/500 V) : c'est le seul câble qui franchit la cloison et il passe à 11 mm des fils 230 V.
 - Gaines extérieures dénudées seulement après le presse-étoupe ; un collier à chaque entrée de goulotte et sur les embases du bas, pour qu'un fil débranché ne puisse pas bouger.
 - **Distance 230 V / TBTS, objectif 8 mm : tenu partout.** Le minimum est de 9,3 mm, entre le fil de Q7 et le levier de SW1, à travers la paroi de la goulotte. Détail dans `cao/V7/CONTROLE_V7.txt`. Ces distances supposent les fils en place ; la conformité à l'EN 60730-1 reste à valider par un laboratoire.
-- Trois câbles par M25 : joints à 3 passages, à choisir selon le diamètre des câbles.
+- **Barrette de terre (PE01)** : 13 départs utilisés sur 16 (12 câbles de relais et la cosse H1 de la carte), plus l'arrivée pour la terre du secteur. Les 6 bornes prévues avant ne suffisaient pas. Elle est posée sur un plat de 12 × 2 mm et deux supports isolants vissés dans des colonnes de la coque (inserts M3 borgnes : aucune vis ne traverse la paroi, classe II). Déposer la barrette avant la carte de puissance.
+- **Terre du secteur directement sur la barrette**, et non par la piste de la carte : la continuité des 12 départs ne dépend pas du circuit imprimé. Laisser ce fil plus long que L et N, pour qu'il se tende en dernier.
+- **Trois câbles par M25 (4 presse-étoupes de relais)** : OBO V-TEC TB25, IP67, divisible, joint à 3 trous. Les trous se réduisent de 1 à 2 mm au serrage (donnée OBO) ; les plages ci-dessous en sont déduites :
+
+| Câble 3G1,5 | Diamètre courant | Presse-étoupe |
+|---|---|---|
+| ÖLFLEX CLASSIC 110 | environ 6,7 mm | OBO 2024927 (3 × 7 mm) |
+| H05VV-F | 8 à 8,3 mm | **OBO 2024928 (3 × 9 mm)**, retenu par défaut |
+| H07RN-F, ÖLFLEX 110 noir 0,6/1 kV | 9,6 à 10,1 mm | Trop gros pour trois par M25 : passer à un câble plus fin |
+
+- Un trou sans câble doit être bouché par un pion du diamètre du trou. Dépassement sous le coffret : 41 mm au plus.
 
 Le **plan de câblage** borne par borne s'obtient avec `make cablagebox SITE=…` : les modules @1 à @6 sont les borniers du coffret, les adresses suivantes sont les modules d'extension. Repérage sérigraphié : UI1…UI16, DI1…DI16, Q1…Q12, AO1…AO4.
 
@@ -263,7 +274,7 @@ Pour comparaison : la solution sur rail DIN pour Transvaal revenait à environ 5
 
 - RA8D1 **R7FA8D1AHECBD** : disponibilité, prix, brochage final (FSP Configurator), niveau de certification de sécurité ; contrôle des soudures BGA par radiographie chez l'assembleur.
 - Couple carte-à-carte CPU / façade : **Harwin M50-3101045 (CPU, J7) et M50-3601042 (façade, J1)**, décidé le 14/12/2026 ; stock à confirmer. Référence du faisceau de charnière.
-- Joints M25 à 3 passages (diamètre des câbles 3G1,5 à vérifier), goulotte 230 V (pièce à faire), barrette PE (pas encore placée dans la CAO).
+- Câble 3G1,5 des relais à figer (H05VV-F supposé), puis essai d'étanchéité du joint OBO 3 × 9 mm ; goulotte 230 V et supports de la barrette PE (pièces à faire) ; pas des bornes et encliquetage du Legrand 0 048 35 sur plat à vérifier sur pièce.
 - Fournisseur de l'écran 7" (luminosité, tactile, longévité).
 - Coffret : sur mesure aux cotes V4 (380 × 280 × 160 mm), ou coffret du commerce proche (Fibox CAB PC 304018 T, 400 × 300 × 180 mm) pour les prototypes.
 - Distances d'isolement selon EN 60730-1 ; choix des relais (isolation renforcée, courant d'appel des pompes).
