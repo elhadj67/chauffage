@@ -563,6 +563,41 @@ add("E006", "PCB_CPU_6C_200x140", box(cw, ch, 1.6, sum(CPU_X) / 2, sum(CPU_Y) / 
 composants("cpu", "C.", xy_cpu, ZB - 1.6, -1, "panel")
 add("C.BR", "BROCHES_SOUDEES_CPU", broches("cpu", xy_cpu, ZB, 1, 2.0), "panel", "metal", "Electronique",
     "Face avant de la CPU, 2 mm")
+# Connecteurs et nappes de l'écran, entre la CPU (face B) et l'écran. Cotes du plan Newhaven NHD-7.0-800480AF : les
+# nappes sortent par le bas de l'écran et se replient derrière. La partie qui porte des composants reste à plat.
+def nappe(x, larg, z0, rayon, plat, y_fin, z_fin, prise, total, haut=0.3):
+    """Bande pliée : demi-tour sous l'écran, partie rigide à plat, descente vers le connecteur. Renvoie (solide, mou)."""
+    yb = DISP[1] - 52                                # bord bas de l'écran
+    z1, y1, y2 = z0 - 2 * rayon, yb + plat - math.pi * rayon, y_fin - prise
+    ext, inn = rayon + haut / 2, rayon - haut / 2
+    pli = cq.Workplane("YZ", origin=(x - larg / 2, 0, 0)).center(yb, z0 - rayon).circle(ext).circle(inn).extrude(larg).cut(
+        box(larg + 2, 20, 40, x, yb + 10, z0 - rayon))
+    a = math.atan2(z1 - z_fin, y2 - y1)
+    dy, dz = haut / 2 * math.sin(a), haut / 2 * math.cos(a)
+    pente = cq.Workplane("YZ", origin=(x - larg / 2, 0, 0)).polyline(
+        [(y1 + dy, z1 + dz), (y2 + dy, z_fin + dz), (y2 - dy, z_fin - dz), (y1 - dy, z1 - dz)]).close().extrude(larg)
+    s = pli.union(box(larg, y1 - yb, haut, x, (yb + y1) / 2, z1)).union(pente)
+    return s, total - (plat + math.hypot(y2 - y1, z1 - z_fin) + prise)
+
+
+MOU = {}
+for ref, nom, h, larg, z0, ray, plat, prise, total in (
+        ("J2", "IMAGE_40", 2.0, 20.5, 118.0, 2.45, 30.46, 4.4, 71.0),
+        ("J3", "TACTILE_6", 2.5, 7.0, 118.5, 2.95, 28.34, 5.0, 66.49)):
+    c = CARTES["cpu"]["composants"][ref]
+    assert c["face"] == "B"
+    (xa, ya), (xb, yb) = xy_cpu(c["zone"][0] + 0.9, c["zone"][2] + 1.7), xy_cpu(c["zone"][1] - 0.9, c["zone"][3] - 0.5)
+    add(f"C.{ref}", f"CONNECTEUR_NAPPE_{nom}", box(abs(xa - xb), abs(ya - yb), h, (xa + xb) / 2, (ya + yb) / 2, ZB + h / 2),
+        "panel", "black", "Electronique", "Hirose FH12, contacts dessous" if ref == "J2" else "TE 84953-6, contacts dessus (hauteur estimée)")
+    xn, yn = xy_cpu(*c["pos"])
+    s, MOU[ref] = nappe(xn, larg, z0, ray, plat, yn, ZB + h / 2, prise, total)
+    s = s.cut(box(abs(xa - xb), abs(ya - yb), h, (xa + xb) / 2, (ya + yb) / 2, ZB + h / 2))
+    if ref == "J2":                                  # partie large, à plat : 74,93 mm ; composants côté écran, 1,8 mm en tout
+        s = s.union(box(74.93, plat - math.pi * ray, 1.8, DISP[0] - 82.5 + 20.39 + 74.93 / 2,
+                        DISP[1] - 52 + (plat - math.pi * ray) / 2, z0 - 2 * ray + 0.75))
+    add(f"N.{ref}", f"NAPPE_ECRAN_{nom}", s, "panel", "relay", "Electronique",
+        f"Nappe solidaire de l'écran, {total:.1f} mm ; mou {MOU[ref]:.1f} mm")
+
 # Fiches des connecteurs latéraux (côté charnière) : partie hors de l'embase, jusqu'au départ du câble
 zr = CARTES["cpu"]["composants"]["J5"]["zone"]
 xr, yr = xy_cpu(zr[1] - 0.5, (zr[2] + zr[3]) / 2)
@@ -811,6 +846,8 @@ lines += ["  libre" if not door_sweep else ""] + [f"  {c}" for c in door_sweep]
 lines += ["", f"Débattement du panneau intérieur, porte ouverte (15° à 90°) ; contact au-delà de {panel_max}° -> butée à 90° :"]
 lines += ["  libre" if not panel_sweep else ""] + [f"  {c}" for c in panel_sweep]
 lines += ["", "Jeux principaux :"] + [f"  {k:<48} {v:6.1f}" for k, v in gaps.items()]
+lines += ["", "Nappes de l'écran, mou une fois branchées (mm) :"]
+lines += [f"  {ref} {v:6.1f}" for ref, v in MOU.items()]
 lines += ["", f"Distance entre le 230 V (fils, fiches) et la TBTS, objectif {D_MINI:.0f} mm :",
           "  " + ("tenu partout" if dist[0][0] >= D_MINI else "NON TENU")]
 lines += [f"  {a:<8} -> {b_:<8} {d:6.1f} mm   {c}" for d, a, b_, c in dist]

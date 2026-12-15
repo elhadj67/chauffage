@@ -30,7 +30,7 @@ def build_lcd():
          "XR, YD, XL, YU non connectées (pas de tactile résistif).", 20, 40, 1.5)
     j = place("Connector_Generic_MountingPin:Conn_01x40_MountingPin", 120, 110, "FFC 40", ref="J2",
               fp="Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal",
-              fields={"MPN": "Hirose FH12-40S-0.5SH(55) ; Newhaven conseille Molex 54104-4031 (contact dessus) : cote contact a valider avec le pliage du FPC"})
+              fields={"MPN": "Hirose FH12-40S-0.5SH(55)", "Note": "contacts dessous ; au dos de la carte (face B, cote ecran)"})
     for n, net in TFT.items():
         x, y = j[str(n)]
         if net is None:
@@ -101,8 +101,8 @@ def build_lcd():
     text("J3 : tactile FT5426, FFC 6 broches 1,0 mm. Rappels I2C de 4,7k (exigés par Newhaven), uniques sur le bus I2C "
          "(tactile, élément sécurisé, capteur). TOUCH_RST# rappelé à +3V3.", 20, y - 15, 1.5)
     t = place("Connector_Generic_MountingPin:Conn_01x06_MountingPin", 120, y + 15, "FFC 6", ref="J3",
-              fp="Connector_FFC-FPC:Molex_200528-0060_1x06-1MP_P1.00mm_Horizontal",
-              fields={"MPN": "Molex 200528-0060 ; Newhaven conseille Molex 52271-0679 : cote contact a valider"})
+              fp="Connector_FFC-FPC:TE_84953-6_1x06-1MP_P1.0mm_Horizontal",
+              fields={"MPN": "TE 84953-6", "Note": "contacts dessus ; au dos de la carte (face B, cote ecran)"})
     for n, net in {1: "+3V3", 2: "GND", 3: "I2C_SCL", 4: "I2C_SDA", 5: "TOUCH_INT#", 6: "TOUCH_RST#"}.items():
         x, yy = t[str(n)]
         if net in ("GND", "+3V3"):

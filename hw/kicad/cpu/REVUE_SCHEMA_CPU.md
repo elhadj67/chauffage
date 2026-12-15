@@ -25,8 +25,8 @@ Légende : ✔ vérifié et conforme ; ⚠ à faire, avec la décision ou la vé
 
 | Point | Résultat |
 |---|---|
-| Connecteur TFT 40 broches | ⚠ **Bloquant avant routage.** Newhaven ne recommande que le Molex 54104-4031, à **contact sur le dessus**. Le Hirose FH12 mis en attendant doit être remplacé par le 54104-4031, ou par un équivalent dont le contact sur le dessus est confirmé. L'empreinte est à créer d'après le dessin Molex |
-| Connecteur tactile 6 broches | ⚠ Newhaven recommande le Molex 52271-0679 ; le Molex 200528-0060 placé en attendant est à confirmer (côté contact, pas de 1,0 mm) |
+| Connecteur TFT 40 broches | ✔ Réglé le 15/12/2026. Hirose FH12-40S-0.5SH(55), contact dessous, placé **au dos de la carte** : une fois la nappe repliée derrière l'écran, ses contacts regardent la carte. Le Molex 54104-4031 conseillé par Newhaven (contact dessus) ne convient pas à ce montage. À confirmer sur l'écran reçu |
+| Connecteur tactile 6 broches | ✔ Réglé le 15/12/2026. TE 84953-6, contacts dessus, au dos de la carte : la nappe tactile a ses contacts sur la face opposée à ceux de la nappe image. À confirmer sur l'écran reçu |
 | Isolement de LED-K | ⚠ La datasheet donne LED-K sur une broche séparée des masses (broche 1, masses 3, 29, 36), sans schéma interne. **À mesurer à l'ohmmètre (LED-K ↔ GND) à la réception de l'écran, avant la première mise sous tension.** Le pilote AL8860 fait flotter la chaîne de LED |
 | DCLK | ⚠ Front d'échantillonnage descendant (Newhaven) ; FSP déjà réglé ainsi. À confirmer au premier affichage |
 
@@ -50,6 +50,6 @@ Légende : ✔ vérifié et conforme ; ⚠ à faire, avec la décision ou la vé
 
 ## Reste à faire avant le routage définitif
 
-1. Créer l'empreinte du Molex 54104-4031 (dessin Molex) et remplacer J2 ; confirmer J3.
+1. ~~Connecteurs de l'écran J2 et J3~~ : fait le 15/12/2026, au dos de la carte.
 2. Choisir le cristal 25 MHz de CL 16 pF et le couple de connecteurs de J7.
 3. Relever Isat et DCR de la XAL4020-102 sur la datasheet Coilcraft.

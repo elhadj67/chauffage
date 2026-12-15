@@ -94,16 +94,16 @@ Tous les signaux mémoire du RA8D1 sont reliés. ERC : **0 erreur** ; il reste 6
 ## Feuille 4 (Écran) : faite le 28/11/2026
 
 Générée par `cpu/sheet_lcd.py`, d'après la fiche Newhaven NHD-7.0-800480AF-ASXP-CTP et le manuel du RA8D1 :
-- **J2** TFT, FFC 40 broches au pas de 0,5 mm (Hirose FH12-40S-0.5SH ; Newhaven conseille le Molex 54104-4031, contact dessus) :
+- **J2** TFT, FFC 40 broches au pas de 0,5 mm : Hirose **FH12-40S-0.5SH(55)**, contact côté carte, **au dos de la carte** (voir « Connecteurs de l'écran au dos ») :
   - RGB565 selon le tableau 56.5 du manuel (RGB little endian) : LCD_DATA15-11 → R7-R3, LCD_DATA10-5 → G7-G2, LCD_DATA4-0 → B7-B3 ; bits de poids faible à 0 V ;
   - mode SYNC-DE : VSYNC = TCON0, HSYNC = TCON1, DE = TCON2 (configuration FSP) ;
   - 33 Ω en série sur DCLK ; DISP rappelé à 0 V (veille pendant le reset) ; BIST_EN à 0 V ;
 - **rétroéclairage** : U11 **AL8860** (buck à courant constant) alimenté par +24V_P, RS 0,56 Ω → 179 mA (180 mA typ. / 225 mA max selon Newhaven), 68 µH, SS16. Gradation par Q1 2N7002 à drain ouvert sur CTRL. **La chaîne de LED est flottante : LED-K ne doit pas être reliée à 0 V**, à vérifier à l'ohmmètre sur l'écran reçu ;
-- **J3** tactile FT5426, FFC 6 broches au pas de 1,0 mm : rappels I²C de 4,7 kΩ (les seuls du bus), INT# et RST# rappelés à +3V3.
+- **J3** tactile FT5426, FFC 6 broches au pas de 1,0 mm : TE **84953-6**, contacts dessus, **au dos de la carte** ; rappels I²C de 4,7 kΩ (les seuls du bus), INT# et RST# rappelés à +3V3.
 
 Modifications FSP et firmware : MLI du rétroéclairage (GPT1) à 500 Hz au lieu de 20 kHz, niveau haut à l'arrêt, logique inversée (`LISEZ_MOI.md`). RASC régénéré, compilation sans avertissement.
 
-À valider : côté contact des deux connecteurs FFC selon le pliage des câbles ; Isat de l'inductance 68 µH ; front d'échantillonnage DCLK (Newhaven : front descendant ; FSP : `sync_edge` descendant), au premier affichage.
+À valider : Isat de l'inductance 68 µH ; front d'échantillonnage DCLK (Newhaven : front descendant ; FSP : `sync_edge` descendant), au premier affichage.
 
 ERC : **0 erreur** ; 40 étiquettes isolées pour les feuilles à venir.
 
@@ -165,7 +165,7 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 - contour de 200 × 140 mm, 4 trous M3 à la masse, **6 couches** : F.Cu signaux, In1 plan de masse, In2 et In3 signaux, In4 plan +3V3, B.Cu masse et signaux ;
 - **règles** (`ecu_cpu.kicad_pro`) : piste et isolement de 0,1 mm, via de 0,4 mm percée à 0,2 mm, garde trou 0,15 mm. Classe Power : piste 0,4 mm, isolement 0,15 mm (imposé par l'éclatement du BGA) ;
 - 285 empreintes et 329 nets repris de la netlist, **liés au schéma** (identifiants de feuille et de symbole) : « Mettre à jour le PCB depuis le schéma » fonctionne ;
-- **placement par zones** : RA8D1 au centre, SDRAM à droite, Flash et FRAM dessous, Ethernet et RJ45 en haut à droite, USB-C à droite, RS-485, CAN et faisceau en bas à droite, alimentation en bas à gauche, écran en haut, façade à gauche. Chaque composant passif est rapproché du circuit auquel il est le plus lié ;
+- **placement par zones** : RA8D1 au centre, SDRAM à droite, Flash et FRAM dessous, Ethernet et RJ45 en haut à droite, USB-C à droite, RS-485, CAN et faisceau en bas à droite, alimentation en bas à gauche, connecteurs de l'écran en haut au dos de la carte (depuis le 15/12/2026), façade à gauche. Chaque composant passif est rapproché du circuit auquel il est le plus lié ;
 - **éclatement du BGA** : 180 « dog-bones » (piste de 0,12 mm vers une via décalée de 0,4 × 0,4 mm vers l'extérieur) pour toutes les billes connectées.
 
 **Routage : fait (premier jet automatique, 29/11/2026).**
@@ -185,7 +185,19 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 
 Restes : les lignes trop courtes courent dans des bus serrés (pas de 0,55 mm) sans place latérale ; il faut écarter le bus à la main dans KiCad (ou raccourcir A1/A2). À 120 MHz l'écart restant de la SDRAM (31 mm ≈ 0,2 ns sur une période de 8,3 ns) reste faible devant les marges d'établissement et de maintien ; à confirmer par le bilan de temps avec les valeurs AC du RA8D1 et de l'IS42S16160J. OSPI : l'horloge (30,8 mm) est plus courte que DQS (63,6 mm) alors que le guide demande DQS ≈ SCLK et une longueur totale < 50,8 mm ; pas de serpentin permis sur l'horloge : rapprocher la Flash du RA8D1 au prochain placement, sinon compter sur le réglage d'échantillonnage DQS de l'OSPI.
 
-DRC (`kicad-cli pcb drc --schematic-parity`) : **0 erreur, 0 liaison manquante, 0 écart avec le schéma** (parité corrigée par `../fix_parity.py` le 11/12/2026). J7 déplacé vers la façade le 11/12/2026 : les 11 signaux de la façade ont été reroutés par Freerouting, le reste de la carte étant verrouillé, longueurs égalisées comprises. Pour remplir de nouveau les plans en Python, il faut `ecu_cpu.kicad_dru` à côté de la carte ; sans lui, le plan +3V3 se coupe sous le BGA. Restent des avertissements : sérigraphie (environ 190, à reprendre à la mise au propre), 37 bouts de piste et 3 vias inutiles (nettoyage des pistes de KiCad).
+DRC (`kicad-cli pcb drc --schematic-parity`) : **0 erreur, 0 liaison manquante, 0 écart avec le schéma** (parité corrigée par `../fix_parity.py` le 11/12/2026). J7 déplacé vers la façade le 11/12/2026 : les 11 signaux de la façade ont été reroutés par Freerouting, le reste de la carte étant verrouillé, longueurs égalisées comprises. Pour remplir de nouveau les plans en Python, il faut `ecu_cpu.kicad_dru` à côté de la carte ; sans lui, le plan +3V3 se coupe sous le BGA. Depuis le 15/12/2026, il reste **1 avertissement** (un bout de piste) au lieu de 223 : repères de sérigraphie replacés par `../silk_refs.py`, bouts de piste et vias inutiles supprimés.
+
+**Connecteurs de l'écran au dos (15/12/2026)**, script [cpu/ecran_dos.py](cpu/ecran_dos.py). Les deux nappes du Newhaven sortent par le bas de l'écran et se replient derrière lui. Avec J2 et J3 sur la face avant, côté opposé à l'écran, elles n'atteignaient pas leurs connecteurs. Après le pliage, les contacts de la nappe image regardent la carte et ceux de la nappe tactile lui tournent le dos : d'où deux modèles différents.
+
+| | Position (mm) | Modèle | Mou de la nappe (CAO) |
+|---|---|---|---|
+| J2, image | B.Cu, x 146,85, y 52,7 | Hirose FH12-40S-0.5SH(55), contact dessous | 3,0 mm |
+| J3, tactile | B.Cu, x 94,75, y 58,4 | TE 84953-6, contacts dessus | 2,7 mm |
+
+- **Rétroéclairage regroupé près de J2** : U11, L4, D5, Q1, R36, R37, C66 à C69, TP13. BL_SW passe de 87 à 5 mm, BL_A de 83 à 7 mm.
+- R35 et les passifs du tactile (C70, R39 à R42) déplacés aussi.
+- **Routage** : routeur par grille [routeur_zone.py](routeur_zone.py) et `routeur_zone.cpp` (`g++ -O2 -std=c++17`), réglages dans `cpu/ecran_dos.json`. L'éclatement du BGA est conservé. Données LCD : 62 à 84 mm. Longueurs SDRAM et OSPI inchangées, sauf SDCLK (70,48 → 70,24 mm).
+- **À vérifier sur pièces** : brochage et côté contact des deux nappes sur l'écran reçu, profondeur d'insertion et hauteur des deux connecteurs.
 
 À reprendre à la main dans tous les cas : bus SDRAM à 120 MHz (longueurs appariées sur DQ, adresses et horloge), OSPI à 100 MHz DTR, paires RMII, paires différentielles Ethernet (100 Ω) et USB (90 Ω), condensateurs de découplage du RA8D1 sous le BGA, côté B. La prise RJ45 et le faisceau J9 débordent du bord : position à figer avec la mécanique du coffret V7.
 

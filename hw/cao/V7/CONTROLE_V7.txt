@@ -1,6 +1,6 @@
 CONTRÔLE AUTOMATIQUE — COFFRET V7
 ========================================
-Pièces : 250
+Pièces : 254
 
 Interférences porte fermée :
   aucune collision
@@ -31,6 +31,10 @@ Jeux principaux :
   Carte TBTS -> cloison (mm)                          8.5
   Carte 230 V -> cloison (mm)                         8.5
   Compression du joint (%)                           30.0
+
+Nappes de l'écran, mou une fois branchées (mm) :
+  J2    3.0
+  J3    2.7
 
 Distance entre le 230 V (fils, fiches) et la TBTS, objectif 8 mm :
   tenu partout

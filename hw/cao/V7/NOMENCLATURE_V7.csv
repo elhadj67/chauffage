@@ -195,6 +195,10 @@ C.U16;ISOLATEUR_SOIC;Electronique;panel;6.5;4.5;2.8;0.1;ADM2587E / isolateur
 C.U8;SDRAM_TSOP54;Electronique;panel;21.8;12.6;1.2;0.3;IS42S16160J 256 Mbit x16
 C.U9;ISOLATEUR_SOIC;Electronique;panel;10.9;9.9;2.8;0.3;ADM2587E / isolateur
 C.BR;BROCHES_SOUDEES_CPU;Electronique;panel;191.0;125.3;2.0;0.2;Face avant de la CPU, 2 mm
+C.J2;CONNECTEUR_NAPPE_IMAGE_40;Electronique;panel;24.4;5.8;2.0;0.3;Hirose FH12, contacts dessous
+N.J2;NAPPE_ECRAN_IMAGE_40;Electronique;panel;74.9;57.5;13.2;3.3;"Nappe solidaire de l'écran, 71.0 mm ; mou 3.0 mm"
+C.J3;CONNECTEUR_NAPPE_TACTILE_6;Electronique;panel;13.2;8.2;2.5;0.3;TE 84953-6, contacts dessus (hauteur estimée)
+N.J3;NAPPE_ECRAN_TACTILE_6;Electronique;panel;7.0;50.2;13.1;0.1;"Nappe solidaire de l'écran, 66.5 mm ; mou 2.7 mm"
 C.FJ5;FICHE_RJ45;Electronique;panel;25.0;12.0;8.0;2.4;"Fiche RJ45 avec manchon (25 mm estimés) ; câble avec boucle de charnière"
 C.FJ6;FICHE_USB_C;Electronique;panel;22.0;12.4;6.5;1.8;"Surmoulage maximal 12,35 x 6,5 mm ; câble court vers l'embase COM2"
 C.FJ9;FICHE_MICROFIT_FAISCEAU;Electronique;panel;28.2;8.0;13.0;2.9;Faisceau de charnière : 24 V, CAN FD, 2 x RS-485 isolées, chien de garde, ouverture

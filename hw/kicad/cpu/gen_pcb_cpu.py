@@ -175,7 +175,7 @@ ANCHORS = {
     "U1": (100, 72, 0), "U8": (138, 72, 90), "U9": (100, 108, 0), "U10": (78, 108, 0),
     "U12": (165, 35, 0), "J5": (188, 20, 90), "J6": (196.3, 70, 90),
     "U13": (150, 112, 0), "U14": (175, 112, 0), "U15": (130, 125, 0), "J9": (165, 133, 0),
-    "J2": (100, 8, 0), "J3": (60, 8, 0), "U11": (30, 20, 0),
+    "U11": (150, 47, 0),                       # J2 et J3 : face B, plus bas
     "U2": (25, 112, 0), "U3": (50, 112, 0), "U4": (40, 95, 0), "U5": (60, 125, 0), "U7": (75, 92, 0), "U6": (60, 95, 0),
     "J8": (8, 35, 90), "J1": (75, 55, 0), "U16": (30, 60, 0),
     "BT1": (25, 80, 0), "Y1": (88, 60, 0), "Y2": (88, 85, 0), "F1": (8, 125, 90), "C1": (12, 105, 0),
@@ -191,6 +191,10 @@ for ref, (x, y, r) in ANCHORS.items():
 fps["J7"].SetPosition(P(90, 132.5))
 fps["J7"].Flip(fps["J7"].GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
 fps["J7"].SetOrientationDegrees(270)
+# J2 et J3 au dos, là où arrivent les nappes de l'écran (voir ecran_dos.py, qui place aussi le rétroéclairage)
+for ref, x, y in (("J2", 146.85, 52.7), ("J3", 94.75, 58.4)):
+    fps[ref].SetPosition(P(x, y))
+    fps[ref].Flip(fps[ref].GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
 for ref, nums in (("J7", None), ("U2", ("9",))):           # masses de J7 et pad thermique du LMR36510 : plein au plan
     for pad in fps[ref].Pads():
         if pad.GetNetname() == "GND" and (nums is None or pad.GetNumber() in nums):

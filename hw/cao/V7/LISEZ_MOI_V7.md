@@ -6,7 +6,7 @@
 |---|---|
 | `../build_v7.py` | Script CadQuery, **modèle de référence modifié directement**. Il a été créé par `../V6/make_v7.py` à partir de `../build_v4.py`, mais ce générateur ne doit plus être relancé : il effacerait les corrections du 28/10/2026 |
 | `../section_v7.py` | Découpe pour plateau de 220 mm : coque, porte et panneau |
-| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 250 pièces |
+| `ASSEMBLAGE_V7.step` | Assemblage complet, porte fermée, 254 pièces |
 | `PIECES_STEP/` | Un STEP par pièce |
 | `NOMENCLATURE_V7.csv` | Nomenclature |
 | `CONTROLE_V7.txt` | Contrôle intégré : interférences, débattements, jeux, masses |
@@ -34,6 +34,7 @@ Régénération (CadQuery installé dans `.venv` à la racine du projet) :
 - **Barrette de terre placée** (14/12/2026) : PE01 (Legrand 0 048 35), plat PE02 et supports isolants PE03 et PE04, le long de la paroi droite, avec les 14 fils de terre (W31 à W36). La coque reçoit deux colonnes à inserts M3 borgnes (x 177 à 187, y −77 et 82) ; la nervure droite à y = −60 s'arrête à z = 50 pour laisser passer les fils ; PLG2 descend à z = 30. **Les deux quadrants droits de la coque (M001_X+Y+ et M001_X+Y−) sont à réimprimer.**
 - **Presse-étoupes des relais** : encombrement du modèle OBO V-TEC TB25 à trois câbles (Ø39, 41 mm de dépassement). Perçages de la coque inchangés.
 - **Cartes CPU et façade écartées de 6,5 mm** au lieu de 5 (14/12/2026) : couple Harwin M50-3101045 / M50-3601042, entretoises de 6 mm et rondelle M3 de 0,5 mm.
+- **Nappes de l'écran modélisées** (15/12/2026) : connecteurs C.J2 et C.J3 au dos de la CPU, nappes N.J2 et N.J3 repliées derrière l'écran. Mou une fois branchées : 3,0 et 2,7 mm, aucune collision. À vérifier sur l'écran reçu : sens des contacts, hauteur des connecteurs et profondeur d'insertion.
 - Sections de la coque et du haut du panneau régénérées. **Un kit d'impression créé avant cette date est périmé** pour ces pièces.
 - Hauteurs estimées, faute de plan : Micro-Fit, RJ45, self, fusible ; dépassement des fiches MSTB (10 mm).
 
