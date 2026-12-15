@@ -9,7 +9,10 @@ ne comptent pas. La hauteur des vias n'est pas comptée (même nombre de vias à
 jamais dans les plans In1/In4), écart entre bras 0,5 mm (3 fois la largeur de piste), coins à 45°,
 isolement vérifié sur grille de 0,05 mm contre tout le cuivre des autres nets.
 
-Usage :  python tune_lengths.py carte.kicad_pcb report|tune
+Mode « couche » : quand il n'y a plus de place à côté du tracé, un morceau droit du net passe sur F.Cu ou
+B.Cu par deux vias (0,4/0,2 mm), avec des serpentins plus amples (jusqu'à 3 mm) ; les zones sont remplies à nouveau.
+
+Usage :  python tune_lengths.py carte.kicad_pcb report|tune|couche [zones_interdites.json]
 """
 import collections
 import heapq
@@ -273,6 +276,95 @@ def tune_net(net, need, tw, pa, pb):
     return added
 
 
+VIA_D, VIA_P = 0.4, 0.2
+AMPS2 = (3.0, 2.5, 2.0, 1.6, 1.3, 1.0, 0.8, 0.6, 0.45)
+ALT = [pcbnew.F_Cu, pcbnew.B_Cu]
+
+
+def via_ok(grid, x, y):
+    r = VIA_D / 2 - 0.06 + 0.02                # la grille est gonflée de tw/2 = 0,06 mm
+    pts = [(x, y)] + [(x + r * math.cos(k * math.pi / 8), y + r * math.sin(k * math.pi / 8)) for k in range(16)]
+    return all(grid.free(L, pts) for L in SIG_LAYERS)
+
+
+def tune_couche(net, need, tw, pa, pb):
+    """Fait passer un morceau droit du trajet sur F.Cu ou B.Cu, avec serpentins. Retourne la longueur ajoutée."""
+    on = path_len(net, pa, pb, True)[1]
+    segs = [t for t in b.GetTracks() if t.GetNetname() == net and t.GetClass() == "PCB_TRACK"
+            and t.m_Uuid.AsString() in on and t.GetLayer() not in ALT and TO(t.GetLength()) >= 3.0]
+    if not segs:
+        return 0.0
+    xs = [TO(v) for t in segs for v in (t.GetStart().x, t.GetEnd().x)]
+    ys = [TO(v) for t in segs for v in (t.GetStart().y, t.GetEnd().y)]
+    grid = Grid(net, (min(xs) - 5, min(ys) - 5, max(xs) + 5, max(ys) + 5), tw)
+    best = None
+    for t in segs:
+        P = (TO(t.GetStart().x), TO(t.GetStart().y)); Q = (TO(t.GetEnd().x), TO(t.GetEnd().y))
+        Ls = math.hypot(Q[0] - P[0], Q[1] - P[1])
+        u = ((Q[0] - P[0]) / Ls, (Q[1] - P[1]) / Ls)
+        at = lambda d: (P[0] + u[0] * d, P[1] + u[1] * d)
+        s = 0.6
+        while s < Ls - 2.0:
+            V1 = at(s)
+            if not via_ok(grid, *V1):
+                s += 0.2; continue
+            for L in ALT:
+                plan, gain, a, last_ok = [], 0.0, s + 0.5, None
+                while a + 3 * S_ARM <= Ls - 0.6:
+                    if not grid.free(L, sample([V1, at(a + 2 * S_ARM + CH)])):
+                        break                                       # la ligne de base est bloquée
+                    rem = need - gain
+                    placed = False
+                    if rem >= 0.25:
+                        for A in AMPS2:
+                            Aeff = min(A, (rem + 4 * (2 - math.sqrt(2)) * CH) / 2)
+                            if Aeff < 2 * CH + 0.12:
+                                break
+                            for side in (1, -1):
+                                nrm = (-u[1] * side, u[0] * side)
+                                if grid.free(L, sample(bump_poly(P, u, nrm, a, Aeff))):
+                                    plan.append((a, Aeff, nrm)); gain += bump_gain(Aeff); placed = True
+                                    break
+                            if placed:
+                                break
+                    e = a + 2 * S_ARM + 0.5 if placed else a + 0.5
+                    if e <= Ls - 0.6 and via_ok(grid, *at(e)) and grid.free(L, sample([V1, at(e)])):
+                        last_ok = (e, list(plan), gain)
+                    if gain >= need - 0.25 and last_ok and last_ok[2] >= need - 0.25:
+                        break
+                    a += 2 * S_ARM if placed else 0.25
+                if last_ok and last_ok[2] > 0 and (best is None or last_ok[2] > best[0] + 0.5
+                                                   or (last_ok[2] > best[0] - 0.5 and last_ok[0] - s < best[5])):
+                    best = (last_ok[2], t, L, s, last_ok, last_ok[0] - s)
+            s += 0.2
+    if not best:
+        return 0.0
+    gain, t, L, s, (e, plan, _), _ = best
+    P = (TO(t.GetStart().x), TO(t.GetStart().y)); Q = (TO(t.GetEnd().x), TO(t.GetEnd().y))
+    Ls = math.hypot(Q[0] - P[0], Q[1] - P[1])
+    u = ((Q[0] - P[0]) / Ls, (Q[1] - P[1]) / Ls)
+    at = lambda d: (P[0] + u[0] * d, P[1] + u[1] * d)
+    V1, V2 = at(s), at(e)
+    ni, w, L0 = t.GetNet(), t.GetWidth(), t.GetLayer()
+    b.Remove(t)
+
+    def trk(p1, p2, lay):
+        n = pcbnew.PCB_TRACK(b); n.SetStart(pcbnew.VECTOR2I_MM(*p1)); n.SetEnd(pcbnew.VECTOR2I_MM(*p2))
+        n.SetWidth(w); n.SetLayer(lay); n.SetNet(ni); b.Add(n)
+    trk(P, V1, L0); trk(V2, Q, L0)
+    pts = [V1]
+    for a, A, nrm in plan:
+        pts += bump_poly(P, u, nrm, a, A)
+    pts.append(V2)
+    for p1, p2 in zip(pts, pts[1:]):
+        trk(p1, p2, L)
+    for V in (V1, V2):
+        v = pcbnew.PCB_VIA(b); v.SetPosition(pcbnew.VECTOR2I_MM(*V)); v.SetWidth(pcbnew.FromMM(VIA_D))
+        v.SetDrill(pcbnew.FromMM(VIA_P)); v.SetNet(ni); b.Add(v)
+    print("     %s : %.1f mm sur %s, %d bosses, vias (%.2f, %.2f) et (%.2f, %.2f)" % (net, gain, b.GetLayerName(L), len(plan), *V1, *V2))
+    return gain
+
+
 def report(title=""):
     res = {}
     print(title)
@@ -288,6 +380,27 @@ def report(title=""):
 
 
 res = report("Avant :")
+if MODE == "couche":
+    only = os.environ.get("TUNE_ONLY")
+    for name, nets, win, _ in GROUPS:
+        if win < 2:
+            continue
+        ls = res[name]
+        top = max(ls.values())
+        target = top - 0.35 * win
+        for n in sorted(nets, key=lambda n: ls[n]):
+            if (only and n not in only.split(",")) or n in NO_TUNE or ls[n] >= top - win + 0.1 * win:
+                continue
+            got = 0.0
+            for k in range(3):                          # jusqu'à trois détours par net
+                for cn, pa, pb in chain(n):
+                    if target - ls[n] - got < 0.25:
+                        break
+                    got += tune_couche(cn, target - ls[n] - got, 0.12, pa, pb)
+            print("  %-14s besoin %5.2f mm, ajouté %5.2f mm" % (n, target - ls[n], got))
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    report("Après :")
+    b.Save(PCB)
 if MODE == "tune":
     for name, nets, win, _ in sorted(GROUPS, key=lambda g: g[2]):     # fenêtre la plus serrée d'abord (OSPI)
         ls = res[name]

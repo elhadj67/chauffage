@@ -5,7 +5,8 @@ Le cuivre existant ne bouge pas. Chaque net en plusieurs morceaux est relié ; u
 reçoit un via vers son plan. In4 est interdite ; In1 n'est permise que dans la petite fenêtre « in1 ».
 Usage :  python routeur_zone.py entree.kicad_pcb sortie.kicad_pcb routeur_zone.exe config.json
 config : {"zone": [x0, y0, x1, y1], "in1": [...], "bga": [...], "pas": 0.05, "tours": 60,
-          "largeur": {"net": mm}, "ignorer": [...], "liens": [["+3V3", [x, y], [x, y]]]}
+          "largeur": {"net": mm}, "ignorer": [...], "liens": [["+3V3", [x, y], [x, y]]],
+          "couches": "F In1 In2 In3 In4 B" : permis (0 non, 1 oui, 2 fenêtre in1) et coût, par couche}
 """
 import json
 import subprocess
@@ -168,7 +169,7 @@ d = DST.replace(".kicad_pcb", "")
 with open(d + ".rz", "w") as f:
     W = C["in1"]
     f.write("%g %g %d %d %g 0.2 1.2\n" % (X0, Y0, round((X1 - X0) / ST) + 1, round((Y1 - Y0) / ST) + 1, ST))
-    f.write("1 1.0 2 1.6 1 1.0 1 1.0 0 1 1 1.3\n%g %g %g %g %g %g %g %g\n" % (*W, *C["bga"]))
+    f.write(C.get("couches", "1 1.0 2 1.6 1 1.0 1 1.0 0 1 1 1.3") + "\n%g %g %g %g %g %g %g %g\n" % (*W, *C["bga"]))
     f.write("%d\n" % len(items))
     for mask, n, c, cap, r, smd, via, p in items:
         f.write("%d %d %g %d %g %d %d %d %s\n" % (mask, n, c, cap, r, smd, via, len(p), " ".join("%.4f %.4f" % q for q in p)))

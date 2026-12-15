@@ -180,8 +180,15 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 |---|---|---|---|
 | OSPI SIO0-7 + DQS | 35,8 à 64,0 mm (écart 28,2) | 63,6 à 64,0 mm (écart **0,4**) | ±1,27 mm autour de DQS (guide RA8 R01AN7087) : **tenue** |
 | SDRAM octet 0 (DQ0-7, DQM0) | écart 25,6 mm | écart 15,5 mm | 10 mm : DQ2 (45,2) et DQ5 (48,1) trop courts |
-| SDRAM octet 1 (DQ8-15, DQM1) | écart 32,5 mm | écart 18,0 mm | 10 mm : DQM1 (53,3) trop court |
+| SDRAM octet 1 (DQ8-15, DQM1) | écart 32,5 mm | écart **5,3 mm** (15/12/2026) | 10 mm : **tenue** (DQM1 de 53,3 à 67,9 mm, détour sur F.Cu) |
 | SDRAM adresses, commandes, SDCLK | écart 40,1 mm | écart 31,4 mm | 25,4 mm : A5, A7, A9, A11 (58,7 à 60,0) trop courts face à A1 (90,1) |
+
+**Reprise du 15/12/2026** : mode `couche` de `tune_lengths.py`. Quand il n'y a plus de place à côté du tracé, un morceau droit passe sur F.Cu ou B.Cu par deux vias, avec des serpentins plus amples. Seule DQM1 a trouvé la place des deux vias, entre le RA8D1 et la SDRAM. Les autres lignes courtes (DQ2, DQ5, A5, A7, A9, A11, WE) courent sous des bus empilés sur In2, In3 et In4 : aucun via n'y tient. A1 (90,1 mm) ne peut pas être raccourcie : sa bille est en haut à gauche du RA8D1 et sa broche en bas de la SDRAM.
+
+**Bilan de temps à 120 MHz** (RA8D1 tableau 2.37, condition 2 ; IS42S16160J-7) :
+- écriture : tAD2 0,8 à 6,8 ns. Maintien = 0,8 − tAH 0,8 = **0 ns**, plus (vol du signal − vol de SDCLK). Établissement = 8,33 − 6,8 − tAS 1,5 = **0,03 ns**, moins la même différence. Une ligne plus courte que SDCLK (70,2 mm) perd en maintien ; une ligne plus longue de plus d'environ 5 mm perd en établissement ;
+- lecture : 8,33 − tAC 5,4 − tRDS2 2,9 = **0,03 ns** pour l'aller-retour SDCLK + DQ, qui coûte à lui seul environ 0,9 ns (environ 130 mm à 7 ps/mm) ;
+- aucun routage ne ferme ce bilan à 120 MHz avec les valeurs garanties. Le kit EK-RA8D1 tourne pourtant à 120 MHz : les valeurs réelles ont de la marge, mais rien n'est garanti. BCLK = PLL1P ÷ 6 = **80 MHz** donnerait environ 3,3 ns de marge en lecture et 4,2 ns en établissement ; le maintien resterait à 0 ns plus la différence de vol.
 
 Restes : les lignes trop courtes courent dans des bus serrés (pas de 0,55 mm) sans place latérale ; il faut écarter le bus à la main dans KiCad (ou raccourcir A1/A2). À 120 MHz l'écart restant de la SDRAM (31 mm ≈ 0,2 ns sur une période de 8,3 ns) reste faible devant les marges d'établissement et de maintien ; à confirmer par le bilan de temps avec les valeurs AC du RA8D1 et de l'IS42S16160J. OSPI : l'horloge (30,8 mm) est plus courte que DQS (63,6 mm) alors que le guide demande DQS ≈ SCLK et une longueur totale < 50,8 mm ; pas de serpentin permis sur l'horloge : rapprocher la Flash du RA8D1 au prochain placement, sinon compter sur le réglage d'échantillonnage DQS de l'OSPI.
 
