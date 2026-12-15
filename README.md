@@ -71,9 +71,12 @@ build/ecu_sim.exe demo build/demo.csv 21 var sans 19.8
 
 Pour décrire un nouveau site, voir `doc/ARCHITECTURE.md` §2. Le matériel (microcontrôleur Renesas RA8D1, carte CPU, modules d'E/S, cybersécurité, nomenclature) est spécifié dans `doc/HARDWARE.md` et `hw/`.
 
-## État du projet (novembre 2026)
+## État du projet (décembre 2026)
 
 - **Firmware** : complet et testé sur PC (`make test` : 266 + 149 + 43 vérifications, 0 échec). Compilé pour le RA8D1 sans erreur ni avertissement, **pas encore exécuté sur carte**.
-- **Matériel** : microcontrôleur RA8D1 R7FA8D1AHECBD (BGA-224) retenu, brochage et configuration FSP figés. Coffret V7 conçu (CAO, kit d'impression). Schémas des cartes à réaliser.
+- **Matériel** : microcontrôleur RA8D1 R7FA8D1AHECBD (BGA-224) retenu, brochage et configuration FSP figés.
+  - **Cartes** : schémas et circuits imprimés faits pour les quatre cartes (CPU 6 couches, façade, TBTS, puissance), DRC et ERC sans erreur. Détail : `hw/kicad/README.md`.
+  - **Coffret V7** : CAO avec les cartes réelles, le câblage 230 V et les nappes de l'écran. Contrôles d'interférence et de distance 230 V / TBTS passés. Kit d'impression prêt.
+  - **Reste avant fabrication** : longueurs SDRAM et OSPI de la CPU, références des composants passifs, fichiers de fabrication (Gerber, perçage, implantation).
 - **Décision du 29/10/2026** : pas de kit d'évaluation, directement les cartes définitives (CPU, façade, TBTS, puissance).
-- **Prochaines étapes** : commander l'écran 7" (long délai), schémas puis routage des cartes, vérifier la sonde TRACE32 sur le RA8D1, prototypes selon `doc/PLAN_ESSAIS.md`. Détail : `doc/HARDWARE.md` §9 et `doc/COMMANDE_S1.md`.
+- **Prochaines étapes** : commander l'écran 7" (long délai), finir les cartes et sortir les fichiers de fabrication, vérifier la sonde TRACE32 sur le RA8D1, prototypes selon `doc/PLAN_ESSAIS.md`. Détail : `doc/HARDWARE.md` §9 et `doc/COMMANDE_S1.md`.

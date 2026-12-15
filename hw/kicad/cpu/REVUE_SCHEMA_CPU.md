@@ -36,7 +36,7 @@ Légende : ✔ vérifié et conforme ; ⚠ à faire, avec la décision ou la vé
 |---|---|
 | ✖ Courant des voyants | **Défaut corrigé.** Les 4 voyants sont sur P009, P010, P011 et P014. Ces ports du domaine AVCC0 sont limités à **2 mA** (R01UH0995 tableau 60.6) et alimentés par la référence analogique +3.3VA. Décision : un MOSFET par voyant sur la carte de façade, commandé par le RA8D1 (niveau 1 = allumé), sans courant pris au RA8D1 ni au +3.3VA |
 | LED d'état P404 | ✔ 1 kΩ : (3,3 − 2,0) / 1 kΩ = 1,3 mA, sous la limite de 4 mA |
-| Connecteur carte-à-carte J7 | ⚠ Choisir le couple embase / connecteur 2 × 10 au pas de 1,27 mm pour 5 mm de hauteur (dossier mécanique V7) |
+| Connecteur carte-à-carte J7 | ✔ Décidé le 14/12/2026 : Harwin M50-3101045 (CPU) et M50-3601042 (façade), 6,18 mm entre cartes (entretoises de 6 mm + rondelle de 0,5 mm) ; stock à confirmer |
 
 ## Alimentation et interfaces
 
@@ -51,5 +51,5 @@ Légende : ✔ vérifié et conforme ; ⚠ à faire, avec la décision ou la vé
 ## Reste à faire avant le routage définitif
 
 1. ~~Connecteurs de l'écran J2 et J3~~ : fait le 15/12/2026, au dos de la carte.
-2. Choisir le cristal 25 MHz de CL 16 pF et le couple de connecteurs de J7.
+2. Choisir le cristal 25 MHz de CL 16 pF. ~~Couple de connecteurs de J7~~ : Harwin M50-3101045 / M50-3601042, décidé le 14/12/2026.
 3. Relever Isat et DCR de la XAL4020-102 sur la datasheet Coilcraft.
