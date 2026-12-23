@@ -32,7 +32,7 @@ Carte 6 couches, 200 × 140 mm, au dos du capot-panneau (`hw/COFFRET_SPEC.md` §
 |---|---|
 | 1. Alimentation | Entrée 24 V du faisceau de charnière (protection, filtre), buck 24 V → 5 V (LMR36510), 5 V → 3,3 V (TPS62A02), 3,3 V analogique (TPS7A2033), surveillance par l'ADC, détection de coupure (IRQ1), points de test et résistances de 0 Ω par bloc |
 | 2. MCU | RA8D1 : alimentations et découplage (VCC, VCC2, VCL, VCC_DCDC/VLO, AVCC0, VREF), quartz 20 MHz et 32,768 kHz, VBATT (CR2032), réinitialisation, MD, TPS3431, LED d'état |
-| 3. Mémoires | SDRAM IS42S16160J (16 bits, 120 MHz), Flash octale MX25LM51245G, FRAM MB85RS2MTA |
+| 3. Mémoires | SDRAM IS42S16160J (16 bits, 80 MHz), Flash octale MX25LM51245G, FRAM MB85RS2MTA |
 | 4. Écran | Connecteur de l'écran Newhaven NHD-7.0-800480AF (RGB565, rétroéclairage PWM), tactile FT5426 sur I²C |
 | 5. Communications | Ethernet KSZ8091RNB + RJ45, 2 × RS-485 isolées ADM2587E, CAN FD TCAN1044A (bus interne + extension), USB-C de service |
 | 6. Façade et service | Connecteur carte-à-carte vers la carte de façade (codeur, touches, LED), connecteur Cortex Debug 10 broches (SWD + SWO), console série, élément sécurisé (option), capteur de température |
@@ -188,7 +188,7 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 **Bilan de temps à 120 MHz** (RA8D1 tableau 2.37, condition 2 ; IS42S16160J-7) :
 - écriture : tAD2 0,8 à 6,8 ns. Maintien = 0,8 − tAH 0,8 = **0 ns**, plus (vol du signal − vol de SDCLK). Établissement = 8,33 − 6,8 − tAS 1,5 = **0,03 ns**, moins la même différence. Une ligne plus courte que SDCLK (70,2 mm) perd en maintien ; une ligne plus longue de plus d'environ 5 mm perd en établissement ;
 - lecture : 8,33 − tAC 5,4 − tRDS2 2,9 = **0,03 ns** pour l'aller-retour SDCLK + DQ, qui coûte à lui seul environ 0,9 ns (environ 130 mm à 7 ps/mm) ;
-- aucun routage ne ferme ce bilan à 120 MHz avec les valeurs garanties. Le kit EK-RA8D1 tourne pourtant à 120 MHz : les valeurs réelles ont de la marge, mais rien n'est garanti. BCLK = PLL1P ÷ 6 = **80 MHz** donnerait environ 3,3 ns de marge en lecture et 4,2 ns en établissement ; le maintien resterait à 0 ns plus la différence de vol.
+- aucun routage ne ferme ce bilan à 120 MHz avec les valeurs garanties. Le kit EK-RA8D1 tourne pourtant à 120 MHz : les valeurs réelles ont de la marge, mais rien n'est garanti. **Décision du 23/12/2026 : SDRAM à 80 MHz** (BCLK = PLL1P ÷ 6, CAS 2, `port/ra8d1/fsp_ra8d1/LISEZ_MOI.md`) : environ 3,3 ns de marge en lecture et 4,2 ns en établissement. Le maintien reste à 0 ns plus la différence de vol, à toute fréquence : SDCLK (70,2 mm) devrait être plus courte que les lignes, ce qui se traite en la raccourcissant (environ 50 mm possibles). Débit de pointe 160 Mo/s, pour 46 Mo/s lus par l'écran.
 
 Restes : les lignes trop courtes courent dans des bus serrés (pas de 0,55 mm) sans place latérale ; il faut écarter le bus à la main dans KiCad (ou raccourcir A1/A2). À 120 MHz l'écart restant de la SDRAM (31 mm ≈ 0,2 ns sur une période de 8,3 ns) reste faible devant les marges d'établissement et de maintien ; à confirmer par le bilan de temps avec les valeurs AC du RA8D1 et de l'IS42S16160J. OSPI : l'horloge (30,8 mm) est plus courte que DQS (63,6 mm) alors que le guide demande DQS ≈ SCLK et une longueur totale < 50,8 mm ; pas de serpentin permis sur l'horloge : rapprocher la Flash du RA8D1 au prochain placement, sinon compter sur le réglage d'échantillonnage DQS de l'OSPI.
 

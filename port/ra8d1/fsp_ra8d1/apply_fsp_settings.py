@@ -8,7 +8,7 @@ Usage : python apply_fsp_settings.py configuration.xml
 
 Horloges (quartz 20 MHz, comme l'EK-RA8D1) :
   PLL1 = 20 / 2 x 96 = 960 MHz ; PLL1P / 2 = 480 MHz -> CPUCLK / 1 = 480 MHz,
-  ICLK 240, PCLKA 120, PCLKB 60, PCLKD 120, BCLK 120 (SDRAM), FCLK 60 MHz.
+  ICLK 240, PCLKA 120, PCLKB 60, PCLKD 120, BCLK 80 (SDRAM, PLL1P / 6 : bilan de temps, voir LISEZ_MOI.md), FCLK 60 MHz.
   PLL1Q / 5 = 192 MHz -> UCK / 4 = 48 MHz (USB FS).
   PLL2 = 20 / 2 x 80 = 800 MHz :
     PLL2P / 4 = 200 MHz -> OCTASPICLK / 1 = 200 MHz (Flash octale)
@@ -25,7 +25,7 @@ shutil.copyfile(path, path + ".avant_reglages.bak")
 
 # ---------------------------------------------------------------- horloges
 CLOCKS = {
-    "cpuclk.div": "1", "pll1q.div": "5", "uck.source": "pll1q", "uck.div": "4",
+    "cpuclk.div": "1", "bclk.div": "6", "pll1q.div": "5", "uck.source": "pll1q", "uck.div": "4",
     "pll2.source": "xtal", "pll2.div": "2", "pll2.mul": "80_00",
     "pll2p.div": "4", "pll2q.div": "5", "pll2r.div": "4",
     "octaspiclk.source": "pll2p", "octaspiclk.div": "1",
@@ -41,7 +41,10 @@ for node, val in CLOCKS.items():
 
 # ---------------------------------------------------------------- BSP
 BSP = {
-    "config.bsp.fsp.sdram.enabled": "config.bsp.fsp.sdram.enabled.enabled",   # IS42S16160J, 16 bits, défauts conformes
+    "config.bsp.fsp.sdram.enabled": "config.bsp.fsp.sdram.enabled.enabled",   # IS42S16160J-7, 16 bits, à 80 MHz
+    **{f"config.bsp.fsp.sdram.{k}": f"config.bsp.fsp.sdram.{k}.{v}"
+       for k, v in {"tcl": 2, "tras": 4, "trcd": 2, "trp": 2, "twr": 2, "trefw": 6}.items()},
+    "config.bsp.fsp.sdram.trfc": "624",                                        # 7,8 µs à 80 MHz
     "config.bsp.common.main": "0x1000",
     "config.bsp.common.heap": "0x8000",                                        # mbedTLS / PSA plus tard
 }

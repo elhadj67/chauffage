@@ -14,7 +14,7 @@ Voir `hw/BROCHAGE_RA8D1.md` : 134 broches, débogage en SWD (P210, P211) avec tr
 |---|---|---|---|
 | CPUCLK | PLL1P (960 / 2) ÷ 1 | 480 MHz | Cœur Cortex-M85 |
 | ICLK / PCLKA / PCLKB / PCLKD | PLL1P ÷ 2 / 4 / 8 / 4 | 240 / 120 / 60 / 120 MHz | Bus, Ethernet, périphériques, ADC |
-| BCLK (SDRAM) | PLL1P ÷ 4 | 120 MHz | SDRAM IS42S16160J (-7 : 143 MHz max) |
+| BCLK (SDRAM) | PLL1P ÷ 6 | **80 MHz** | SDRAM IS42S16160J (-7 : 143 MHz max). 80 MHz depuis le 23/12/2026 : à 120 MHz, le bilan de temps ne ferme pas avec les valeurs garanties (voir `hw/kicad/README.md`) |
 | UCK | PLL1Q (192) ÷ 4 | 48 MHz | USB FS |
 | OCTASPICLK | PLL2P (200) ÷ 2 | 100 MHz | Flash octale MX25LM51245G (le mode initial SPI impose ≤ 100 MHz) |
 | LCDCLK | PLL2R (200) ÷ 2 | 100 MHz | GLCDC ; pixel ÷ 3 = 33,3 MHz → 800 × 480 à 60 Hz |
@@ -24,7 +24,19 @@ Voir `hw/BROCHAGE_RA8D1.md` : 134 broches, débogage en SWD (P210, P211) avec tr
 PLL2 = 20 MHz ÷ 2 × 80 = 800 MHz.
 
 ## BSP
-- **SDRAM activée** : 16 bits, décalage d'adresse de 9 bits, CAS 3, rafraîchissement de 937 cycles (7,8 µs à 120 MHz). Ce sont les valeurs par défaut du BSP, conformes à l'IS42S16160J.
+- **SDRAM activée** : 16 bits, décalage d'adresse de 9 bits. Délais recalculés le 23/12/2026 pour 80 MHz (cycle de 12,5 ns) d'après l'IS42S16160J-7 :
+
+  | Réglage | Exigé | Cycles | Durée |
+  |---|---|---|---|
+  | CAS | cycle ≥ 7,5 ns en CAS 2 | 2 | — |
+  | tRAS | ≥ 37 ns | 4 | 50 ns |
+  | tRCD | ≥ 15 ns | 2 | 25 ns |
+  | tRP | ≥ 15 ns | 2 | 25 ns |
+  | tWR | ≥ 14 ns | 2 | 25 ns |
+  | tREFW (rafraîchissement) | ≥ tRC 60 ns | 6 | 75 ns |
+  | Intervalle de rafraîchissement | 8192 lignes en 64 ms | 624 | 7,8 µs |
+
+  Essai à 120 MHz sur le prototype : BCLK ÷ 4, CAS 3, tRAS 6, tRCD 3, tRP 3, tREFW 8, intervalle 937 (anciennes valeurs, `configuration.xml` d'avant le 23/12/2026).
 - Pile principale de 4 Ko ; tas de 32 Ko (pour mbedTLS et PSA plus tard).
 
 ## Pilotes (contexte HAL)
