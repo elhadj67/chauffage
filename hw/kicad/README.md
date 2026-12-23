@@ -179,7 +179,7 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 | Groupe | Avant | Après | Cible |
 |---|---|---|---|
 | OSPI SIO0-7 + DQS | 35,8 à 64,0 mm (écart 28,2) | 63,6 à 64,0 mm (écart **0,4**) | ±1,27 mm autour de DQS (guide RA8 R01AN7087) : **tenue** |
-| SDRAM octet 0 (DQ0-7, DQM0) | écart 25,6 mm | écart 15,5 mm | 10 mm : DQ2 (45,2) et DQ5 (48,1) trop courts |
+| SDRAM octet 0 (DQ0-7, DQM0) | écart 25,6 mm | écart **6,0 mm** (23/12/2026) | 10 mm : **tenue** ; 69,7 à 75,6 mm, toutes plus longues que SDCLK |
 | SDRAM octet 1 (DQ8-15, DQM1) | écart 32,5 mm | écart **5,3 mm** (15/12/2026) | 10 mm : **tenue** (DQM1 de 53,3 à 67,9 mm, détour sur F.Cu) |
 | SDRAM adresses, commandes, SDCLK | écart 40,1 mm | écart 31,4 mm | 25,4 mm : A5, A7, A9, A11 (58,7 à 60,0) trop courts face à A1 (90,1) |
 
@@ -192,7 +192,9 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 
 **SDCLK raccourcie (23/12/2026)** : de 70,2 à **64,0 mm**, reroutée par `routeur_zone.py` (In1 interdite, In4 permise avec un coût plus élevé). Elle sort à gauche du RA8D1 sur F.Cu, passe sur B.Cu au-dessus du boîtier, puis sur F.Cu à y = 57 jusqu'à la SDRAM. Elle ne traverse plus le plan de masse In1. Plus court n'est pas possible : environ 53 mm au mieux en contournant le BGA, et la bande directe (y = 62 à 66) est prise par le bus d'adresses et les réseaux de résistances.
 - plus longues que SDCLK, donc maintien tenu : A0 à A4, A6, A8, A10, A12, BA0, BA1, RAS, CAS, SDCS, CKE, WE (64,7), DQ10 et l'octet 1 (66,0 à 71,4) ;
-- encore plus courtes : A5, A7, A9, A11 (58,7 à 60,0 mm, au plus 5,3 mm soit environ 0,04 ns) et l'octet 0 (45,2 à 61,0 mm, au plus 18,8 mm soit environ 0,13 ns). Écart faible devant les marges réelles, mais hors valeurs garanties ;
+- encore plus courtes : A5, A7, A9, A11 (58,7 à 60,0 mm, au plus 5,3 mm soit environ 0,04 ns). Écart faible devant les marges réelles, mais hors valeurs garanties ;
+
+**Octet 0 de la SDRAM refait (23/12/2026)** : les 9 lignes (DQ0-7, DQM0) étaient serrées sur In2 au pas de 0,22 mm, et DQ0, DQ1, DQ3, DQ4 couraient en serpentins dans le plan +3V3 (In4). Il n'y avait pas la place d'un via ni d'un serpentin. Tout le tronçon entre les vias de sortie du RA8D1 et les vias près de la SDRAM a été retiré, puis routé de nouveau par `routeur_zone.py` (In1 et In4 interdites, B.Cu au coût le plus bas), et allongé par `tune_lengths.py tune` (S_ARM = 0,35 mm pour DQ1). Résultat : 571 mm sur B.Cu, 61 mm sur In2 et In3, 31 vias. Le plan +3V3 n'est plus coupé par ces lignes. Le cuivre de masse de B.Cu est découpé sous la SDRAM : la masse de référence reste In1. Au centre du RA8D1, un groupe de vias GND ne tenait que par ce cuivre de B.Cu : une piste GND de 1 mm sur F.Cu, entre deux billes GND, le relie maintenant ;
 - remplir les plans en Python **avec `ecu_cpu.kicad_dru` à côté de la carte, sous le même nom** : sinon 6 liaisons GND et +3V3 sous le BGA se coupent. Débit de pointe 160 Mo/s, pour 46 Mo/s lus par l'écran.
 
 Restes : les lignes trop courtes courent dans des bus serrés (pas de 0,55 mm) sans place latérale ; il faut écarter le bus à la main dans KiCad (ou raccourcir A1/A2). À 120 MHz l'écart restant de la SDRAM (31 mm ≈ 0,2 ns sur une période de 8,3 ns) reste faible devant les marges d'établissement et de maintien ; à confirmer par le bilan de temps avec les valeurs AC du RA8D1 et de l'IS42S16160J. OSPI : l'horloge (30,8 mm) est plus courte que DQS (63,6 mm) alors que le guide demande DQS ≈ SCLK et une longueur totale < 50,8 mm ; pas de serpentin permis sur l'horloge : rapprocher la Flash du RA8D1 au prochain placement, sinon compter sur le réglage d'échantillonnage DQS de l'OSPI.

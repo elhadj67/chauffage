@@ -166,7 +166,7 @@ class Grid:
                     continue
                 cl = max(0.1, TO(it.GetOwnClearance(L)))
                 ps = pcbnew.SHAPE_POLY_SET()
-                it.TransformShapeToPolygon(ps, L, MM(cl + tw / 2 + 0.01), MM(0.005), pcbnew.ERROR_OUTSIDE)
+                it.TransformShapeToPolygon(ps, L, MM(cl + tw / 2 + 0.03), MM(0.005), pcbnew.ERROR_OUTSIDE)   # 0,03 : marge de la grille
                 raster(ps, self.x0, self.y0, self.nx, self.ny, self.occ[L])
         # zones interdites (îlots de plan apparus lors d'un essai précédent)
         for lname, ex, ey, er in EXCL:
