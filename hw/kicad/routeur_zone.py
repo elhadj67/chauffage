@@ -6,7 +6,8 @@ reçoit un via vers son plan. In4 est interdite ; In1 n'est permise que dans la 
 Usage :  python routeur_zone.py entree.kicad_pcb sortie.kicad_pcb routeur_zone.exe config.json
 config : {"zone": [x0, y0, x1, y1], "in1": [...], "bga": [...], "pas": 0.05, "tours": 60,
           "largeur": {"net": mm}, "ignorer": [...], "liens": [["+3V3", [x, y], [x, y]]],
-          "couches": "F In1 In2 In3 In4 B" : permis (0 non, 1 oui, 2 fenêtre in1) et coût, par couche}
+          "couches": "F In1 In2 In3 In4 B" : permis (0 non, 1 oui, 2 fenêtre in1) et coût, par couche,
+          "isolement": {"net": mm} : isolement propre à un net (horloge écartée des autres signaux)}
 """
 import json
 import subprocess
@@ -144,7 +145,7 @@ for n, L in per.items():
         continue
     M = morceaux(L)
     w = C["largeur"].get(nom, 0.2 if nom in PLANS else T(cl.GetTrackWidth()))
-    c = T(cl.GetClearance())
+    c = C.get("isolement", {}).get(nom, T(cl.GetClearance()))
     if nom in PLANS:
         for m in M:
             if not any(u["k"] == "v" or u["mask"] == 63 for u in m) and any(u["k"] == "p" for u in m) and graines(m):
