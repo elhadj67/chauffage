@@ -184,6 +184,52 @@ def next_ref(prefix):
             USED_REFS.add(ref)
             return ref
 
+# Références fabricant des passifs (valeur, empreinte) -> MPN ; appliquées à tous les R et C,
+# y compris les non montés, pour que la nomenclature d'assemblage soit complète.
+_RY = "Yageo RC0402FR-07%sL"
+MPN_PASSIFS = {
+    ("0", "R_0402_1005Metric"): "Yageo RC0402JR-070RL",
+    ("0", "R_0603_1608Metric"): "Yageo RC0603JR-070RL",
+    ("0", "R_1206_3216Metric"): "Vishay CRCW12060000Z0EA (cavalier 3,5 A)",
+    ("0", "R_2512_6332Metric"): "Vishay CRCW25120000Z0EG (cavalier 7 A)",
+    ("33", "R_0402_1005Metric"): _RY % "33R", ("100", "R_0402_1005Metric"): _RY % "100R",
+    ("330", "R_0402_1005Metric"): _RY % "330R", ("1k", "R_0402_1005Metric"): _RY % "1K",
+    ("4.7k", "R_0402_1005Metric"): _RY % "4K7", ("5.1k", "R_0402_1005Metric"): _RY % "5K1",
+    ("6.49k", "R_0402_1005Metric"): _RY % "6K49", ("10k", "R_0402_1005Metric"): _RY % "10K",
+    ("15k", "R_0402_1005Metric"): _RY % "15K", ("22.1k", "R_0402_1005Metric"): _RY % "22K1",
+    ("24.9k", "R_0402_1005Metric"): _RY % "24K9", ("49.9k", "R_0402_1005Metric"): _RY % "49K9",
+    ("100k", "R_0402_1005Metric"): _RY % "100K", ("432k", "R_0402_1005Metric"): _RY % "432K",
+    ("1M", "R_0402_1005Metric"): _RY % "1M",
+    ("120", "R_0603_1608Metric"): "Yageo RC0603FR-07120RL",
+    ("680", "R_0603_1608Metric"): "Yageo RC0603FR-07680RL",
+    ("60.4", "R_0805_2012Metric"): "Yageo RC0805FR-0760R4L",
+    ("0.56", "R_0805_2012Metric"): "Panasonic ERJ-6BQFR56V (1 %, 0,33 W)",
+    ("33", "R_Array_Convex_4x0402"): "Yageo YC124-JR-0733RL",
+    ("15p", "C_0402_1005Metric"): "Murata GRM1555C1H150JA01D",
+    ("27p", "C_0402_1005Metric"): "Murata GRM1555C1H270JA01D",
+    ("DNP", "C_0402_1005Metric"): "Murata GRM1555C1H121JA01D (120 pF si monte)",
+    ("1n", "C_0402_1005Metric"): "Murata GRM155R71H102KA01D",
+    ("4.7n", "C_0402_1005Metric"): "Murata GRM155R71H472KA01D",
+    ("10n", "C_0402_1005Metric"): "Murata GRM155R71H103KA88D",
+    ("100n", "C_0402_1005Metric"): "Murata GRM155R71C104KA88D",
+    ("220n", "C_0402_1005Metric"): "Murata GRM155R71A224KE01D",
+    ("1u", "C_0603_1608Metric"): "Murata GRM188R71C105KA12D",
+    ("2.2u", "C_0603_1608Metric"): "Murata GRM188R71A225KE15D",
+    ("4.7u", "C_0603_1608Metric"): "Murata GRM188R61C475KAAJD",
+    ("10u", "C_0603_1608Metric"): "Murata GRM188R61A106KE69D",
+    ("100n 50V", "C_0603_1608Metric"): "Murata GRM188R71H104KA93D",
+    ("100n 100V", "C_0603_1608Metric"): "Murata GRM188R72A104KA35D",
+    ("4.7u", "C_0805_2012Metric"): "Murata GRM21BR71A475KA73L",
+    ("10u", "C_0805_2012Metric"): "Murata GRM21BR61C106KE15L",
+    ("22u", "C_0805_2012Metric"): "Murata GRM21BZ71A226KE15L",
+    ("22u", "C_1206_3216Metric"): "Murata GRM31CR71A226KE15L",
+    ("47u", "C_1210_3225Metric"): "Murata GRM32ER70J476KE20L",
+    ("2.2u 100V", "C_1210_3225Metric"): "Murata GRM32ER72A225KA35L",
+    ("10u 50V", "C_1210_3225Metric"): "Murata GRM32ER71H106KA12L",
+    ("1n 2kV", "C_1808_4520Metric"): "KEMET C1808X102KGRACTU",
+    ("100u 50V", "CP_Elec_8x10.5"): "Panasonic EEE-FK1H101P",
+}
+
 
 def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, dnp=False, rot=0):
     """Place un symbole ; renvoie {numéro: (X, Y)} des broches en coordonnées feuille."""
@@ -221,6 +267,11 @@ def place(lib_id, x, y, value, ref=None, unit=1, fp="", fields=None, key=None, d
             rdy, vdy = 0, 0
     else:
         rdy, vdy = -3.81, 3.81
+    if lib_id in ("Device:R", "Device:C", "Device:C_Polarized", "Device:R_Pack04"):
+        mpn = MPN_PASSIFS.get((value, fp.split(":")[-1]))
+        if mpn is None:
+            raise SystemExit("MPN manquant pour %s %s %s" % (lib_id, value, fp))
+        fields = dict(fields or {}, MPN=mpn)
     props = [("Reference", ref, rdy, power),
              ("Value", value, vdy, False),
              ("Footprint", fp, 0, True), ("Datasheet", "", 0, True)]
@@ -488,7 +539,8 @@ def build():
     text("RES : rappel vers VCC, sans condensateur (R01AN7087 §6.1) ; sorties à drain ouvert seulement (TPS3431, bouton, sonde).", 20, y6 - 12, 1.5)
     r = res(20, y6, "10k", "+3V3", None)
     label("RESET#", r["2"][0], r["2"][1], "down", glob=True)
-    sw = place("Switch:SW_Push", 40, y6, "RESET", ref="SW1", fp="Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92")
+    sw = place("Switch:SW_Push", 40, y6, "RESET", ref="SW1", fp="Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92",
+               fields={"MPN": "C&K PTS645SM43SMTR92 LFS"})
     label("RESET#", sw["1"][0], sw["1"][1], "left", glob=True)
     gnd(sw["2"])
     # MD : 1 = démarrage normal ; cavalier vers 0 V = démarrage SCI/USB ; option E2 (MD sur SWCLK)
@@ -522,7 +574,8 @@ def build():
 
     r = res(200, y6, "1k", None, None)
     label("LED_STATUS", r["1"][0], r["1"][1], "up")
-    led = place("Device:LED", 200, y6 + 15, "vert", fp="LED_SMD:LED_0603_1608Metric")
+    led = place("Device:LED", 200, y6 + 15, "vert", fp="LED_SMD:LED_0603_1608Metric",
+                fields={"MPN": "Wurth 150060GS75000"})
     label("LED_STATUS_A", led["2"][0], led["2"][1], "up")     # anode (broche 2)
     label("LED_STATUS_A", r["2"][0], r["2"][1], "down")
     gnd(led["1"])

@@ -156,6 +156,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7e1919c-2d4c-4952-b490-9574c3c9c636")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/8fc38cfc-0cd9-515d-8668-7376c4dc1fec")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -299,6 +311,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bddc5ba5-95d0-4820-aac7-126f7ba51f8b")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -854,6 +878,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a8202a6-fdf2-4e97-96df-321c8af3139c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/743c32f8-2f4e-5b2d-b96e-96e3f70b77a9/ef473ae5-07bf-5da5-9412-0f0b09f5f6b5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1112,6 +1148,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "835952b3-e4fe-4888-a5fc-a0a33e7464dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/424a5b69-7ee0-5a67-ac55-143b03b95129")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1259,6 +1307,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-07432KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f5a3e72-a314-4ff2-930b-31cb1928cc58")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/6bd314fd-5a32-5f33-b9bd-74e83d228a97")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1402,6 +1462,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1763e35-9afc-4aab-9dc3-25402d0bfc06")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -1565,6 +1637,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4619dce7-d4cd-4135-8b32-a9705cda78ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/988bd4a5-ec69-5933-bc3e-c51eb8af6725")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1697,6 +1781,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "925e7903-ccad-4a39-9165-b4857e01a147")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "C&K PTS645SM43SMTR92 LFS"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e67bb200-fd69-446f-ba6f-468a3cd6802e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1996,6 +2092,18 @@
 				)
 			)
 		)
+		(property "MPN" "Wurth 61300311121"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93f4cdd0-4296-4442-a16d-93dce3df069b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/70089632-4234-5646-9978-02faf2b0adde")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -2245,6 +2353,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb5c43cb-b3f7-4b24-8448-a2722986ad5a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/45aed20e-1d47-5304-95ac-d0cff025dcb4")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -2397,6 +2517,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "22c389d5-9d01-4a75-b898-4041ea49be8c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75b00b33-a2d8-4e05-b43a-9204e511aca8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3101,6 +3233,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "996612d5-c6d5-4e66-b77d-54394d76ae05")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/120ccf7b-9e85-52df-b13f-ccee7e5a1b5e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3347,7 +3491,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32ER70J476KE20"
+		(property "MPN" "Murata GRM32ER70J476KE20L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3518,6 +3662,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R71H104KA93D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59075a81-da9c-42d6-b491-1aff1f8e2709")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/a86453d9-5f72-5c6d-8808-83db65a4ad3a/4ca89f44-f546-5be5-bde1-50867eea4bbf")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3677,6 +3833,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-07680RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fab937c2-a210-4ff1-929c-e880e84fe09f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/2770d404-e164-5632-b562-489995cee2f7")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3820,6 +3988,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-07100RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3af97c6-78ed-4eb3-a0e6-ee37b7cd0d89")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -5025,6 +5205,115 @@
 			)
 		)
 	)
+	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+		(layer "F.Cu")
+		(uuid "11b50c84-2807-4263-9a5a-240e300dced4")
+		(at 4 11)
+		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(tags "fiducial")
+		(property "Reference" "FID1"
+			(at 0 -1.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "dcc668e5-c6ad-4c6d-a8e7-9a3d914d3f6d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 0 1.95 0)
+			(layer "F.Fab")
+			(uuid "9449959f-5d0e-4033-adc6-85df4a03a5a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bb6b83d3-eb43-4998-a7e7-791b2f5f079b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "68307c92-ec73-48d1-b08d-ffc9e71772a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "fiducial"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "22f80496-fef1-4c21-89f6-4936762b4cb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "20adebbe-890f-4d2d-85db-bd00d57dd3f4")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "bbcd2d55-3908-4771-ac7b-e8c14087871d")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "6c4c223b-86e1-4265-9093-ba35c6e45557")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1 1)
+			(property pad_prop_fiducial_glob)
+			(layers "F.Cu" "F.Mask")
+			(solder_mask_margin 0.5)
+			(clearance 0.6)
+			(uuid "895ab7aa-0ccb-4321-994b-6833ed868797")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "130a3c30-50fe-4653-8706-e0e3c648adf1")
@@ -5083,6 +5372,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0805FR-0760R4L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7cf4ee1-ab0f-41bb-ac88-13126ac0884f")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -5246,6 +5547,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d464b15-786e-4852-a8cc-9863f2154f0e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/5287c19c-e4fd-541f-af8d-16a898d7be8f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -5389,6 +5702,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1d45a28-55f7-4299-97e0-6f8a1f2de2e6")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -5545,6 +5870,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "af46f7cc-8503-4016-bb11-b5e25f87dc1f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bf7d0c95-7e8f-4255-b868-e9accef6eb61")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6444,6 +6781,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-07100KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3272376-047a-4a3c-b8ad-cae6a4051389")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/96e22654-bc7f-5f24-b575-90a8eaee408d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -6956,6 +7305,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94273f19-4485-4b52-97a5-82a8ab93ab96")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/4bf2d06c-f102-549c-a33d-3504c340b042")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -7099,6 +7460,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM1555C1H270JA01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69b970c4-19a4-4f14-b88b-0bdcc84caa18")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -7442,6 +7815,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c94b2548-3ccf-4164-878f-bbfaecf8c456")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/743c32f8-2f4e-5b2d-b96e-96e3f70b77a9/27865df1-a814-595d-9ede-d9ce1282733c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -7601,6 +7986,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed9d6c77-af2f-42be-a00e-0dc73877fb32")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/2c030e67-f717-52fe-8ff6-772239f90f33")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -7744,6 +8141,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c65c008-da0a-4c83-8fc9-58757d8cd620")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -7895,6 +8304,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "680e799b-c3d9-497d-aea7-fec427d1ae40")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/faf06f69-45a7-59f9-a72f-9aec75d63d17")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -8038,6 +8459,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM21BR61C106KE15L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fdbac290-9e3e-49bb-9221-608912e4a26a")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -8364,6 +8797,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b170664b-7ff7-4dd7-935a-0bbd33fefd9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/8f27967f-509a-5135-b991-e00e0fc940e2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -8507,6 +8952,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM188R71C105KA12D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd234fb1-d8b7-4c27-945f-bcbe124d29a5")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -9126,6 +9583,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "18cdf04c-08db-408e-b00d-b0dd238d9aac")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/acce1a17-33c6-5542-99af-4369a5945163")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -9278,6 +9747,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e716e446-2a5e-460c-a113-495757b6745a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0724K9L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2983d238-791e-40a8-8904-6a83b859c2ba")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9444,6 +9925,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f851366-3fe1-4fe8-809d-5813671812e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/d951f4f6-6f0e-5085-aa3b-1e1f60e5b665")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -9591,7 +10084,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32ER72A225KA35 (X7R 100 V)"
+		(property "MPN" "Murata GRM32ER72A225KA35L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10354,6 +10847,115 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+		(layer "F.Cu")
+		(uuid "2b65fb23-6b97-424c-bd62-1301d0e447f6")
+		(at 190.5 3.5)
+		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(tags "fiducial")
+		(property "Reference" "FID3"
+			(at 0 -1.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3ba5c6aa-f9f1-4b32-9f1a-be8130aa48f5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 0 1.95 0)
+			(layer "F.Fab")
+			(uuid "e0438b35-86ca-4ee0-b8fd-7e47c4d4c197")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fecf8c9e-a313-4bd2-a775-16aa76b5d015")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "885b904e-9b7c-4b3d-bbeb-e3d3e44570ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "fiducial"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "be1250b9-0008-42c7-8307-dc2acbfaf18e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "087ec45e-eca4-4ec8-9b3f-eeeada08a74d")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "08e55bee-39dd-4544-925b-bbcaa048adbc")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "7ee54750-4979-4d16-abd3-7bfd69551cf9")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1 1)
+			(property pad_prop_fiducial_glob)
+			(layers "F.Cu" "F.Mask")
+			(solder_mask_margin 0.5)
+			(clearance 0.6)
+			(uuid "b0109e51-281c-4d14-8c65-84f028628c5c")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "2c20b865-4207-4327-8d3c-68082f6aca90")
@@ -10412,6 +11014,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d34540fb-a659-4467-ba54-bd55e9910abb")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -10575,6 +11189,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b94dd4b3-c29a-40c1-a9dd-ecffc41bff79")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/e5e9b269-73ab-5216-885b-ecd103436229")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -10718,6 +11344,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-074K7L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f08443d3-2165-4dc6-b640-51cbf5a1bee3")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -11160,6 +11798,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df5aa662-7e3a-4c73-9037-4d18b5fcc2d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/c056fb17-8b02-5186-acc4-80b2f743e35d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -11319,6 +11969,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3011a7a-62ab-416c-be77-0e3efc600386")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/2d6fd97a-ca88-5638-97a0-5f76077c7f42")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -11471,6 +12133,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9edeb230-1341-4fd2-bf3e-d436f5ce4e48")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0820e41-1e9c-4735-9b0a-ca7f48966808")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12105,6 +12779,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H472KA01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d66547c-7bcf-4c3a-94df-8e96648e5081")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/f1939869-7dc7-53b2-945a-0318581c9b56")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -12631,6 +13317,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df2641da-30d3-48b4-91f8-c4da549f35d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/dcc6379c-18c8-5013-b824-bed2cfa13844")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -13057,6 +13755,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23eb5801-56d8-47b1-9db3-34c5a4a00986")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/3ae4ff8a-bdfe-598c-afd6-e8ff522d00f7")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -13200,6 +13910,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-075K1L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2aebf3e5-40e9-4426-b5ed-4fabd9f29d15")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -13784,6 +14506,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5d67610-d9cb-47ba-a994-562dfe5d9100")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/29b43b00-4a28-5d66-8a40-313cbb24f83b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -13943,6 +14677,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0be8e76-9991-4e0d-a7de-a1e580bdd43d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/c57ba95f-333c-53b9-9d4c-dd1374e140e5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -14095,6 +14841,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "97b72c51-56b9-4a54-89ad-74500b2c3814")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "204f4705-d68c-43c8-a766-5fff82b119cc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14574,6 +15332,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19b3efdd-852b-439f-96da-1e3d7069358d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/87d31916-133d-5921-844c-6ffb5b61086f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -14718,6 +15488,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8f46009b-8082-413d-b515-93f18384ea3b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo YC124-JR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e81f357d-2711-4781-a96d-df4aa7545d24")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14970,7 +15752,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71A226KE15 (X7R 10 V)"
+		(property "MPN" "Murata GRM31CR71A226KE15L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15129,6 +15911,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5d27b1f-1247-4f0c-b89d-1c87aee1ee47")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/a65d3576-e41f-5b92-94cb-fdddb89230cc")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -15281,6 +16075,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e8ac4352-88d6-458c-9c14-e8f5481c1b0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7e396ba-3b47-45bb-818e-da7f5b642f94")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15447,6 +16253,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-07680RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "757a05e8-b5d4-464a-9b19-f57c48426c78")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/bdf2cef8-8bcc-5e46-ba78-b5871aa7ec3d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -15532,6 +16350,115 @@
 			)
 		)
 	)
+	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+		(layer "F.Cu")
+		(uuid "42bc0cbc-eddb-45c7-94f0-9c6c8d0c98c1")
+		(at 196.5 130.5)
+		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(tags "fiducial")
+		(property "Reference" "FID2"
+			(at 0 -1.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a518bdf0-3c8a-47dc-abbb-765950dc7c17")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 0 1.95 0)
+			(layer "F.Fab")
+			(uuid "9ce2c666-c74a-472a-9d4f-4401bf39782b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74ee986e-de9f-4428-b168-6f81c3c4801b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3df03e98-13b5-49ff-801a-b50554dd7682")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "fiducial"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0fc841ec-2b37-4f33-8633-e34a3b922e0e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "8a1a00e7-a2a3-454f-9fb5-6ef26a50f430")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "a214b75d-f113-4985-ad75-122f4bfab12e")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "ba07352d-5fa2-49b1-b47c-a6aef0582ac9")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1 1)
+			(property pad_prop_fiducial_glob)
+			(layers "F.Cu" "F.Mask")
+			(solder_mask_margin 0.5)
+			(clearance 0.6)
+			(uuid "54bafbef-920c-48fb-bf8e-3d458170f5d3")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "42d5807f-c043-4b94-b6b4-ed1c69f5e626")
@@ -15599,6 +16526,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8cd75e43-3804-4786-a297-df5e39cdffb9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71A224KE01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1dcd4c94-85a7-48a4-a9b4-5d6966ca7636")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15758,6 +16697,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7ab9fc04-66bf-43ca-8d8a-67dd6be151e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a39d7bd9-2f23-473c-a779-a594836dd302")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16199,6 +17150,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-07100KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "614315fb-b765-4061-a694-a04926ed2382")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/9e6682cb-121b-5b87-bc06-9956c2bef474")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -16625,6 +17588,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74400587-fd87-4c17-bae6-d712b03c45eb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/f1daeee4-0549-5dc8-aa90-6f1ef2f4e9ef")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -16768,6 +17743,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-075K1L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30e4a48c-006e-45db-8d75-8b73338ea596")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -16931,6 +17918,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-07100KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f66d7bbd-29a0-4fc8-8da6-e19ddc16f479")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/743c32f8-2f4e-5b2d-b96e-96e3f70b77a9/6b763b66-55ef-5fe1-84e2-7a4aeabdb04c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -17078,7 +18077,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BZ71A226KE15L"
+		(property "MPN" "Murata GRM21BZ71A226KE15L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17590,6 +18589,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90537f62-b52a-4d15-88a6-8ad5e977136c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/59ed3461-e66d-51d2-96b7-75530f25acca")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -17742,6 +18753,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "da44ae05-2e48-4e04-87be-4324bbdf8df2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-07680RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6455a44-fc03-4fb4-b3eb-81ca44d737ae")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17908,6 +18931,18 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay CRCW25120000Z0EG (cavalier 7 A)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a0bee03c-76f8-4933-a5ea-b63cb304a521")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/7d19caad-d780-5c20-8821-459618e64353")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -18051,6 +19086,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "523eb17e-3cc0-423d-9205-1ee9a00bc478")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -18202,6 +19249,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "44d4f863-2cc8-4fe3-b225-7d684638c2bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/e342ac0b-7877-52a5-8de3-b77045414df4")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -18345,6 +19404,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a319b2b-e839-4731-9706-de140358f8c3")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -18496,6 +19567,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4250b3b9-d1be-4c70-be52-7544d38da4ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/b0e1e6a2-34bc-5668-bfbb-4c6da6225cea")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -18639,6 +19722,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b87c38b-7452-414d-b54f-87c6eae1f325")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -18790,6 +19885,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d52f98c1-4093-4a27-b5f9-948bfc14f21c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/0d0a29ac-3fc7-5972-95ca-9167b93fc219")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -18933,6 +20040,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69c2c825-dbc2-495a-96b2-d7b49172d185")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -19089,6 +20208,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bca7dfee-8c47-4b45-8f25-0a674c12e0ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM21BZ71A226KE15L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6bc8469e-04bf-4d35-be7e-06ca95d3de87")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19869,6 +21000,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM1555C1H270JA01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "51c87414-faae-4da0-b302-fef1ed058d6f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/fe8e9814-1168-5dc8-b9a4-39458aaadc89")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -20455,6 +21598,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bf3a9387-7436-4ce7-b38a-aefb298a5e75")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/733dcc3a-9e58-5c79-9957-794a580b5d3c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -20598,6 +21753,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14ec8f9c-968c-4d45-ab63-d177047490d7")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -20754,6 +21921,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9681d288-b5f2-48c4-a687-7e6f715042bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71A224KE01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7c4b4a7-d602-4605-bfe4-12fa5691716c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21462,6 +22641,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H102KA01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a94e674-0b30-446f-bd6c-a3c4dff4cb6d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/cd3d9774-c547-545c-b6d3-a51572f3cac3")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -21605,6 +22796,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab7b147e-eca3-4669-a028-04162a047dd8")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -21761,6 +22964,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "767fa9dc-f86c-483d-ad57-3990bd53ba6e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79373814-010c-4cf6-873b-8a3c46a0388a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21927,6 +23142,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "29042d68-baf1-4c44-8e3b-93b9850267b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/0aedf50a-1a86-5b92-b517-cbdf571c0ecc")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -22079,6 +23306,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6a56056b-ff4b-47bf-a72c-e6e3f88f319f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-071ML"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a33df016-cb5a-42f7-b552-8cabb3fe520d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22245,6 +23484,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f42763be-b0dd-465e-95ac-57181aedf853")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/fa3604b4-140e-536a-a48f-243187f4c373")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -22388,6 +23639,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9743fd12-5a43-43b1-8bd3-e6332542567b")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -22551,6 +23814,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b65d02e7-b037-4cb6-9e86-b7c8058a918b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/ca598e41-d06e-509f-948a-8b96c4aae5d0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -22694,6 +23969,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67b6690f-4ed7-4da5-9b30-e358d321272c")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -22857,6 +24144,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402JR-070RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e53eb51-2aeb-4882-a257-c90a308c7142")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/b0da1086-d23e-5983-b974-9dff7111967f")
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -23004,6 +24303,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e519f2ee-9527-4e8b-8eeb-72353cf6dba6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/4ad6fc7b-81bc-5d0d-96fa-600820fa7d2d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -23147,6 +24458,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81568597-6a25-40fe-b5ee-fa48b7e378fd")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -23397,6 +24720,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "76368880-7744-440c-8f2b-942279216b1f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/e04d340d-0a2d-5f8c-bdf8-a373bf09d91d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -23556,6 +24891,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6509bfa8-3588-4b9c-9de0-cdcbbfab69bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/331bdb0f-ab70-51f0-a659-cbe8c092dec7")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -23699,6 +25046,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b028d82a-cee7-4b36-9c4d-188619e1862b")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -23862,6 +25221,18 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay CRCW12060000Z0EA (cavalier 3,5 A)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87ad8971-287b-4436-9c4a-1cdccc1d1732")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/04789799-da34-5339-a289-5ba63a0601f9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -24014,6 +25385,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ba0c8643-dc9d-49bc-8876-dceceab07030")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "336a0f0c-4b4e-4380-bb15-817dfe27b284")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24443,6 +25826,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ab4cae9-5249-401c-b5a3-1293727d5e9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/a86453d9-5f72-5c6d-8808-83db65a4ad3a/32656996-98d9-5802-b413-e4b713d418f1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -24595,6 +25990,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "57910757-4b8f-407d-93f2-2478d611cc1b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9e2a1b0-b431-4b0b-a640-308e42a8be9a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24761,6 +26168,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d741ccc-92b1-4f9d-af75-3c7532a45054")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/73ca4b23-3740-59f5-843f-3692001416a4")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -24904,6 +26323,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a0378c8e-cdf5-45ff-a31b-dfb866fa50de")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -25067,6 +26498,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM21BR61C106KE15L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02d85ad2-b5b4-4008-b5ed-d2f8c316cd79")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/e388f864-8bb3-5225-bfea-de10b6e659df")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -25210,6 +26653,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "97d67a1e-8d5a-4e31-864b-c26f72fc3d27")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -25937,6 +27392,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8db4a137-fa45-4c30-b131-eb63590e88d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/40fbfe60-f2c5-5d4d-80cb-91d869613dde")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -26089,6 +27556,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "76cbf877-a0bc-4856-be85-1c0f47943b8f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM188R71C105KA12D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a92b1e81-232f-41b8-a845-e639e2656887")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -26518,7 +27997,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71A475KA73L"
+		(property "MPN" "Murata GRM21BR71A475KA73L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26701,6 +28180,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2be4da05-d629-4cc1-9419-499f9f28c8d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/24b5e1e9-a105-53a9-a329-29e7fc3fc85d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -26848,6 +28339,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8d4a3011-8a12-45f8-bc55-d937c5369d75")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/9d78795b-e4c7-51f8-97d2-21dddb80db07")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -26991,6 +28494,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f84b438-170d-47ef-a882-6d256565d9d3")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -27154,6 +28669,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20e18997-041a-4c18-84f5-ef9633a88ab5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/ee4da81e-3f7f-50d0-8246-4acdfbf6d7e0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -27297,6 +28824,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0805FR-0760R4L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1bc19e7e-1f20-4827-b45f-520524e3d2dd")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -27453,6 +28992,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "af55444e-654f-40be-886c-0a0bc0bcbd0e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71A224KE01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d539167e-c3ca-4d76-9bb5-7c8eb54744f9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27619,6 +29170,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1479f07e-3880-4520-88f5-d9dbb689bd01")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/49f16295-a66b-58f8-9a8a-72485fc9abfc")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -27762,6 +29325,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM1555C1H270JA01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50a19367-f138-41ab-9567-c71201e6521b")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -27925,6 +29500,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2b58b82-3f78-4aba-9b4e-c921f34c162f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/e5bd08d3-5dc3-588b-a9eb-905298332103")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -28068,6 +29655,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52cb7ef7-8b15-4a58-b11c-95af39d1a9f8")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -28318,6 +29917,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0715KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f9fe9bc-5e7a-435a-82f3-b071dec92161")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/03e17013-4182-56d9-b32b-8181cd91b459")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -28470,6 +30081,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5132f9ec-f6b3-4262-ba85-afcb84e9daf5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "56b54aa6-7f72-44bb-8eb0-52118c886539")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28636,6 +30259,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0e9291ec-270d-4455-9187-7a568d561896")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/15450755-6005-5aa9-b727-a07658f77102")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -28783,7 +30418,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BZ71A226KE15L"
+		(property "MPN" "Murata GRM21BZ71A226KE15L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28938,6 +30573,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM21BR61C106KE15L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23f36c09-2706-4a0a-bde0-c54fdbb07f9e")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -29429,6 +31076,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "21df9ab0-8d39-4f4d-813c-a3c98ba75af6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/0e1a2b80-952e-55ba-8074-b45838b1074d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -29687,6 +31346,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "099b3343-4434-4057-aa91-36f9eae079e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/9a19ace6-2731-5f12-afe1-8a94d3ed1517")
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -29830,6 +31501,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7742f9a9-e31a-4988-907e-18d7a890cb7d")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -29993,6 +31676,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ff70a4d-305d-4faa-bad6-7d568c0ee873")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/a088bedd-1e85-56b9-908d-a0edf3cee918")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -30136,6 +31831,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7635374c-010b-42cc-887f-aec61d960104")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -30589,6 +32296,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-07330RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "528a2afc-0d3b-4bc7-9b70-92739137c6e9")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -31383,6 +33102,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo YC124-JR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4061d1b0-501a-4d7d-a01d-b7f5131fef3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/e8646e80-d7e6-529e-acbb-355aa68b7ba8")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -31640,6 +33371,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a1d8b33-eb16-4c9a-ae02-935cab8a4a01")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/e944741c-924c-5912-9a78-6dd27dbc67e5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -31783,6 +33526,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "819b33d1-29d6-46ca-a36d-9618a7d8ebbb")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -32218,6 +33973,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "119a298d-394b-4554-a80a-c42c00132ede")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed4874e8-eeeb-43f9-a6d5-e7ebb3565d2d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -33085,6 +34852,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0722K1L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f358ed3a-56a4-4b9e-94ca-d59b2f376c77")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/f8bd4335-17c8-5dc3-9eb9-adbf397929a3")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -33244,6 +35023,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2fa187b-426f-41ba-a753-2bc960f92b6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/41bfc7f6-b226-5ccc-b66a-207f4101fa84")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -33387,6 +35178,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b83901f9-34b4-4ccb-8c47-e8f3e72f6969")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -33984,6 +35787,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R61A106KE69D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca924d16-5582-4363-aec8-b39a1fdf2157")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/c7a400b4-d993-5828-b033-18ffda1f0da3")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -34143,6 +35958,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e3a03c0-c2ee-4519-9bce-8ebe55f5b5ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/06ca7737-85f9-52c2-b4e2-ffad27cf927a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -34295,6 +36122,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ad60eff8-d077-44ba-842b-c0b473524e5d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71A224KE01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36ef5eeb-5e1f-47fd-976c-9ab3195d2ed7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34560,6 +36399,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87c74f52-89c7-4f9b-9d36-f5a80ae18037")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/26f1a1fa-b50b-58e1-ad73-9bb0b55d80d4")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -34703,6 +36554,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-07330RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c385a40-4284-4fff-8bd0-e06a483fcb44")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -34859,6 +36722,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b70c1c62-b434-4d22-afff-d396f8927666")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "920d81ed-a8eb-4843-b40b-87d8b9b1d26e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35025,6 +36900,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36be631c-f76d-46ac-9cad-2e68dd4ccbd2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/933c06c5-e150-5aa1-bda5-7186e200a0d0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -35184,6 +37071,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-07680RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "667045bc-4bac-402b-ae69-121e6dc55fe9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/2d934adb-d708-5f8c-a678-cae91e3d5340")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -35336,6 +37235,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a4e7eec7-1d01-4c9f-8087-de5442e9965c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a8f19e7-ac7c-4886-a3b9-c50342237fd6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35804,6 +37715,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-07100RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df2dff02-43f4-46b7-86c7-8a7b2f3ec87a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/f65df9ac-df7c-5876-a794-3cee961aced2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -35963,6 +37886,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM21BR61C106KE15L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "536beff0-1555-452a-8ce8-4d677e2e0654")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/e05c73a2-6ec3-52a7-9759-0988da6dde2b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -36106,6 +38041,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM188R71H104KA93D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb6a881c-dec4-4556-a190-9031b8ea3839")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -36504,6 +38451,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d77fc136-e16c-4262-9986-e9429c8d5e62")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/02748206-0d18-50f7-a64b-8beac7bc1385")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -36656,6 +38615,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "106c27cf-8024-42e3-8bac-8a4ee11ac764")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "192d301e-7fe8-49ea-96e7-c94cae5a7ae6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -36822,6 +38793,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b27116cb-1c73-4585-8029-773a5ea33d1b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/455fbd85-b7f2-5122-9aa2-4bb3eab0c168")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -36981,6 +38964,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c5fbd3f-1018-4144-9e36-52bf9ae82044")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/bb510f4d-40e1-5e7c-a087-112b1b4d5cda")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -37125,6 +39120,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3c94c5b6-c098-465e-8af4-fc44266cebe9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo YC124-JR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "16b63a03-56d9-4f23-8695-89ce47a28c14")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37389,6 +39396,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71A224KE01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73b3e599-3353-44b4-bed4-1525e6e18832")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/8682d66e-d2bc-5edd-8e1b-269d7e89a5e4")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -37548,6 +39567,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM21BR61C106KE15L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3096df3-1918-4145-acee-52f6e36bddcb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/446a581e-c0fe-558d-9463-90fa5aef78e3")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -37691,6 +39722,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-07100KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0afead2-34f8-4bc0-9432-a6f560d99b7e")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -37854,6 +39897,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R71A225KE15D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3562cb3-fb55-41fc-a21c-25c6a36463ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/89af4cbd-86a3-5d7b-a97c-9638079d9461")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -38001,7 +40056,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR70J226KE19"
+		(property "MPN" "Murata GRM31CR71A226KE15L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38373,6 +40428,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R71C105KA12D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e3296c9-8e4a-4f32-8f22-509c195a3d29")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/f78c1ec0-d947-5bef-8b3e-58d06e870f4b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -38516,6 +40583,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac5426b8-8a9d-4a60-b7a7-f8d68dad182a")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -38679,6 +40758,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R71C105KA12D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c00ed8f-e5cc-4a7c-a941-69473b679cc0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/cccb03e1-3164-57c2-9fdc-89bd5e067bb9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -38826,7 +40917,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32ER72A225KA35 (X7R 100 V)"
+		(property "MPN" "Murata GRM32ER72A225KA35L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39009,6 +41100,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75c656d3-26e6-471a-93d6-ca030ed98634")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/7e0cfbcc-b183-5e40-b0f0-2113db7d3f20")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -39152,6 +41255,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e4658c9-d70f-42d5-9e40-7d9fb8d5975d")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -39701,6 +41816,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-07120RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c49dd51-ed18-46d0-ba0a-5538c5a4c63b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/b93ecb4e-825a-54bc-a4ed-adb08a3fe186")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -39848,7 +41975,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71A226KE15 (X7R 10 V)"
+		(property "MPN" "Murata GRM31CR71A226KE15L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40019,6 +42146,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R61C475KAAJD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "573175ed-97de-4602-8d1b-583c5aa0b9fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/19ca4502-fa82-592e-9e39-fbe150ae1c9b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -40171,6 +42310,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "aba8a88d-31b9-4937-9cf9-d039b7347f90")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM188R71C105KA12D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9017bde6-f5ea-4995-9544-09ff38c3673d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -40337,6 +42488,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71A224KE01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6fe18cfb-4b9c-4cfe-b503-dbf831c21796")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/712bdf7d-9a4b-5997-88e6-f44842f96741")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -40489,6 +42652,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7f67814e-5674-46b5-ae2f-d2bc217c7040")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-076K49L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9562b13a-1c15-4d51-88f3-47f2ef9f30f6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41395,6 +43570,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM21BZ71A226KE15L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "189b4d4b-06ca-4987-8f73-4b4eff5adaab")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/160e023c-e698-5885-b518-5714136dc1a1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -42105,6 +44292,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8b2444c-1647-463b-9b09-3fa98e379513")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/a15945d3-c759-5fb1-a8a2-ad9ebddc6026")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -42252,7 +44451,7 @@
 				)
 			)
 		)
-		(property "MPN" "0,56 ohm 1 % 0805 (0,25 W)"
+		(property "MPN" "Panasonic ERJ-6BQFR56V (1 %, 0,33 W)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -42702,6 +44901,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM1555C1H150JA01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2276e54f-7363-4306-8309-8a9d9d8174a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/c2948cd9-4ba6-52b7-acaa-6be66658419e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -42804,7 +45015,7 @@
 				)
 			)
 		)
-		(property "Value" "220n 100V"
+		(property "Value" "100n 100V"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "8779274e-c4ce-45f5-a163-b1eb52d4bdc5")
@@ -42849,7 +45060,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 100 V"
+		(property "MPN" "Murata GRM188R72A104KA35D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -43020,6 +45231,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e8f8448-b104-4876-92aa-5714d41cc55f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/8ca2ca7d-0d77-5d1a-ba94-10de5574d7c9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -43163,6 +45386,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82daae8b-6303-4ce2-ae44-138e26389447")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -43593,6 +45828,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8fc13a8-fe76-4fef-bbe0-46c4da62bf21")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/9e9c5b13-8fae-5b89-807e-a32c11cd04d3")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -43745,6 +45992,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e8ab460c-0270-4c4a-966c-9353ae9353ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-07100KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec5b8322-299c-481b-9ddc-76ac2af4f7f5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43911,6 +46170,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603JR-070RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2ce68d9-9a0b-4112-94b7-8912940323f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/99ae979d-8797-5c05-baba-b79dca4f7bdc")
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -44070,6 +46341,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM1555C1H121JA01D (120 pF si monte)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc2401f9-d250-4cb4-a50c-fa38d6fa5a1e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/13ce1c54-89f1-5b53-92d6-533b71306d00")
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -44213,6 +46496,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e76c15f4-236d-4625-83ee-6ed25d73249f")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -44565,6 +46860,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61cd5d6c-3eef-4fca-af4a-8bb6edcd6db9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/71656b6d-89a3-5873-94ec-17179e9059c7")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -44708,6 +47015,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "751388b5-b562-45d8-a36a-819044cab9f7")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -44864,6 +47183,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ca8862d9-737c-439f-96ba-6f628e4fd577")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM188R71A225KE15D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcda69da-6a68-4d5e-b5f4-5a3f40b3a6f3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45030,6 +47361,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM21BR61C106KE15L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "299620cb-6065-41e8-9bfa-544b91c64ffc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/743c32f8-2f4e-5b2d-b96e-96e3f70b77a9/232d758d-d9bc-5739-966c-6bd08d1fd0e1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45173,6 +47516,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ee4d167-25d3-4d1d-b0ea-9ad677c81564")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -45324,6 +47679,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dba60174-330d-4601-9990-2dbd91dc39dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/a86453d9-5f72-5c6d-8808-83db65a4ad3a/759cf846-1872-5869-b6d7-503968af4d38")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45471,6 +47838,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96a4eebd-ff32-4b96-948c-61516f141983")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/97818130-ddfe-5dfd-9eb2-9db62af9a310")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45614,6 +47993,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1e42fe6-ba7a-42ff-8454-527cde584697")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -45868,6 +48259,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo YC124-JR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47e232c0-7122-4797-8eb3-79359c2c2f7d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/27c1dcd4-f3c8-5275-be39-f26cd6fdcc49")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -46113,6 +48516,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM1555C1H150JA01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92206495-8b24-4684-88eb-e8b7bc3d2af4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/8bcd53b1-c6f6-5f15-b428-7d5de13dc92b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -46272,6 +48687,18 @@
 				)
 			)
 		)
+		(property "MPN" "KEMET C1808X102KGRACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "418f548f-6a16-409e-8391-a7508631f8ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/7014ce6f-9142-5a9f-b08e-0f462d166916")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -46416,6 +48843,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b6a749a9-f196-4564-953d-d6303a354ba5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo YC124-JR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f9c822e-4b2b-43aa-b5c4-4533dca30754")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -47301,6 +49740,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f97f337c-92c2-491e-a477-2710a6e4757b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/a86453d9-5f72-5c6d-8808-83db65a4ad3a/5badf4e4-8d6c-51ce-b18a-9457d5c81d10")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -47460,6 +49911,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e328e1f8-ffe8-494f-b11b-d3b2dc342031")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/a7b2f51b-33e1-5e41-a5f5-8a767e3d624d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -47612,6 +50075,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "499d13b7-0d55-4d84-9c48-f6c0608a2f41")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53a0f51a-a4c0-4687-b122-f15cf9844d6f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -48107,6 +50582,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-07100KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d69351c7-4a6d-4350-ad21-6877c71ea7c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/687ed98e-4434-58bb-9987-a6941c643e1e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -48251,6 +50738,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "656d24ee-356c-468d-af3d-969074f50de8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo YC124-JR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d073a005-a076-4c8d-a575-7de1bb685f38")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -48503,7 +51002,7 @@
 				)
 			)
 		)
-		(property "MPN" "electrolytique 100 uF 50 V, 105 C, faible ESR"
+		(property "MPN" "Panasonic EEE-FK1H101P"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -49230,6 +51729,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71H103KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e533b9e1-2161-4229-a8c1-5ba9a891bc69")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/349ae25a-7db6-5a0d-a529-97709a8a4bdf")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -49784,6 +52295,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd7d5546-80cb-457c-a131-b928970dfb8b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/40fa2920-ea86-5382-86fa-ab7429988cee")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -49931,7 +52454,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 50 V"
+		(property "MPN" "Murata GRM32ER71H106KA12L"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -50098,6 +52621,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Wurth 150060GS75000"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4295926-9bd5-4cdc-bdd0-6291b000910f")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -50298,6 +52833,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e33658e-fe1e-4557-86b9-43c75072c28a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/d7e17c66-559a-5600-885f-d8c69ce2aeef")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -50457,6 +53004,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec958acb-e11d-4822-aa0e-b10ca35c2a4c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cc65e2a1-ecb9-5146-b0b4-4785e794cf55/f59776ae-b4b7-5e9d-a058-0191be6fdbe6")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -50600,6 +53159,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d47e7ab-ad72-481b-8be0-a5dadfb3b609")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -50756,6 +53327,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f3d03925-e7f4-4868-91c7-533fc8357ecc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM1555C1H121JA01D (120 pF si monte)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57f75f90-756d-4168-a48c-beec4f1c6c8b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -50922,6 +53505,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae5f7679-537e-4e88-8a29-0821eba993c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/6824f919-7e31-5200-ac51-c669280fd784")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -51069,6 +53664,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b5ceea0-43a8-48d1-981c-449eef5d793f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/66adebe1-875e-5fd4-a2ab-ebc3eec3516d/679e8f95-82ca-5c5d-a985-a9002179a3db")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -51171,7 +53778,7 @@
 				)
 			)
 		)
-		(property "Value" "50k"
+		(property "Value" "49.9k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "7762c0c8-f07c-4a88-9c93-031b9f987d6a")
@@ -51212,6 +53819,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0749K9L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f12df4b7-ad47-4d9e-93c9-a0bc516d0ef0")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -51959,6 +54578,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-0733RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45299cd9-bd74-4640-a424-e50109085322")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/448ab47e-22cb-5cf8-9783-7694cbb57f2f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -52111,6 +54742,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4ebb7010-29d5-478d-b6e4-175b42385ed0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08891bd3-256b-4626-874f-ca9c5b407fad")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -52360,6 +55003,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0402FR-0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e5173c8-5f7b-4b22-bfc9-bd86dac68130")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -54231,6 +56886,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ca9a0c9-b15c-4fad-a5de-b38267ebcc09")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f447ac3f-25f3-503f-8e56-fa0a31851106/3fb0ef33-cad2-52b8-a227-6932fabf4f5e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -54569,6 +57236,18 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bb91c5fd-1842-4ad0-bf49-8407e27c265e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9ab16765-4334-542f-931c-e71571dfb23a/ec6780c3-7fbc-5974-b3e9-c49b361eb3c4")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -54867,6 +57546,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-07120RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "68ec27d9-c3cb-4fe3-8d22-e933b5aa7659")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f286392f-3c4a-5bc1-8fc4-b4bd224d98cf/9ef736cb-a1dd-55f2-96a6-3842b0bfcbac")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -55014,6 +57705,18 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0402FR-074K7L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "38f40dcd-1454-434d-b584-9caa897dd667")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/743c32f8-2f4e-5b2d-b96e-96e3f70b77a9/d490b6e6-981b-53ab-92f3-d3c0ed6190f9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -55157,6 +57860,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM1555C1H270JA01D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "588486ae-f3d5-4613-878a-fb27f977ce72")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -55412,6 +58127,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9aed4af5-8113-4d77-ad3e-7bc6536e4ff2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM155R71C104KA88D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c83e5ce-b397-47aa-8f41-eb59bc259647")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -63837,14 +66564,6 @@
 		(layer "F.Cu")
 		(net "+3V3")
 		(uuid "5f0e559b-57ad-4050-9ee5-2080be9b57a4")
-	)
-	(segment
-		(start 55.7864 5.3195)
-		(end 56.7572 5.3195)
-		(width 0.4)
-		(layer "F.Cu")
-		(net "+3V3")
-		(uuid "60970ce3-f12c-4a21-bd0c-ad37e82152e9")
 	)
 	(segment
 		(start 92.0723 105.5427)

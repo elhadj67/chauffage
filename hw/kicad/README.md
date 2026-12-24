@@ -155,7 +155,8 @@ Générée par `cpu/sheet_conn.py` :
 
 - 7 feuilles, **285 composants (tous avec une empreinte), 329 nets** ;
 - **ERC KiCad 10 : 0 erreur, 0 avertissement**, aucune étiquette isolée ;
-- nomenclature exportée par KiCad : `cpu/ecu_cpu_bom.csv` (regroupée par valeur et empreinte, avec MPN et composants non montés) ; PDF : `cpu/ecu_cpu_schema.pdf`.
+- nomenclature exportée par KiCad : `cpu/ecu_cpu_bom.csv` (regroupée par valeur, empreinte et statut monté / non monté, avec MPN) ; PDF : `cpu/ecu_cpu_schema.pdf` ;
+- **références fabricant de tous les R et C (24/12/2026)** : table `MPN_PASSIFS` de `cpu/gen_schema_cpu.py` (valeur + empreinte → MPN), appliquée à chaque résistance et condensateur, non montés compris ; le générateur s'arrête si une paire n'y figure pas. Yageo RC (1 %, cavaliers 5 %), Vishay CRCW pour les cavaliers de mise en route (R4 1206 3,5 A, R7 2512 7 A), Murata GRM (X7R, C0G pour les quartz, X5R pour 4,7 µF 16 V 0603 et 10 µF), KEMET C1808X102KGRACTU (1 nF 2 kV), Panasonic EEE-FK1H101P (100 µF 50 V) et ERJ-6BQFR56V (0,56 Ω, 0,33 W). Deux valeurs changées faute de pièce courante : **C4 220 nF 100 V 0603 → 100 nF 100 V** (GRM188R72A104KA35D, découplage HF de l'entrée de U2, à côté de C2 et C3 de 2,2 µF) et **R76 50 k → 49,9 k** (rappel de USB_VBUS, série E96). LED D4, bouton SW1 et barrette J8 complétés (Würth 150060GS75000, C&K PTS645SM43SMTR92 LFS, Würth 61300311121).
 
 Corrections faites pendant la saisie (firmware, FSP, brochage) : P200 en entrée seule, WDI du TPS3431 en impulsion et SET1 piloté (P408), LED d'état (P404), MLI du rétroéclairage à 500 Hz, adresse MDIO 1, reset du PHY relâché au démarrage.
 
@@ -205,7 +206,7 @@ Généré par `cpu/gen_pcb_cpu.py`, à lancer avec le Python de KiCad (`D:/2-Too
 
 Restes au 24/12/2026 : groupe adresses et commandes à 31,4 mm d'écart (A1 90,1 mm face à A11 58,7 mm), couvert à 80 MHz par la marge d'établissement (environ 0,24 ns sur 4,2 ns) ; A5, A7, A9, A11 encore un peu plus courtes que SDCLK (0,04 ns au plus). Les rallonger demanderait de refaire le bus d'adresses.
 
-DRC (`kicad-cli pcb drc --schematic-parity`) : **0 erreur, 0 liaison manquante, 0 écart avec le schéma** (parité corrigée par `../fix_parity.py` le 11/12/2026). J7 déplacé vers la façade le 11/12/2026 : les 11 signaux de la façade ont été reroutés par Freerouting, le reste de la carte étant verrouillé, longueurs égalisées comprises. Pour remplir de nouveau les plans en Python, il faut `ecu_cpu.kicad_dru` à côté de la carte ; sans lui, le plan +3V3 se coupe sous le BGA. Depuis le 15/12/2026, il reste **1 avertissement** (un bout de piste) au lieu de 223 : repères de sérigraphie replacés par `../silk_refs.py`, bouts de piste et vias inutiles supprimés.
+DRC (`kicad-cli pcb drc --schematic-parity`) : **0 erreur, 0 liaison manquante, 0 écart avec le schéma** (parité corrigée par `../fix_parity.py` le 11/12/2026). J7 déplacé vers la façade le 11/12/2026 : les 11 signaux de la façade ont été reroutés par Freerouting, le reste de la carte étant verrouillé, longueurs égalisées comprises. Pour remplir de nouveau les plans en Python, il faut `ecu_cpu.kicad_dru` à côté de la carte ; sans lui, le plan +3V3 se coupe sous le BGA. Le 15/12/2026, les avertissements sont passés de 223 à 1 : repères de sérigraphie replacés par `../silk_refs.py`, bouts de piste et vias inutiles supprimés. Le dernier (bout de piste +3V3 de 0,97 mm à x 55,8, y 5,3 sur F.Cu) a été supprimé le 24/12/2026 : **DRC à 0**.
 
 **Connecteurs de l'écran au dos (15/12/2026)**, script [cpu/ecran_dos.py](cpu/ecran_dos.py). Les deux nappes du Newhaven sortent par le bas de l'écran et se replient derrière lui. Avec J2 et J3 sur la face avant, côté opposé à l'écran, elles n'atteignaient pas leurs connecteurs. Après le pliage, les contacts de la nappe image regardent la carte et ceux de la nappe tactile lui tournent le dos : d'où deux modèles différents.
 
@@ -220,6 +221,17 @@ DRC (`kicad-cli pcb drc --schematic-parity`) : **0 erreur, 0 liaison manquante, 
 - **À vérifier sur pièces** : brochage et côté contact des deux nappes sur l'écran reçu, profondeur d'insertion et hauteur des deux connecteurs.
 
 À reprendre à la main dans tous les cas : paires RMII, paires différentielles Ethernet (100 Ω) et USB (90 Ω), condensateurs de découplage du RA8D1 sous le BGA, côté B. La prise RJ45 et le faisceau J9 débordent du bord : position à figer avec la mécanique du coffret V7.
+
+**Fichiers de fabrication (24/12/2026)**, script [cpu/fab_cpu.py](cpu/fab_cpu.py) (`python fab_cpu.py` dans `hw/kicad/cpu`), sortie dans [cpu/fab/](cpu/fab/) :
+
+- `gerbers/` et `ecu_cpu_gerbers.zip` : Gerber X2 des 6 couches cuivre, vernis, crème et sérigraphie des deux faces, contour ; perçages Excellon en mm (PTH et NPTH séparés) avec leur plan PDF ; netlist IPC-D-356 pour le test électrique ; fichier de travail `.gbrjob` ;
+- `ecu_cpu_pos.csv` : positions (mm, deux faces, non montés exclus) ;
+- `ecu_cpu_bom_assemblage.csv` : 88 lignes, 257 composants à poser, sans les non montés, les points de test ni les ponts à souder. Le script vérifie que positions et nomenclature citent les mêmes repères et que chaque composant monté a un MPN ;
+- `montage_dessus.pdf`, `montage_dessous.pdf` : plans de montage (couches Fab, non montés barrés ; dessous en miroir).
+
+Ajouts sur la carte avant l'export : **trois mires FID1 à FID3** (Fiducial 1 mm, vernis 2 mm) sur F.Cu à (4 ; 11), (196,5 ; 130,5) et (190,5 ; 3,5), disposées en triangle non symétrique pour la pose du BGA ; empreintes « carte seule », hors nomenclature. Le script ne remplit pas les zones : remplir et passer le DRC avant de le lancer.
+
+À préciser au fabricant : 6 couches, 1,6 mm, FR-4, finition ENIG (BGA au pas de 0,8 mm), piste et isolement de 0,1 mm, vias de 0,4 mm percés à 0,2 mm (918 trous), vernis entre les billes du BGA. L'empilement n'est pas défini dans la carte : choisir celui du fabricant et vérifier les impédances (Ethernet 100 Ω, USB 90 Ω différentiels) avant de commander.
 
 ## Suite
 

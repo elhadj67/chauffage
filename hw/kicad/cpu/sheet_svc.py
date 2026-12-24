@@ -45,7 +45,8 @@ def build_svc():
     yb = 160
     text("J8 : console série SCI1 (115 200 bit/s, 3,3 V) : 1 = 0 V, 2 = entrée RXD de la carte, 3 = sortie TXD. "
          "100 ohm série contre les erreurs de branchement.", 20, yb - 15, 1.5)
-    c8 = place("Connector_Generic:Conn_01x03", 60, yb + 10, "CONSOLE", ref="J8", fp="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+    c8 = place("Connector_Generic:Conn_01x03", 60, yb + 10, "CONSOLE", ref="J8", fp="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+               fields={"MPN": "Wurth 61300311121"})
     hook(c8, 70, {"1": "GND", "2": "CONSOLE_R_RX", "3": "CONSOLE_R_TX"})
     series(90, yb + 5, "CONSOLE_RX", "CONSOLE_R_RX", value="100")
     series(100, yb + 5, "CONSOLE_TX", "CONSOLE_R_TX", value="100")

@@ -78,7 +78,7 @@ def build_power():
         pin_net(u, num, net, side or "right", glob=gl)
     for k, (v, fp, mpn) in enumerate((("2.2u 100V", "Capacitor_SMD:C_1210_3225Metric", "GRM32ER72A225KA35 (X7R 100 V)"),
                                       ("2.2u 100V", "Capacitor_SMD:C_1210_3225Metric", "GRM32ER72A225KA35 (X7R 100 V)"),
-                                      ("220n 100V", "Capacitor_SMD:C_0603_1608Metric", "X7R 100 V"))):
+                                      ("100n 100V", "Capacitor_SMD:C_0603_1608Metric", "X7R 100 V"))):
         cc = place("Device:C", 20 + 10 * k, y + 35, v, fp=fp,
                    fields={"MPN": mpn, "Placement": "au plus pres de VIN/PGND de U2"})
         label("+24V_P", cc["1"][0], cc["1"][1], "up", glob=True)

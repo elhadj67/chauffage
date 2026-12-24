@@ -232,7 +232,7 @@ def build_com():
     hook(e, 200, {"1": "USB_C_DP", "6": "USB_C_DP", "3": "USB_C_DM", "4": "USB_C_DM", "5": "USB_C_VBUS", "2": "GND"})
     r = place("Device:R", 240, yb + 10, "15k", fp=FP_R0402)
     label("USB_C_VBUS", r["1"][0], r["1"][1], "up"); label("USB_VBUS", r["2"][0], r["2"][1], "down", glob=True)
-    pull(252, yb + 25, "USB_VBUS", "GND", "50k", glob=True)
+    pull(252, yb + 25, "USB_VBUS", "GND", "49.9k", glob=True)
     c = place("Device:C", 264, yb + 30, "1u", fp="Capacitor_SMD:C_0603_1608Metric")
     label("USB_VBUS", c["1"][0], c["1"][1], "up", glob=True)
     gnd(c["2"])
